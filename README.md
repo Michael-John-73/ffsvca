@@ -187,6 +187,7 @@ python scripts_p3/08c_eval_coco_real_fpr.py --attacks none jpeg_q50
 python scripts_p3/08d_eval_adaptive_regen.py
 python scripts_p3/28_e8_test_sources.py --root outputs_p3
 python scripts_p3/15_make_paper_tables.py
+python scripts_p3/16_make_paper_figures.py
 python scripts_p3/17_run_quality_checks.py --root outputs_p3
 python scripts_p3/19_s1_split_check.py --root outputs_p3
 python scripts_p3/20_s1_e2_resplit.py --root outputs_p3
@@ -237,6 +238,6 @@ We provide aggregate comparator metrics. Recomputing E9 and E10 from individual 
 
 ### Figure and table versions
 
-The [five images above](docs/figures/) follow the current manuscript. The original [plot files](outputs_p3/figures/) and [CSV tables](outputs_p3/tables/) retain their earlier filenames and numbering. Scripts 15 and 16 generate the earlier tables and plots. We now restrict the E8 table and diagnostic plots to the 94 held-out sources. In [the operating-range summary](outputs_p3/metrics/operating_range_summary.csv), 67 of 85 condition–seed observations and 13 of 17 condition means were within the 5% budget. Script 15 also reconstructs `final_summary.csv` with one row per seed, method, budget and condition (765 individual rows and 153 aggregate rows). The aggregate rows describe the same observations and do not enter the denominator of 85.
+The [five images above](docs/figures/) follow the current manuscript. The original [plot files](outputs_p3/figures/) and [CSV tables](outputs_p3/tables/) retain their earlier filenames and numbering. Scripts 15 and 16 generate the earlier tables and plots. The supporting scatterplot uses 85 condition–seed points per method, and the COCO plot includes the unmodified and JPEG Q50 measurements. The E8 table and both diagnostic plots use only the 94 held-out sources. Script 16 saves [pointwise Wilson intervals](outputs_p3/figures/fig6_adaptive_regen_test_half_alpha0_05.png) separately from the script 28 plot. In [the operating-range summary](outputs_p3/metrics/operating_range_summary.csv), 67 of 85 condition–seed observations and 13 of 17 condition means were within the 5% budget. Script 15 also reconstructs `final_summary.csv` with one row per seed, method, budget and condition (765 individual rows and 153 aggregate rows). The aggregate rows describe the same observations and do not enter the denominator of 85.
 
 Script 25 creates the earlier `fig0_flow` example with the first seed-0 test pair. It reads the prompts, manifest, scores, splits, E2 metrics, thresholds from script 06, the regenerated image pair and the ROBIN checkpoint through the paths `IMG`, `R` and `CKPT`. Figure 1 above uses seed 4 and prompt 262. Script 28 retains the earlier `fig6_adaptive_regen_alpha0` filename for the analysis in Figure 3.
