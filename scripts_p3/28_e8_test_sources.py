@@ -5,6 +5,9 @@ We restricted the manuscript analysis to the other 94 pairs and retained
 the seed-0 M3 threshold. At strengths 0.2, 0.3 and 0.5, we estimated TPR on
 regenerated watermarked images and FPR on regenerated controls, with
 Wilson intervals. The all-source results provide a separate diagnostic.
+The stored scores support recomputation. The run used one substitute
+prompt per pair and one noise draw per image and strength with no
+explicit regeneration seed.
 """
 from __future__ import annotations
 
@@ -45,9 +48,11 @@ def table(regen: pd.DataFrame, ids: set, tau: float, alpha: float, subset: str) 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, default=Path("outputs_p3"))
-    ap.add_argument("--fig_out", type=Path, default=Path("outputs_p3/figures/fig6_adaptive_regen_alpha0"))
+    ap.add_argument("--fig_out", type=Path, default=None)
     args = ap.parse_args()
     root = args.root
+    if args.fig_out is None:
+        args.fig_out = root / "figures" / "fig6_adaptive_regen_alpha0"
     lines = []
 
     def log(s=""):
@@ -63,11 +68,19 @@ def main():
     cal_ids, test_ids = set(cal0.prompt_id.astype(int)), set(test0.prompt_id.astype(int))
     src = set(regen.pid)
 
-    if cal_ids & test_ids or len(cal_ids | test_ids) != 1000:
+    if (cal_ids & test_ids or len(cal0) != 500 or len(test0) != 500
+            or cal_ids | test_ids != set(range(1000))):
         raise SystemExit("seed-0 calibration/test halves do not partition 0..999")
     if not regen.image_id.str.fullmatch(r"\d{6}").all():
         raise SystemExit("unexpected image_id format")
+    if (src != set(range(200)) or len(src & test_ids) != 94
+            or len(regen) != 1200 or set(regen.strength) != set(STRENGTHS)
+            or set(regen.source_label) != {"watermarked", "clean"}
+            or regen.duplicated(["pid", "strength", "source_label"]).any()
+            or not np.isfinite(regen.score_z).all()):
+        raise ValueError("E8 requires 200 complete pairs, 94 held out, with one score per image and strength.")
     counts = regen.groupby(["strength", "source_label"]).pid.nunique()
+    log("E8 used substitute prompts and one draw per image and strength without an explicit noise seed.")
     log(f"regen rows={len(regen)} sources={len(src)} id range={min(src)}..{max(src)}; "
         f"sources per (strength,label): {sorted(set(counts.tolist()))}")
     log(f"seed-0 none partition: cal={len(cal_ids)} test={len(test_ids)} (disjoint, cover 0..999)")
@@ -90,6 +103,8 @@ def main():
         same = np.allclose(p[["tpr", "fpr", "tpr_ci_lo", "fpr_ci_hi"]].to_numpy(),
                            f[["tpr", "fpr", "tpr_ci_lo", "fpr_ci_hi"]].to_numpy(), rtol=0, atol=1e-12)
         log(f"alpha={al}: all-200 re-aggregation reproduces e8_adaptive_regen.csv: {same}")
+        if not same:
+            raise ValueError("The all-source E8 rates disagree with the stored scores.")
         rows += full + table(regen, src & test_ids, tau, al, "test_half")
 
     df = pd.DataFrame(rows)

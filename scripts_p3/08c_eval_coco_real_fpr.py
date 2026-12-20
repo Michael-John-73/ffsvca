@@ -3,8 +3,7 @@
 We applied the seed-0 M3 threshold to 1,000 non-watermarked photographs.
 We computed the empirical FPR and a Wilson interval separately for the
 unmodified and JPEG conditions. We used no COCO scores for calibration.
-The scorer writes jpeg_q50, whereas the parser defaults to jpeg. The
-matching command for both conditions is
+We use the same condition names as the scorer.
 
     python scripts_p3/08c_eval_coco_real_fpr.py --attacks none jpeg_q50
 """
@@ -31,7 +30,7 @@ def main():
                     default=Path("outputs_p3/metrics/e7_coco_real_fpr.csv"))
     ap.add_argument("--alpha", nargs="+", type=float, default=[0.05, 0.10, 0.01])
     ap.add_argument("--methods", nargs="+", type=str, default=["M3"])
-    ap.add_argument("--attacks", nargs="+", type=str, default=["none", "jpeg"])
+    ap.add_argument("--attacks", nargs="+", type=str, default=["none", "jpeg_q50"])
     args = ap.parse_args()
 
     if not args.scores.exists():

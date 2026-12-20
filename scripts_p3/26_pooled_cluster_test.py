@@ -1,15 +1,18 @@
-"""Tests of FPR exceedance with shared prompts across generation seeds.
+"""Evaluate the stored SD 2.1 scores at fixed per-seed thresholds.
 
-We computed one-sided exact binomial tests for 85 condition-seed
-observations. For each condition, we averaged the five binary decisions
-within each of the 500 test prompts. We used these prompt-level values
-for a one-sided z test and a bootstrap test with 20,000 replicates.
-We applied Holm adjustment across 17 conditions for each budget.
-The pooled binomial reference treats observations as independent.
+The primary pooled test clusters the five decisions for each test prompt. We
+also report a prompt bootstrap and an exploratory two-way analysis by prompt
+and initial latent RNG ID. Holm adjustment covers all 17 conditions separately
+for each test and budget. These diagnostics hold calibration fixed and cannot
+account for dependence between calibration and test scores across seeds.
+
+Public release: python scripts_p3/26_pooled_cluster_test.py --root outputs_p3
+Local archive:  python scripts_p3/26_pooled_cluster_test.py --root sd21_results/outputs_p3
 """
 from __future__ import annotations
 
 import argparse
+from fractions import Fraction
 from math import ceil
 from pathlib import Path
 
@@ -22,7 +25,7 @@ B = 20000
 
 
 def tau(cal: np.ndarray, a: float) -> float:
-    k = ceil((len(cal) + 1) * (1 - a))
+    k = ceil((len(cal) + 1) * (1 - Fraction(str(a))))
     return np.inf if k > len(cal) else float(np.sort(cal)[k - 1])
 
 
@@ -53,10 +56,40 @@ def bh(p: np.ndarray, q: float = 0.05) -> np.ndarray:
     return rej
 
 
+def bootstrap_p(hits: np.ndarray, total: int, alpha: float, rng: np.random.Generator) -> float:
+    """One-sided prompt bootstrap under the null boundary, including ties."""
+    # X* / N - X / N + alpha >= X / N. The left count X* is integral.
+    cutoff = ceil(2 * int(hits.sum()) - Fraction(str(alpha)) * total)
+    exceedances = 0
+    for start in range(0, B, 1000):
+        idx = rng.integers(0, len(hits), size=(min(B-start, 1000), len(hits)))
+        exceedances += int(np.count_nonzero(hits[idx].sum(axis=1) >= cutoff))
+    return exceedances / B
+
+
+def two_way_se(ind: np.ndarray, latent_ids: np.ndarray) -> float:
+    """Exploratory SE for the pooled mean, with G/(G-1) per variance component."""
+    residual = ind - ind.mean()
+
+    def variance(sums: np.ndarray) -> float:
+        g = sums.size
+        return float(g / (g - 1) * np.sum(sums ** 2) / ind.size ** 2)
+
+    # Each (prompt k, latent RNG ID k+s) intersection contains one decision.
+    _, groups = np.unique(latent_ids.ravel(), return_inverse=True)
+    by_id = np.bincount(groups, weights=residual.ravel())
+    v = variance(residual.sum(axis=0)) + variance(by_id) - variance(residual)
+    if not np.isfinite(v) or v <= 0:
+        raise ValueError("Nonpositive or undefined two-way variance for the pooled test")
+    return float(np.sqrt(v))
+
+
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--root", type=Path, default=Path("outputs_p3"))
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--root", type=Path, default=Path("outputs_p3"),
+                    help="Directory containing scores/ and splits/. Results go to metrics/.")
     ROOT = ap.parse_args().root
+    (ROOT / "metrics").mkdir(exist_ok=True)
     lines = []
 
     def log(s=""):
@@ -79,10 +112,31 @@ def main():
     log(f"seeds={seeds} conditions={len(attacks)} cal prompts={len(cal_ids)} test prompts={len(test_pids)} "
         f"(same partition in every seed: True)")
 
+    if (seeds != list(range(5)) or len(attacks) != 17 or len(cal_ids) != 500
+            or len(test_pids) != 500 or len(nw) != 85000
+            or nw.duplicated(["pid", "seed", "attack_id"]).any()
+            or not np.isfinite(nw.score_z).all()):
+        raise ValueError("Expected complete scores for 1,000 prompts, 17 conditions and five seeds.")
+    # gen_pairs_cuda.py sets the initial latent RNG seed to k+s.
+    offsets = np.asarray(seeds)[:, None]
+    cal_latents = offsets + np.array(sorted(cal_ids))
+    test_latents = offsets + test_pids
+    shared = np.intersect1d(cal_latents, test_latents)
+    overlap = int(np.isin(test_latents, shared).sum())
+    log(f"Initial latent RNG IDs (k+s): total distinct={np.union1d(cal_latents, test_latents).size}, "
+        f"calibration={np.unique(cal_latents).size}, test={np.unique(test_latents).size}, "
+        f"shared={shared.size}, test pairs sharing an ID with another seed's calibration data="
+        f"{overlap}/{test_latents.size}")
+    log("Within each seed the two ID sets are disjoint. Reused IDs do not imply duplicate images.")
+    log("Exploratory two-way z tests cluster test decisions by prompt and initial latent RNG ID. "
+        "Thresholds remain fixed. Cross-seed calibration/test dependence may remain.")
+
     def scores(s, a, cal):
         d = nw[(nw.seed == s) & (nw.attack_id == a) & (nw.is_cal == cal)].sort_values("pid")
         return d.pid.to_numpy(), d.score_z.to_numpy()
 
+    log("The independent binomial calculation is a reference only. Inference uses prompt clusters.")
+    log("We count bootstrap ties by comparing integer false-positive counts at the null boundary.")
     rng = np.random.default_rng(0)
     for al in ALPHAS:
         th = {s: tau(scores(s, "none", True)[1], al) for s in seeds}
@@ -94,24 +148,27 @@ def main():
                 if not np.array_equal(pid, test_pids):
                     raise SystemExit("test prompts not aligned")
                 ind.append(sc > th[s])
-            ind = np.array(ind, dtype=float)  # Generation seeds by test prompts
+            ind = np.array(ind, dtype=bool)  # seeds x prompts
             m = ind.shape[1]
             for x in ind.sum(1):
                 obs_p.append(binom.sf(x - 1, m, al))
-                n_exc += int(x / m > al)
-            X = ind.sum()
-            pooled_p.append(binom.sf(X - 1, m * len(seeds), al))
-            y = ind.mean(0)  # False-positive proportion across seeds for each prompt
-            phat, se = y.mean(), y.std(ddof=1) / np.sqrt(m)
+                n_exc += int(int(x) > m * Fraction(str(al)))
+            hits = ind.sum(axis=0)
+            X = int(hits.sum())
+            pooled_p.append(binom.sf(X - 1, ind.size, al))
+            phat = X / ind.size
+            se = (hits / len(seeds)).std(ddof=1) / np.sqrt(m)
+            se_two = two_way_se(ind, test_latents)
             z = (phat - al) / se if se > 0 else np.inf * np.sign(phat - al)
-            boot = y[rng.integers(0, m, size=(B, m))].mean(1)
-            p_boot = float(np.mean(boot - phat + al >= phat))  # Bootstrap distribution centered at the null boundary
-            deff = float(np.var(ind.sum(0), ddof=1) / (len(seeds) * phat * (1 - phat))) if 0 < phat < 1 else np.nan
-            cc = np.corrcoef(ind)
-            rho = float(np.nanmean(cc[np.triu_indices(len(seeds), 1)])) if ind.std(1).min() > 0 else np.nan
-            rows.append(dict(alpha=al, condition=a, X=int(X), fpr_pooled=X / (m * len(seeds)),
+            p_boot = bootstrap_p(hits, ind.size, al, rng)
+            deff = float(np.var(hits, ddof=1) / (len(seeds) * phat * (1 - phat))) if 0 < phat < 1 else np.nan
+            rho = np.nan
+            if ind.std(1).min() > 0:
+                rho = float(np.mean(np.corrcoef(ind)[np.triu_indices(len(seeds), 1)]))
+            rows.append(dict(alpha=al, condition=a, X=X, fpr_pooled=phat,
                              p_indep=pooled_p[-1], p_cluster_z=float(norm.sf(z)), p_cluster_boot=p_boot,
-                             deff=deff, rho_fp=rho))
+                             deff=deff, rho_fp=rho, se_two_way=se_two,
+                             p_two_way_z=float(norm.sf((phat - al) / se_two))))
         obs_p = np.array(obs_p)
         log(f"\nalpha={al}: exceedances {n_exc}/85; unadjusted p<=.05: {int((obs_p <= .05).sum())}; "
             f"Holm: {int(holm(obs_p).sum())}; BH: {int(bh(obs_p).sum())}; "
@@ -120,12 +177,14 @@ def main():
         df["holm_indep"] = holm(df.p_indep.to_numpy())
         df["holm_cluster_z"] = holm(df.p_cluster_z.to_numpy())
         df["holm_cluster_boot"] = holm(df.p_cluster_boot.to_numpy())
-        for c in ("p_indep", "p_cluster_z", "p_cluster_boot"):
+        df["holm_two_way_z"] = holm(df.p_two_way_z.to_numpy())
+        for c in ("p_indep", "p_cluster_z", "p_cluster_boot", "p_two_way_z"):
             df[f"{c}_holm_adj"] = holm_adjust(df[c].to_numpy())
         show = df[(df.fpr_pooled > al) | df.holm_indep]
         log(show[["condition", "X", "fpr_pooled", "p_indep", "holm_indep", "p_cluster_z", "p_cluster_z_holm_adj",
                   "holm_cluster_z", "p_cluster_boot", "p_cluster_boot_holm_adj", "holm_cluster_boot", "deff",
-                  "rho_fp"]].to_string(index=False, float_format=lambda v: f"{v:.4g}"))
+                  "rho_fp", "se_two_way", "p_two_way_z", "p_two_way_z_holm_adj", "holm_two_way_z"]]
+            .to_string(index=False, float_format=lambda v: f"{v:.4g}"))
         df.to_csv(ROOT / "metrics" / f"pooled_cluster_test_alpha{al}.csv", index=False)
 
     coco = pd.read_csv(ROOT / "scores" / "coco_real_scores.csv")

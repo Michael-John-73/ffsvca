@@ -1,11 +1,12 @@
+E8 used substitute prompts and one draw per image and strength without an explicit noise seed.
 regen rows=1200 sources=200 id range=0..199; sources per (strength,label): [200]
 seed-0 none partition: cal=500 test=500 (disjoint, cover 0..999)
 regen sources in calibration half = 106; in test half = 94
-alpha=0.05: seed-0 M3 threshold recomputed = -49.37412643432617
+alpha=0.05: seed-0 M3 threshold recomputed = -49.37412643432617; stored = -49.37412643432617; equal = True
 alpha=0.05: all-200 re-aggregation reproduces e8_adaptive_regen.csv: True
-alpha=0.1: seed-0 M3 threshold recomputed = -50.48165893554688
+alpha=0.1: seed-0 M3 threshold recomputed = -50.48165893554688; stored = -50.48165893554688; equal = True
 alpha=0.1: all-200 re-aggregation reproduces e8_adaptive_regen.csv: True
-alpha=0.01: seed-0 M3 threshold recomputed = -48.126686096191406
+alpha=0.01: seed-0 M3 threshold recomputed = -48.126686096191406; stored = -48.126686096191406; equal = True
 alpha=0.01: all-200 re-aggregation reproduces e8_adaptive_regen.csv: True
 
 test-half sources (same seed-0 threshold):

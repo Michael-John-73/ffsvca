@@ -3,7 +3,9 @@
 We regenerated both members of 200 seed-0 pairs at strengths 0.2, 0.3
 and 0.5. For pair i, we used entry i from the Gustavosta
 Stable-Diffusion-Prompts test split for both labels. We obtained this
-prompt separately from the prompt list for original image generation.
+prompt separately from the generation prompt. We used the same
+substitute prompt at all three strengths and drew noise separately
+for each image and strength without setting a regeneration seed.
 
 We saved 1,200 scores in outputs_p3/scores/regen_scores.csv.
 08d_eval_adaptive_regen.py summarizes all sources. We used

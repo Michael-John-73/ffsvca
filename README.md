@@ -10,6 +10,8 @@ At a **5% FPR budget**, mean FPR was **3.60%** and mean TPR was **99.92%** on un
 
 For each of five generation seeds (0–4), we generated 1,000 matched pairs using the same [synthetic English prompts](outputs_p3/prompts/prompt_list.csv). Each pair shares a prompt and an initial latent. We used a single prompt partition (`split_seed=42`) across seeds, with 500 prompts for calibration and 500 for testing. Each condition therefore has 500 test images per class and seed.
 
+We used the initial latent seed argument `i + s` for prompt index `i` and generation seed `s`, and a separate post-processing seed `1,000,000 × s + i`. The 5,000 pairs used 1,004 distinct initial seed arguments. Within each seed, the calibration and test sets were disjoint. Across seeds, 938 arguments occurred in both sets. Of the 2,500 test pairs, 2,314 shared an argument with a different calibration prompt in another seed. A shared seed argument does not imply identical images.
+
 [![ROBIN image pair, Fourier keys, scores and decisions for seed 4 and prompt 262](docs/figures/fig1.jpg)](docs/figures/fig1.jpg)
 
 **Figure 1. ROBIN verification for seed 4, prompt 262.** Panel A shows the matched pair and two Fourier keys on a common scale. We used only the ROBIN key for this pair. The Tree-Ring key belongs to the separate seed-0 comparison (E10). Panel B shows four decisions. Rotation lowered the marked image's score to −52.73, below the threshold of approximately −49.15. Panel C summarizes calibration and testing for seed 4.
@@ -38,7 +40,7 @@ The table gives means ± standard deviations across five seeds. The mean area un
 | M3 | 0.05 | 0.0360 ± 0.0049 | 0.9992 ± 0.0018 |
 | M3 | 0.10 | 0.0876 ± 0.0151 | 0.9996 ± 0.0009 |
 
-Across 2,000 new partitions of the same prompts, mean M3 FPR averaged 0.00996, 0.0498 and 0.0998 at α = 0.01, 0.05 and 0.10, respectively.
+Across 2,000 new partitions of the same prompts, mean M3 FPR averaged 0.00996, 0.0498 and 0.0998 at α = 0.01, 0.05 and 0.10, respectively. The fractions of re-splits with at most the observed false-positive count were **11.15%, 2.50% and 15.70%**. At 5%, 44 re-splits yielded fewer than 90 false positives and six tied at 90. We include every tie in the [inclusive counts](outputs_p3/metrics/s1_split_check.txt).
 
 ### Operating range (E2, E5 and E6)
 
@@ -46,7 +48,7 @@ Across 2,000 new partitions of the same prompts, mean M3 FPR averaged 0.00996, 0
 
 **Figure 2. ROBIN operating range at α = 0.05.** Large markers show five-seed means. Small markers and grey lines show individual values and their ranges. Diamonds identify mean FPR estimates above 5%. The FPR and TPR axes span 0–8% and 0–100%, respectively.
 
-The [manifest](outputs_p3/manifests/attack_manifest.json) defines `none` as the stored image without further processing. JPEG suffixes give quality. Noise suffixes 001, 003, 005 and 008 correspond to Gaussian noise with σ = 0.01, 0.03, 0.05 and 0.08. We used Gaussian blur with radius 1.0, a 10° rotation and a random resized crop with area fraction and aspect ratio both set to 0.80. Composite stages run from left to right, using JPEG quality 50 and σ = 0.03 where applicable.
+The [manifest](outputs_p3/manifests/attack_manifest.json) defines `none` as the stored image without further processing. JPEG suffixes give quality. Noise suffixes 001, 003, 005 and 008 correspond to Gaussian noise with σ = 0.01, 0.03, 0.05 and 0.08. We used Gaussian blur with radius 1.0, a 10° rotation and a random resized crop with area fraction and aspect ratio both set to 0.80. The implementation uses the blur radius and ignores the manifest field `kernel=5`. Composite stages run from left to right, using JPEG quality 50 and σ = 0.03 where applicable.
 
 The rate columns show mean **proportions** across seeds. Bold values exceed the M3 budget. The last column counts the seeds with M3 FPR above 5% for each condition.
 
@@ -72,8 +74,28 @@ The rate columns show mean **proportions** across seeds. Bold values exceed the 
 
 - **False alarms.** Of the 85 condition–seed observations, 18 exceeded the budget. All 18 involved blur followed by noise or additive noise at σ = 0.03, 0.05 or 0.08. We counted 4, 3, 4, 3 and 4 such conditions for M3 in seeds 0–4 (3.6 ± 0.5). Neither baseline exceeded 5% in any condition or seed.
 - **Detection sensitivity.** JPEG compression followed by cropping reduced M3 TPR to 32.28%. Reversing the order gave 42.48%. Rotation followed by cropping and JPEG compression gave the lowest TPR, 2.48%.
-- **Uncertainty.** Seven one-sided exact binomial tests yielded unadjusted p ≤ 0.05. None survived Holm or Benjamini–Hochberg adjustment across 85 tests. Because the seeds share prompts, we also pooled observations by test prompt. Neither the cluster-robust z test nor the prompt bootstrap detected a significant excess after Holm adjustment across 17 conditions at the 0.05 level. For `blurring+noise`, the z-test p-value rose from 0.0050 to 0.086. These tests address excess over the budget. A nonsignificant result does not establish compliance.
+- **Threshold trade-offs.** With cropping, mean TPR was 11.36%, 21.08% and 67.00% for M1, M2 and M3 at the 5% budget. The corresponding FPRs were 0.08%, 0.08% and 3.36%. These operating points do not establish superiority at matched FPR.
+- **Uncertainty.** Seven one-sided exact binomial tests yielded unadjusted p ≤ 0.05. None survived Holm or Benjamini–Hochberg adjustment across 85 tests. Because the seeds share prompts, we also pooled observations by test prompt. Neither the cluster-robust z test nor the prompt bootstrap detected a significant excess after Holm adjustment across 17 conditions at the 0.05 level. For `blurring+noise`, the raw z-test p-value was 0.00504 and the adjusted value was 0.0857. These tests address excess over the budget. A nonsignificant result does not establish compliance.
 - **Partition sensitivity.** The four above-budget means recurred in 96.3–99.9% of 1,000 re-splits of the same scores. These re-splits reuse the original images.
+
+### Pooled tests and sensitivity to shared initial seeds
+
+We tested for excess over the budget using 500 test prompts as clusters. We held calibration fixed and applied Holm adjustment to all 17 conditions separately for each test and budget. Each row below reports adjusted p-values. Full results cover the [1%](outputs_p3/metrics/pooled_cluster_test_alpha0.01.csv), [5%](outputs_p3/metrics/pooled_cluster_test_alpha0.05.csv) and [10%](outputs_p3/metrics/pooled_cluster_test_alpha0.1.csv) budgets.
+
+| Budget | Condition | Prompt z | Prompt bootstrap | Exploratory two-way z |
+|---|---|---:|---:|---:|
+| 5% | `blurring+noise` | 0.0857 | 0.1156 | 0.0801 |
+| 5% | `noise_s003` | 1.0000 | 1.0000 | 1.0000 |
+| 5% | `noise_s005` | 0.3908 | 0.4632 | 0.3666 |
+| 5% | `noise_s008` | 0.7352 | 0.8805 | 0.6971 |
+| 10% | `blurring+noise` | 0.0096 | 0.0170 | 0.0104 |
+| 10% | `noise_s003` | 0.6508 | 0.7000 | 0.6705 |
+| 10% | `noise_s005` | 0.0458 | 0.0645 | 0.0522 |
+| 10% | `noise_s008` | 0.0259 | 0.0392 | 0.0284 |
+
+For each of 20,000 bootstrap draws we resampled the 500 prompts with replacement. With observed count X, bootstrap count X* and 2,500 decisions, we counted X* ≥ 2X − 2,500α. Integer comparisons include exact ties. For blur followed by noise at 5%, 136 draws met the criterion, giving p = 0.00680 before adjustment.
+
+We also clustered by both prompt and initial latent seed argument. We summed the two cluster variance estimates and subtracted the intersection component, using G/(G−1) for each component with G groups. This sensitivity analysis concerns the test decisions. Dependence between calibration and test scores across seeds can remain. At 5%, none of the three cluster-based analyses detected a significant pooled excess after Holm adjustment. At 10%, the conclusion for σ = 0.05 depended on the test. The [analysis code](scripts_p3/26_pooled_cluster_test.py) retains the independent binomial calculation as a reference only. Script 21 reports historical diagnostics under independence. We use script 26 for pooled inference.
 
 ### Calibration size (E4)
 
@@ -95,7 +117,7 @@ We applied each seed-0 M3 threshold to the same 1,000 COCO val2017 photographs b
 
 ### Image-to-image regeneration (E8)
 
-We regenerated both images in each of 200 seed-0 pairs, once per strength. We excluded the 106 source pairs that overlapped with calibration. We evaluated the same 94 held-out pairs at each strength using the original seed-0 M3 threshold.
+We regenerated both images in each of 200 seed-0 pairs. We used a substitute prompt from the Gustavosta test split for each pair, held it fixed across labels and strengths and drew noise once per image and strength without setting a regeneration seed. The stored scores reproduce the estimates. Exact reconstruction of these images is unavailable. We excluded the 106 source pairs that overlapped with calibration. We evaluated the same 94 held-out pairs at each strength using the original seed-0 M3 threshold.
 
 [![Detection and false-positive rates with Wilson intervals for 94 held-out pairs](docs/figures/fig3.png)](docs/figures/fig3.png)
 
@@ -133,7 +155,7 @@ We embedded a 64-bit key in the non-watermarked images using the `dwtDctSvd` met
 
 **Figure 5. Additive noise on the same 500 non-watermarked test images.** The zero-noise point represents the unmodified control. Both detectors gave 4.2% FPR at σ = 0.01. At higher tested levels, FPR rose above the unmodified value for ROBIN and fell below it for Tree-Ring.
 
-Tree-Ring achieved 99.4% TPR and an AUC of 0.9991 on unmodified test inputs. We measured Tree-Ring FPR across [all 17 conditions](outputs_p3/treering/metrics/treering_fpr.csv). The selected rows below give 95% Wilson intervals for FPR. KS is the two-sample Kolmogorov–Smirnov distance from the unmodified score distribution over all 1,000 non-watermarked images. P(exc.) is the fraction of 1,000 re-splits with FPR above 5%.
+Tree-Ring achieved 99.4% TPR and an AUC of 0.9991 on unmodified test inputs. We measured Tree-Ring FPR across [all 17 conditions](outputs_p3/treering/metrics/treering_fpr.csv). We did not measure Tree-Ring TPR after post-processing. The selected rows below give 95% Wilson intervals for FPR. KS is the two-sample Kolmogorov–Smirnov distance from the unmodified score distribution over all 1,000 non-watermarked images. P(exc.) is the fraction of 1,000 re-splits with FPR above 5%.
 
 | Condition | ROBIN FPR (95% CI) | KS | P(exc.) | Tree-Ring FPR (95% CI) | KS | P(exc.) |
 |---|---|---:|---:|---|---:|---:|
@@ -164,13 +186,17 @@ python scripts_p3/12_compute_ci.py
 python scripts_p3/08c_eval_coco_real_fpr.py --attacks none jpeg_q50
 python scripts_p3/08d_eval_adaptive_regen.py
 python scripts_p3/28_e8_test_sources.py --root outputs_p3
+python scripts_p3/15_make_paper_tables.py
 python scripts_p3/17_run_quality_checks.py --root outputs_p3
 python scripts_p3/19_s1_split_check.py --root outputs_p3
 python scripts_p3/20_s1_e2_resplit.py --root outputs_p3
 python scripts_p3/26_pooled_cluster_test.py --root outputs_p3
+python scripts_p3/29_verify_reported_results.py --root outputs_p3
 ```
 
 The condition table uses the `all` rows of `e2_fpr_drift.csv` for means and the individual seed rows for exceedance counts. For Figure 3, we used `subset=test_half` and `alpha=0.05` in `e8_adaptive_regen_test_sources.csv`. We retain the full 200-source aggregation separately.
+
+The [verification script](scripts_p3/29_verify_reported_results.py) independently checks the main rates, E8 counts, re-split ranks, bootstrap tails and adjusted tests from the stored data. It requires NumPy, pandas and SciPy. No image generation or GPU is needed for this check.
 
 ### Experiment files
 
@@ -192,12 +218,12 @@ All scripts reside in [scripts_p3/](scripts_p3/). Output paths below are relativ
 | E10 Tree-Ring | `gen_treering_cuda.py`, `score_treering_cuda.py`, `22_treering_pilot_check.py` (ROBIN reproduction check), `23_treering_fpr.py` | `treering/metrics/` |
 | Bootstrap CIs | `12_compute_ci.py` | `metrics/ci_bootstrap.csv` |
 | Re-split, KS and multiplicity analyses | `19_s1_split_check.py`, `20_s1_e2_resplit.py`, `21_reviewer_local_bundle.py` | `metrics/s1_*`, `metrics/reviewer_local_bundle*` |
-| Pooled tests with clustering by test prompt | `26_pooled_cluster_test.py` | `metrics/pooled_cluster_test*` |
+| Pooled prompt tests and two-way sensitivity | `26_pooled_cluster_test.py` | `metrics/pooled_cluster_test*` |
 | Earlier tables and figures, quality checks | `15_make_paper_tables.py`, `16_make_paper_figures.py`, `25_make_flow_figure.py`, `17_run_quality_checks.py` | `tables/`, `figures/` |
 
 ### Regenerating images and comparator scores
 
-We used `sd2-community/stable-diffusion-2-1-base` in fp16 with DPM-Solver++ multistep, 50 steps and guidance 7.5. The main run used an NVIDIA RTX 4090 (24 GB), CUDA 12.1, PyTorch 2.3.1 and batch size 34. The generation scripts expect a separate `robin_official/` directory alongside the repository, including `optim_utils.py`, `inverse_stable_diffusion.py` and `ckpts/optimized_r5_15_step10.pt`. We do not redistribute the ROBIN code, checkpoint or image collections. We make the main-run images available through the corresponding author on reasonable request.
+We used `sd2-community/stable-diffusion-2-1-base` in fp16 with DPM-Solver++ multistep, 50 steps and guidance 7.5. The main run used an NVIDIA RTX 4090 (24 GB) and batch size 34. The main scoring log identifies Python 3.10. For E10, scoring resumed under Python 3.11 after 166 prompts in the Python 3.10 run. The setup specifies PyTorch 2.3.1 with CUDA 12.1, torchvision 0.18.1 and diffusers 0.27.2. A separate check recorded PyTorch 2.2.0 with CUDA 12.1 and diffusers 0.27.2. We cannot link that check to every run. The requirements file records installation settings, and the original environments are only partially documented. The generation scripts expect a separate `robin_official/` directory alongside the repository, including `optim_utils.py`, `inverse_stable_diffusion.py` and `ckpts/optimized_r5_15_step10.pt`. We do not redistribute the ROBIN code, checkpoint or image collections. We make the main-run images available through the corresponding author on reasonable request.
 
 | Experiment | Additional inputs and generation details |
 |---|---|
@@ -211,6 +237,6 @@ We provide aggregate comparator metrics. Recomputing E9 and E10 from individual 
 
 ### Figure and table versions
 
-The [five images above](docs/figures/) follow the current manuscript. The original [plot files](outputs_p3/figures/) and [CSV tables](outputs_p3/tables/) retain their earlier filenames and numbering. Scripts 15 and 16 generate the earlier tables and plots. Script 15 also writes `final_summary.csv` (74 MB), which we omit from the repository.
+The [five images above](docs/figures/) follow the current manuscript. The original [plot files](outputs_p3/figures/) and [CSV tables](outputs_p3/tables/) retain their earlier filenames and numbering. Scripts 15 and 16 generate the earlier tables and plots. We now restrict the E8 table and diagnostic plots to the 94 held-out sources. In [the operating-range summary](outputs_p3/metrics/operating_range_summary.csv), 67 of 85 condition–seed observations and 13 of 17 condition means were within the 5% budget. Script 15 also reconstructs `final_summary.csv` with one row per seed, method, budget and condition (765 individual rows and 153 aggregate rows). The aggregate rows describe the same observations and do not enter the denominator of 85.
 
 Script 25 creates the earlier `fig0_flow` example with the first seed-0 test pair. It reads the prompts, manifest, scores, splits, E2 metrics, thresholds from script 06, the regenerated image pair and the ROBIN checkpoint through the paths `IMG`, `R` and `CKPT`. Figure 1 above uses seed 4 and prompt 262. Script 28 retains the earlier `fig6_adaptive_regen_alpha0` filename for the analysis in Figure 3.

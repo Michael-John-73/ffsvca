@@ -1,9 +1,21 @@
-"""Diagnostic plots from the evaluation tables.
+"""
+scripts_p3/16_make_paper_figures.py
 
-We retained the original figure identifiers in the filenames. The final
-manuscript uses a separate layout and numbering scheme. The regeneration
-plot here summarizes all available sources. We used 28_e8_test_sources.py
-to restrict the reported analysis to 94 test sources.
+We generate supporting figures from stored metrics. The legacy figure numbers
+can differ from the current manuscript. For E8 we plot only held-out sources
+and use a separate filename to preserve the plot from 28_e8_test_sources.py.
+
+Figure 1: FPR-per-attack bar chart (M1/M2/M3) at primary alpha=0.05.
+Figure 2: ROC-like (FPR, TPR) scatter colored by method, faceted by family.
+Figure 3: Calibration-size sensitivity (E4) lineplot.
+Figure 4: Severity-sweep curves (JPEG quality, additive noise sigma) for M3.
+Figure 5: COCO real-image FPR bar chart with Wilson CI (E7, M3).
+Figure 6: Diffusion-regeneration TPR and FPR with Wilson intervals (E8, M3, test_half).
+Figure 7: Score-distribution histogram (cal_clean vs test_clean@none vs
+          test_watermarked@none). Absorbs the descriptive role of the
+          deprecated E3 script.
+
+Uses matplotlib only. All figures written to outputs_p3/figures/.
 """
 from __future__ import annotations
 
@@ -27,7 +39,7 @@ def _save(fig, out: Path) -> None:
 
 
 def fig1(e2: pd.DataFrame, alpha: float, out: Path):
-    sub = e2[(e2.alpha == alpha) & (e2.attack_id != "_worst")].copy()
+    sub = e2[(e2.alpha == alpha) & (e2.attack_id != "_worst") & (e2.gen_seed != "all")].copy()
     pivot = sub.pivot_table(index="attack_id", columns="method",
                             values="empirical_fpr").fillna(0.0)
     fig, ax = plt.subplots(figsize=(10, 4))
@@ -54,7 +66,7 @@ GROUP_LABEL = {
 
 
 def fig2(e2: pd.DataFrame, alpha: float, out: Path):
-    sub = e2[(e2.alpha == alpha) & (e2.attack_id != "_worst")].copy()
+    sub = e2[(e2.alpha == alpha) & (e2.attack_id != "_worst") & (e2.gen_seed != "all")].copy()
     fams = sorted(sub.family.unique())
     fig, axes = plt.subplots(1, max(1, len(fams)), figsize=(4 * len(fams), 4),
                              squeeze=False)
@@ -79,7 +91,7 @@ def fig3(e4: pd.DataFrame, alpha: float, out: Path):
     seeds = sorted(per_seed.gen_seed.astype(str).unique())
     for i, s in enumerate(seeds):
         d = per_seed[per_seed.gen_seed.astype(str) == s].sort_values("size_effective")
-        # We offset the error bars horizontally to separate the seeds.
+        # small multiplicative jitter so the per-seed error bars do not overlap
         x = d.size_effective * (1 + 0.03 * (i - (len(seeds) - 1) / 2))
         ax.errorbar(x, d.fpr_mean, yerr=d.fpr_std, marker="o", ms=3, ls="none",
                     capsize=2, alpha=0.7, label=f"seed {s} (mean $\\pm$ resampling std)")
@@ -89,7 +101,7 @@ def fig3(e4: pd.DataFrame, alpha: float, out: Path):
     ax.set_xscale("log")
     ax.set_xticks([30, 50, 100, 200, 500])
     ax.set_xticklabels(["30", "50", "100", "200", "500"])
-    # We hide minor tick labels to avoid overlap on the log scale.
+    # log axis adds minor labels (4x10^1, 3x10^2, ...) that overlap the major ones
     ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.set_xlabel("Calibration size $n_{cal}$")
     ax.set_ylabel("Empirical FPR (17-condition pool)")
@@ -100,14 +112,14 @@ def fig3(e4: pd.DataFrame, alpha: float, out: Path):
 
 
 def _extract_severity(attack_id: str, family_prefix: str) -> float | None:
-    """We extract JPEG quality or noise standard deviation from a condition ID."""
+    """attack_id like 'jpeg_q50' or 'noise_s003' -> 50.0 or 0.03."""
     m = re.match(rf"^{family_prefix}_([qs])(\d+)$", attack_id)
     if not m:
         return None
     key, num = m.group(1), m.group(2)
     if key == "q":
         return float(num)
-    # The numeric suffix represents 100 times the noise standard deviation.
+    # noise ids encode sigma*100 (s001 -> 0.01, s008 -> 0.08)
     return int(num) / 100.0
 
 
@@ -163,22 +175,23 @@ def fig5_coco(e7: pd.DataFrame, alpha: float, out: Path):
 
 
 def fig6_adaptive(e8: pd.DataFrame, alpha: float, out: Path):
-    sub = e8[(e8.alpha == alpha) & (e8.method == "M3")].sort_values("strength")
+    sub = e8[(e8.alpha == alpha) & (e8.method == "M3") &
+             (e8.subset == "test_half")].sort_values("strength")
     if sub.empty:
-        return
+        raise ValueError(f"No held-out E8 estimates for alpha={alpha}")
     fig, ax = plt.subplots(figsize=(6, 4))
     yerr_lo = sub.tpr - sub.tpr_ci_lo
     yerr_hi = sub.tpr_ci_hi - sub.tpr
     ax.errorbar(sub.strength, sub.tpr,
                 yerr=[yerr_lo.values, yerr_hi.values],
-                marker="o", capsize=4, label="TPR, regenerated watermarked (95% Wilson CI)")
-    if "fpr" in sub.columns and sub.fpr.notna().any():
-        ax.errorbar(sub.strength, sub.fpr, marker="s",
-                    label="FPR, regenerated non-watermarked control")
+                marker="o", capsize=4, label="TPR (95% Wilson CI)")
+    ax.errorbar(sub.strength, sub.fpr,
+                yerr=[(sub.fpr - sub.fpr_ci_lo).values, (sub.fpr_ci_hi - sub.fpr).values],
+                marker="s", capsize=4, label="Control FPR (95% Wilson CI)")
     ax.axhline(alpha, ls="--", color="black", lw=1, label=f"alpha={alpha}")
     ax.set_xlabel("Regeneration strength")
     ax.set_ylabel("rate")
-    ax.set_title("E8 diffusion-regeneration (M3)")
+    ax.set_title(f"E8 regeneration (M3), held-out sources (n={int(sub.n_wm.iloc[0])})")
     ax.legend()
     fig.tight_layout()
     _save(fig, out)
@@ -231,10 +244,13 @@ def main():
         fig5_coco(pd.read_csv(e7_path), args.alpha,
                   args.out_dir / f"fig5_coco_real_fpr_alpha{args.alpha}")
 
-    e8_path = args.metrics_dir / "e8_adaptive_regen.csv"
+    e8_path = args.metrics_dir / "e8_adaptive_regen_test_sources.csv"
     if e8_path.exists():
+        alpha_label = str(args.alpha).replace(".", "_")
         fig6_adaptive(pd.read_csv(e8_path), args.alpha,
-                      args.out_dir / f"fig6_adaptive_regen_alpha{args.alpha}")
+                      args.out_dir / f"fig6_adaptive_regen_test_half_alpha{alpha_label}")
+    elif (args.metrics_dir / "e8_adaptive_regen.csv").exists():
+        print("[16] We skipped E8 because only historical all-source estimates are available.")
 
     if args.splits_dir.exists():
         fig7_score_hist(args.splits_dir,

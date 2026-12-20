@@ -1,15 +1,21 @@
-"""Sensitivity of unmodified FPR to the prompt partition.
+"""
+scripts_p3/19_s1_split_check.py
 
-We repartitioned the stored scores 2,000 times, sharing each partition
-across generation seeds. We recalibrated M3 within each split and examined
-the resulting FPR variation and correlations. We used a beta-binomial
-reference to describe the independent-sampling case.
+We compare M3's FPR on unmodified images for the stored prompt partition
+(split_seed=42) with the reference value 1 - k/(n+1) and with the distribution
+of the five-seed mean over shared random 50/50 partitions. The reference model
+uses independent seeds. We also report the observed cross-seed correlations.
+
+We compute inclusive percentile ranks from total false-positive counts. Every
+seed has the same test size in each partition, so comparing totals is equivalent
+to comparing the seed means and includes all exact ties.
 """
 from __future__ import annotations
 
 import argparse
+from fractions import Fraction
 from itertools import combinations
-from math import ceil, sqrt
+from math import sqrt
 from pathlib import Path
 
 import numpy as np
@@ -18,11 +24,14 @@ import pandas as pd
 ALPHAS = (0.01, 0.05, 0.10)
 
 
-def m3_fpr(cal: np.ndarray, test: np.ndarray, alpha: float) -> float:
-    n = len(cal)
-    k = ceil((n + 1) * (1 - alpha))
-    tau = np.inf if k > n else np.sort(cal)[k - 1]
-    return float(np.mean(test > tau))
+def m3_rank(n: int, alpha: float) -> int:
+    """Exact ceil((n + 1) * (1 - alpha)) for the specified decimal budget."""
+    return n + 1 - int((n + 1) * Fraction(str(alpha)))
+
+
+def fp_count(cal: np.ndarray, test: np.ndarray, k: int) -> int:
+    tau = np.inf if k > len(cal) else np.sort(cal)[k - 1]
+    return int(np.count_nonzero(test > tau))
 
 
 def main():
@@ -32,6 +41,8 @@ def main():
     ap.add_argument("--rng_seed", type=int, default=12345)
     ap.add_argument("--out", type=Path, default=None)
     args = ap.parse_args()
+    if args.resplits < 1:
+        ap.error("--resplits must be positive")
     out = args.out or args.root / "metrics" / "s1_split_check.txt"
     lines: list[str] = []
 
@@ -53,29 +64,38 @@ def main():
     log(f"cal prompt sets identical across seeds: {same}; |cal|={len(cal_sets[seeds[0]])}")
 
     log("\n== B. Reproduced M3 FPR on none (stored split_seed=42)")
-    obs = {a: [] for a in ALPHAS}
+    n = len(cal_sets[seeds[0]])
+    m = nw.pid.nunique() - n
+    if not same or n != nw.pid.nunique() // 2 or not n:
+        raise ValueError("Expected one shared 50/50 calibration partition.")
+    test_ids = set(nw.pid) - cal_sets[seeds[0]]
+    ranks = {a: m3_rank(n, a) for a in ALPHAS}
+    obs_counts = {a: [] for a in ALPHAS}
     for s in seeds:
         c = cal[cal.seed == s].score_z.to_numpy()
         t = test[test.seed == s].score_z.to_numpy()
-        row = [m3_fpr(c, t, a) for a in ALPHAS]
-        for a, v in zip(ALPHAS, row):
-            obs[a].append(v)
-        log(f"seed {s}: n={len(c)} m={len(t)} FPR@.01={row[0]:.4f} @.05={row[1]:.4f} @.10={row[2]:.4f}")
-    n, m = len(cal[cal.seed == seeds[0]]), len(test[test.seed == seeds[0]])
+        if len(c) != n or len(t) != m or set(test[test.seed == s].prompt_id.astype(int)) != test_ids:
+            raise ValueError(f"Unexpected calibration or test partition for seed {s}.")
+        if not np.isfinite(c).all() or not np.isfinite(t).all():
+            raise ValueError(f"Non-finite scores for seed {s}.")
+        for a in ALPHAS:
+            obs_counts[a].append(fp_count(c, t, ranks[a]))
+        row = [obs_counts[a][-1] / m for a in ALPHAS]
+        log(f"seed {s}: n={n} m={m} FPR@.01={row[0]:.4f} @.05={row[1]:.4f} @.10={row[2]:.4f}")
     uniq = nw.groupby("seed").score_z.nunique().min()
     log(f"min unique scores per seed (ties check): {uniq} of {n + m}")
 
     log("\n== C. Expected value under exchangeability (independent seeds)")
     S = len(seeds)
     for a in ALPHAS:
-        k = ceil((n + 1) * (1 - a))
+        k = ranks[a]
         a_, b_ = n - k + 1, k
         mu = a_ / (n + 1)
         var_r = a_ * b_ / ((a_ + b_) ** 2 * (a_ + b_ + 1))
-        # Total variance equals Var(r) + E[r(1-r)]/m.
+        # law of total variance: Var(r) + E[r(1-r)]/m
         sd_seed = sqrt(var_r + (mu * (1 - mu) - var_r) / m)
-        mean_obs = float(np.mean(obs[a]))
-        sd_obs = float(np.std(obs[a], ddof=1))
+        mean_obs = sum(obs_counts[a]) / (m * S)
+        sd_obs = float(np.std(obs_counts[a], ddof=1)) / m
         z = (mean_obs - mu) / (sd_seed / sqrt(S))
         log(f"alpha={a}: k={k} E[FPR]={mu:.5f} sd/seed={sd_seed:.5f} | "
             f"obs mean={mean_obs:.5f} obs sd={sd_obs:.5f} | z(mean)={z:+.2f} | "
@@ -85,23 +105,26 @@ def main():
     rng = np.random.default_rng(args.rng_seed)
     pids = np.array(sorted(nw.pid.unique()))
     by_seed = {s: nw[nw.seed == s].set_index("pid").score_z.reindex(pids).to_numpy() for s in seeds}
-    n_cal = len(pids) // 2
-    means = {a: np.empty(args.resplits) for a in ALPHAS}
-    per_seed_all = {a: [] for a in ALPHAS}
+    if any(not np.isfinite(v).all() for v in by_seed.values()):
+        raise ValueError("Each prompt must have one finite unmodified score per seed.")
+    counts = {a: np.empty((args.resplits, S), dtype=np.int64) for a in ALPHAS}
     for r in range(args.resplits):
         perm = rng.permutation(len(pids))
-        ci, ti = perm[:n_cal], perm[n_cal:]
+        ci, ti = perm[:n], perm[n:]
         for a in ALPHAS:
-            vals = [m3_fpr(by_seed[s][ci], by_seed[s][ti], a) for s in seeds]
-            means[a][r] = np.mean(vals)
-            per_seed_all[a].extend(vals)
+            counts[a][r] = [fp_count(by_seed[s][ci], by_seed[s][ti], ranks[a]) for s in seeds]
     for a in ALPHAS:
-        mo = float(np.mean(obs[a]))
-        pct = float(np.mean(means[a] <= mo)) * 100
-        log(f"alpha={a}: re-split mean of 5-seed mean={means[a].mean():.5f} "
-            f"(2.5-97.5%: {np.percentile(means[a], 2.5):.5f}-{np.percentile(means[a], 97.5):.5f}) | "
-            f"per-seed re-split sd={np.std(per_seed_all[a], ddof=1):.5f} | "
-            f"split_seed=42 value={mo:.5f} at percentile {pct:.1f}%")
+        observed = sum(obs_counts[a])
+        totals = counts[a].sum(axis=1)
+        inclusive = int(np.count_nonzero(totals <= observed))
+        ties = int(np.count_nonzero(totals == observed))
+        pct = 100 * inclusive / args.resplits
+        means = totals / (m * S)
+        log(f"alpha={a}: re-split mean of {S}-seed mean={means.mean():.5f} "
+            f"(2.5-97.5%: {np.percentile(means, 2.5):.5f}-{np.percentile(means, 97.5):.5f}) | "
+            f"per-seed re-split sd={np.std(counts[a], ddof=1) / m:.5f} | "
+            f"split_seed=42 value={observed / (m * S):.5f} ({observed}/{m * S}) "
+            f"at inclusive percentile {pct:.2f}% (<= observed: {inclusive}/{args.resplits}, ties: {ties})")
 
     log("\n== E. Cross-seed dependence of non-watermarked none scores (same prompt)")
     mat = np.vstack([by_seed[s] for s in seeds])
@@ -113,6 +136,7 @@ def main():
     icc = (msb - msw) / (msb + (S - 1) * msw)
     log(f"ICC(1) of prompt effect: {icc:.3f}")
 
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     log(f"\nwritten -> {out}")
 
