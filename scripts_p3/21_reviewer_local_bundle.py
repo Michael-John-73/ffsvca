@@ -1,20 +1,10 @@
-"""
-scripts_p3/21_reviewer_local_bundle.py
+"""Supplementary diagnostics from the archived score tables.
 
-We run these local analyses on our stored SD2.1 scores and stored split:
-  S2  We compute the KS distance between the non-watermarked score distributions under `none` and under
-      each condition (a lower bound on the total-variation distance of Definition 3), and
-      the empirical FPR shift at the M3 threshold.
-  S3  Multiplicity: we compute one-sided exact binomial p-values for H0: r_a(c) <= alpha per
-      condition-seed (conditional on the realized calibration set, Remark 1), with Holm
-      and Benjamini-Hochberg across the 85 observations; we also run pooled-over-seeds tests per
-      condition with Holm across the 17 conditions.
-  S6  We compute the power of the one-sided exact binomial test (level 0.05) and of the rule
-      "empirical FPR > alpha" to detect true FPRs above the budget, for m=500 and m=2500.
-  M4  Augmented calibration: we compute the conformal threshold on the union of non-watermarked
-      calibration scores of all 17 conditions.
-  M5  We evaluate alternative same-objective rules: (a) calibration-conditional (PAC) threshold with
-      P(r(C) <= alpha) >= 1-delta, delta=0.1; (b) condition-wise oracle calibration.
+We examined shifts in non-watermarked scores and FPR, multiple testing,
+binomial sensitivity and alternative calibration rules. The pooled binomial
+calculation assumes independent observations. For the manuscript analysis
+of shared prompts across seeds, we used 26_pooled_cluster_test.py.
+The additional calibration rules here are exploratory.
 """
 from __future__ import annotations
 
@@ -37,7 +27,7 @@ def conformal_tau(cal: np.ndarray, alpha: float) -> float:
 
 
 def pac_tau(cal: np.ndarray, alpha: float, delta: float) -> float:
-    """We return the smallest order statistic z_(k) with P(r(C) <= alpha) >= 1-delta, r ~ Beta(n-k+1, k)."""
+    """We use the first rank k satisfying the beta tail criterion, or infinity."""
     n = len(cal)
     s = np.sort(cal)
     for k in range(1, n + 1):
@@ -99,7 +89,7 @@ def main():
     n = len(D[(seeds[0], "none")]["cal_nw"])
     log(f"seeds={seeds} conditions={len(attacks)} n_cal={n} m_test={m}")
 
-    # ---------------- S2
+    # S2. Distributional shifts and absolute FPR changes
     log("\n== S2: KS distance (non-watermarked none vs condition), seed mean over 5 seeds")
     log(f"{'condition':26s} KS_mean  KS_min  KS_max  |dFPR|@M3,a=.05 (mean)")
     s2_rows = []
@@ -112,7 +102,7 @@ def main():
         s2_rows.append((a, np.mean(ks), np.min(ks), np.max(ks), np.mean(dfpr)))
         log(f"{a:26s} {np.mean(ks):.3f}    {np.min(ks):.3f}   {np.max(ks):.3f}   {np.mean(dfpr):.4f}")
 
-    # ---------------- S3
+    # S3. Exact binomial tests and multiplicity adjustments
     log("\n== S3: multiplicity (one-sided exact binomial, H0: r_a(c) <= alpha, conditional on C)")
     for al in ALPHAS:
         obs_p, obs_lab, pooled = [], [], {}
@@ -140,22 +130,22 @@ def main():
             + (", ".join(f"{a} (X={pooled[a][0]}, FPR={pooled[a][0] / (m * len(seeds)):.4f}, p={pooled[a][1]:.2e})"
                          for a, r in zip(attacks, hp) if r) or "-"))
 
-    # ---------------- S6
+    # S6. Binomial sensitivity calculations
     log("\n== S6: power to detect true FPR above the budget (one-sided exact binomial, level 0.05)")
     for al in ALPHAS:
         for M in (500, 2500):
-            c = int(binom.isf(0.05, M, al)) + 1  # smallest c with P(X>=c | al) <= .05
+            c = int(binom.isf(0.05, M, al)) + 1  # Smallest c with P(X >= c | alpha) <= 0.05
             while binom.sf(c - 1, M, al) > 0.05:
                 c += 1
             parts = []
             for mult in (1.2, 1.4, 1.6, 2.0):
                 p = al * mult
                 pw = binom.sf(c - 1, M, p)
-                pr = binom.sf(int(np.floor(al * M)), M, p)  # P(empirical > alpha)
+                pr = binom.sf(int(np.floor(al * M)), M, p)  # Probability that the empirical FPR exceeds alpha
                 parts.append(f"FPR={p:.3f}: power={pw:.2f}, P(emp>a)={pr:.2f}")
             log(f"alpha={al} m={M} (reject if count >= {c}; size={binom.sf(c - 1, M, al):.3f}): " + "; ".join(parts))
 
-    # ---------------- M4 / M5
+    # Exploratory calibration rules M4 and M5
     log(f"\n== M4/M5: alternative same-objective rules (delta={args.delta} for PAC)")
     rows = []
     for al in ALPHAS:

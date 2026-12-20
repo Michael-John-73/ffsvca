@@ -1,19 +1,10 @@
-"""
-scripts_p3/11_eval_failure_conditions.py
+"""Condition counts above the nominal FPR budget (E5).
 
-E5: Our failure-condition analysis (Section 5.5).
-
-We compute thresholds per seed and never pool them. We compute the metrics
-independently per gen_seed, then append a cross-seed mean/std aggregate row
-(gen_seed = "all").
-
-For each (method, alpha, gen_seed) we compute:
-    V_t            = total number of violating attacks (empirical_fpr > alpha)
-    ViolationRate  = V_t / |attacks|
-    delta_fpr_OOD  = mean empirical_fpr - alpha over cross-family composite attacks
-    failing_attacks = ";"-joined list of failing attack_ids
-
-We write: outputs_p3/metrics/e5_failure_conditions.csv
+For each method, seed and budget, we counted conditions with empirical FPR
+strictly above alpha. The field V_t stores the count denoted by V_s in the
+manuscript. ViolationRate divides this count by the number of conditions.
+The delta_fpr_OOD fields summarize FPR minus alpha for the two three-stage
+composites. These are descriptive comparisons.
 """
 from __future__ import annotations
 

@@ -1,44 +1,14 @@
-"""
-scripts_p3/score_dwtdctsvd.py
+"""DWT-DCT-SVD embedding and bit-accuracy scores (E9, Appendix C).
 
-We produce outputs_p3/scores/dwtdctsvd_scores.csv here; 08e consumes it.
+We embedded a fixed 64-bit key in a copy of each source image using
+the invisible-watermark library. We decoded both labels under three
+conditions (unmodified, JPEG quality 50 and center cropping) and used
+the fraction of matching bits as the detection score. We assigned each
+source ID to one partition across all conditions and both labels.
+08e_eval_dwtdctsvd_comparator.py uses only the unmodified non-watermarked
+calibration scores to set the threshold.
 
-Our detector: DwtDctSvd from the invisible-watermark library
-    https://github.com/ShieldMnt/invisible-watermark  (MIT)
-    pip install invisible-watermark
-It is the watermark used by the public Stable Diffusion v1.5 / v2.1 release.
-
-We chose it as a *different family* than ROBIN: spatial-domain DWT + block DCT
-+ SVD with a fixed-length bit-message key, and no DDIM inversion step.
-Our intent (App D / E9) is to show that our fixed-FPR verification
-protocol generalizes across detector families, not to compare detector
-strengths.
-
-Our pipeline per clean source image:
-    1. We embed a fixed K-bit key into a copy -> "watermarked" image.
-    2. For each attack in {none, jpeg_q50, cropping}:
-         a. we apply the attack to the clean image -> decode bits -> bit_acc_clean
-         b. we apply the attack to the watermarked -> decode bits -> bit_acc_wm
-       (We take bit accuracy under the same fixed key as the natural score; for
-        clean images it concentrates near 0.5 by chance, for
-        watermarked images it concentrates near 1.0 and degrades with
-        attack severity.)
-    3. score_z = bit_acc  (higher = more watermark-like, matching the
-       convention we use elsewhere).
-
-Our split assignment:
-    cal_ratio of clean@none rows -> split=cal
-    everything else              -> split=test
-
-Our output columns:
-    image_id, attack_id, source_label, split, score_z
-
-CLI:
-    python scripts_p3/score_dwtdctsvd.py \
-        --clean_dir outputs_p3/clean \
-        --out outputs_p3_appd/scores/dwtdctsvd_scores.csv \
-        --num_images 1000 --cal_ratio 0.5 --split_seed 42 \
-        --key_len 64 --gen_seed 0
+    python scripts_p3/score_dwtdctsvd.py --clean_dir outputs_p3/clean/seed_0 --out outputs_p3_appd/scores/dwtdctsvd_scores.csv --num_images 1000 --cal_ratio 0.5 --split_seed 42 --key_len 64 --gen_seed 0
 """
 from __future__ import annotations
 
@@ -52,7 +22,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-# We import lazily: invisible-watermark + cv2 are only required at runtime.
+# We load the watermarking library and OpenCV at runtime.
 def _load_imwatermark():
     try:
         import cv2  # noqa: F401
@@ -66,7 +36,7 @@ def _load_imwatermark():
     return WatermarkEncoder, WatermarkDecoder
 
 
-# ---- attacks ----------------------------------------------------------------
+# Post-processing conditions
 
 def attack_none(img: Image.Image) -> Image.Image:
     return img.copy()
@@ -80,7 +50,7 @@ def attack_jpeg_q50(img: Image.Image) -> Image.Image:
 
 
 def attack_cropping(img: Image.Image, ratio: float = 0.75) -> Image.Image:
-    """We center-crop to `ratio` of each side, then resize back to original size."""
+    """We retain the central fraction of each side and restore the original size."""
     w, h = img.size
     cw, ch = int(w * ratio), int(h * ratio)
     left, top = (w - cw) // 2, (h - ch) // 2
@@ -94,7 +64,7 @@ ATTACKS = {
 }
 
 
-# ---- key + encode/decode helpers --------------------------------------------
+# Key generation, embedding and decoding
 
 def make_bit_key(key_len: int, seed: int) -> List[int]:
     rng = np.random.default_rng(seed)
@@ -108,7 +78,7 @@ def encode_image(encoder, bgr_np, key_bits: List[int]) -> np.ndarray:
 
 def decode_bit_accuracy(decoder, bgr_np, key_bits: List[int]) -> float:
     decoded = decoder.decode(bgr_np, "dwtDctSvd")
-    # decoded is a list/array of bits length == key_len
+    # Decoded key bits
     arr = np.asarray(decoded, dtype=np.int32).reshape(-1)
     key = np.asarray(key_bits, dtype=np.int32).reshape(-1)
     n = min(arr.size, key.size)
@@ -117,10 +87,10 @@ def decode_bit_accuracy(decoder, bgr_np, key_bits: List[int]) -> float:
     return float(np.mean(arr[:n] == key[:n]))
 
 
-# ---- main -------------------------------------------------------------------
+# Image conversion, partitioning and scoring
 
 def pil_to_bgr(img: Image.Image) -> np.ndarray:
-    """We convert PIL RGB -> OpenCV BGR uint8 ndarray."""
+    """We convert PIL RGB pixels to an unsigned 8-bit BGR array for OpenCV."""
     arr = np.asarray(img.convert("RGB"), dtype=np.uint8)
     return arr[:, :, ::-1].copy()
 
@@ -154,7 +124,7 @@ def main():
     ap.add_argument("--key_len", type=int, default=64,
                     help="Watermark message length in bits.")
     ap.add_argument("--gen_seed", type=int, default=0,
-                    help="Seed for the bit key (single seed for App D).")
+                    help="Seed for the bit key (single seed for Appendix C).")
     ap.add_argument("--cal_ratio", type=float, default=0.5)
     ap.add_argument("--split_seed", type=int, default=42)
     ap.add_argument("--attacks", nargs="+", default=list(ATTACKS.keys()))

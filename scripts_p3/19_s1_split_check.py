@@ -1,19 +1,9 @@
-"""
-scripts_p3/19_s1_split_check.py
+"""Sensitivity of unmodified FPR to the prompt partition.
 
-We check whether M3's unmodified-condition FPR is systematically below the
-split-conformal expectation 1 - k/(n+1), and whether that is due to the single prompt
-partition (split_seed=42) shared by all generation seeds.
-
-Our steps
-  A. We confirm the cal/test prompt partition is identical across seeds.
-  B. We reproduce per-seed M3 FPR on `none` from the stored splits.
-  C. We compare the 5-seed mean with 1 - k/(n+1) using the Beta(n-k+1, k) + Binomial(m, r)
-     model of Remark 1 (independent seeds).
-  D. We re-split: R random 50/50 prompt partitions (shared across seeds, as in our
-     pipeline) -> distribution of the 5-seed mean FPR; we locate split_seed=42 in it.
-  E. Cross-seed dependence: we correlate non-watermarked `none` scores of the same
-     prompt across generation seeds.
+We repartitioned the stored scores 2,000 times, sharing each partition
+across generation seeds. We recalibrated M3 within each split and examined
+the resulting FPR variation and correlations. We used a beta-binomial
+reference to describe the independent-sampling case.
 """
 from __future__ import annotations
 
@@ -82,7 +72,7 @@ def main():
         a_, b_ = n - k + 1, k
         mu = a_ / (n + 1)
         var_r = a_ * b_ / ((a_ + b_) ** 2 * (a_ + b_ + 1))
-        # law of total variance: Var(r) + E[r(1-r)]/m
+        # Total variance equals Var(r) + E[r(1-r)]/m.
         sd_seed = sqrt(var_r + (mu * (1 - mu) - var_r) / m)
         mean_obs = float(np.mean(obs[a]))
         sd_obs = float(np.std(obs[a], ddof=1))

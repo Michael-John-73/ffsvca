@@ -1,23 +1,13 @@
-"""
-scripts_p3/15_make_paper_tables.py
+"""CSV exports and descriptive summaries for the evaluation.
 
-We emit the canonical paper tables as CSV (machine-readable) for inclusion
-in the manuscript. We also absorb our previous 13_build_operating_range_summary
-and 14_build_final_summary scripts here.
+We retained the original table numbers in filenames for compatibility.
+Manuscript table numbers follow the final article layout. The E8 export
+summarizes all 200 sources. We report the 94 test sources separately using
+28_e8_test_sources.py. The E9 export corresponds to Appendix C.
 
-Tables we produce (default alpha = 0.05):
-    Table 1: threshold method comparison (M1/M2/M3) at alpha=0.05
-    Table 2: FPR drift summary per family + worst-case (M3 only)
-    Table 3: failure-condition summary (V_t, ViolationRate, OOD drift)
-    Table 4: calibration-size sensitivity (E4)
-    Table 5: COCO real FPR (E7)
-    Table 6: adaptive regeneration TPR/FPR vs strength (E8)
-    operating_range_summary.csv (per method/alpha, safe vs unsafe families)
-    final_summary.csv (merged E1/E2/E5 + CI per (method,alpha,attack_id))
-
-Our output dirs:
-    outputs_p3/tables/ (paper tables)
-    outputs_p3/metrics/ (summary CSVs)
+The operating-range export counts both per-seed and aggregate rows.
+The final summary joins on method, budget and condition without a seed
+key. We use the underlying per-seed metrics for condition-seed counts.
 """
 from __future__ import annotations
 
@@ -87,7 +77,7 @@ def main():
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
-    # --- Table 1 ---
+    # Threshold comparison (E1)
     e1 = pd.read_csv(args.metrics_dir / "e1_threshold_comparison.csv")
     t1 = e1[e1.alpha == args.alpha].pivot_table(
         index="attack_id", columns="method",
@@ -95,18 +85,18 @@ def main():
     ).round(4)
     t1.to_csv(args.out_dir / f"table1_threshold_comparison_alpha{args.alpha}.csv")
 
-    # --- Table 2 ---
+    # FPR relative to the M3 budget (E2)
     e2 = pd.read_csv(args.metrics_dir / "e2_fpr_drift.csv")
     t2 = e2[(e2.alpha == args.alpha) & (e2.method == "M3")]
     t2.to_csv(args.out_dir / f"table2_fpr_drift_m3_alpha{args.alpha}.csv", index=False)
 
-    # --- Table 3 ---
+    # Exceedance counts (E5)
     e5 = pd.read_csv(args.metrics_dir / "e5_failure_conditions.csv")
     t3 = e5[e5.alpha == args.alpha]
     t3.to_csv(args.out_dir / f"table3_failure_conditions_alpha{args.alpha}.csv",
               index=False)
 
-    # --- Table 4 ---
+    # Calibration sample size (E4)
     e4_path = args.metrics_dir / "e4_calibration_size.csv"
     if e4_path.exists():
         e4 = pd.read_csv(e4_path)
@@ -114,7 +104,7 @@ def main():
         t4.to_csv(args.out_dir / f"table4_calibration_size_alpha{args.alpha}.csv",
                   index=False)
 
-    # --- Table 5: COCO real FPR (E7) ---
+    # MS COCO false positives (E7)
     e7_path = args.metrics_dir / "e7_coco_real_fpr.csv"
     if e7_path.exists():
         e7 = pd.read_csv(e7_path)
@@ -122,7 +112,7 @@ def main():
         t5.to_csv(args.out_dir / f"table5_coco_real_fpr_alpha{args.alpha}.csv",
                   index=False)
 
-    # --- Table 6: adaptive regen (E8) ---
+    # Regeneration results for all available sources (E8)
     e8_path = args.metrics_dir / "e8_adaptive_regen.csv"
     if e8_path.exists():
         e8 = pd.read_csv(e8_path)
@@ -130,9 +120,8 @@ def main():
         t6.to_csv(args.out_dir / f"table6_adaptive_regen_alpha{args.alpha}.csv",
                   index=False)
 
-    # --- Table 7: DwtDctSvd cross-family comparator (E9, App D) ---
-    # For App D we use a separate output root (outputs_p3_appd/) so we do not
-    # pollute our primary ROBIN outputs (outputs_p3/).
+    # DWT-DCT-SVD comparison (E9, Appendix C)
+    # The original output path retains the earlier appendix label.
     appd_root = args.metrics_dir.parent.parent / "outputs_p3_appd"
     e9_path = appd_root / "metrics" / "e9_dwtdctsvd_comparator.csv"
     if e9_path.exists():
@@ -143,7 +132,7 @@ def main():
         t7.to_csv(t7_out_dir / f"table7_dwtdctsvd_comparator_alpha{args.alpha}.csv",
                   index=False)
 
-    # --- Absorbed: operating-range + final summary ---
+    # Supplementary CSV summaries
     write_operating_range_summary(
         e2, args.metrics_dir / "operating_range_summary.csv")
     write_final_summary(args.metrics_dir,

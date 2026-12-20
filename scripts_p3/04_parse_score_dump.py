@@ -1,33 +1,11 @@
-"""
-scripts_p3/04_parse_score_dump.py
+"""Conversion of ROBIN distance files to a common score table.
 
-We parse the score JSON dumps that 03_score_attacks.py (OpenVINO) /
-03_score_attacks_cuda.py (CUDA) produce into the canonical scores_raw.csv
-that the rest of our pipeline uses.
+We combined the scores.json files under the input directory and looked up
+each condition in the manifest. We defined score_z as the negative distance,
+so higher values favor watermark detection. Labels 0 and 1 denote
+non-watermarked and watermarked images, respectively.
 
-Our score convention (as in the paper):
-    z = -d   (z = score_z, d = ROBIN inversion distance)
-We read higher z as more confident watermark presence.
-
-We expect this input layout (per attack run, configurable via --scores_dir):
-    <scores_dir>/<attack_id>/scores.json
-        {
-          "attack_id": "jpeg+cropping",
-          "items": [
-            {"prompt_id": "000000", "seed": 0, "label": 0, "distance": 1.234},
-            {"prompt_id": "000000", "seed": 0, "label": 1, "distance": 0.456},
-            ...
-          ]
-        }
-    We use label = 0 for CLEAN and label = 1 for WATERMARKED.
-
-We write:
-    outputs_p3/scores/scores_raw.csv
-    columns: prompt_id, seed, attack_id, family, label, distance, score_z
-
-We read `family` from outputs_p3/manifests/attack_manifest.json (our single
-source of truth, kept in sync with 02_build_attack_manifest.py) rather than
-duplicating a lookup table here.
+The default output is outputs_p3/scores/scores_raw.csv.
 """
 from __future__ import annotations
 

@@ -1,22 +1,10 @@
-"""
-scripts_p3/08d_eval_adaptive_regen.py
+"""Regeneration diagnostics across all available source pairs (E8).
 
-E8: Our adaptive regeneration stress test.
-
-We regenerate watermarked images with SD 2.1-base img2img at strengths
-{0.2, 0.3, 0.5} and score the regenerated images with ROBIN. We report:
-    - empirical_tpr  = fraction of regenerated images still detected as
-                       watermarked under M3 thresholds (we expect a TPR drop)
-    - empirical_fpr_clean = control: FPR on the matched clean regenerated
-                            pool (it must remain near alpha if calibration holds)
-
-We expect this input schema (outputs_p3/scores/regen_scores.csv):
-    image_id, strength, source_label, score_z
-where source_label in {"watermarked", "clean"}.
-
-We write: outputs_p3/metrics/e8_adaptive_regen.csv
-    columns: method, alpha, strength, n_wm, tpr, tpr_ci_lo, tpr_ci_hi,
-             n_clean, fpr, fpr_ci_lo, fpr_ci_hi, delta_fpr
+We applied the seed-0 thresholds to the regenerated images and their matched
+non-watermarked controls at each strength. This summary includes all 200
+source pairs in the full score file, including 106 calibration sources.
+For the manuscript estimates, we restricted the analysis to the 94 test
+sources in 28_e8_test_sources.py.
 """
 from __future__ import annotations
 
@@ -57,7 +45,7 @@ def main():
     rows = []
     for alpha in args.alpha:
         for method in args.methods:
-            tau = threshold_for(thr, method, alpha, gen_seed=0)  # for E8 we reuse the seed-0 calibration (Appendix A)
+            tau = threshold_for(thr, method, alpha, gen_seed=0)  # Seed-0 calibration for E8
             for s in args.strengths:
                 sub = df[np.isclose(df.strength, s)]
                 wm = sub[sub.source_label == "watermarked"]["score_z"].to_numpy()

@@ -1,13 +1,9 @@
-"""
-scripts_p3/12_compute_ci.py
+"""Conditional bootstrap intervals for each generation seed.
 
-We compute bootstrap 95% confidence intervals for empirical_fpr / empirical_tpr
-per (method, alpha, attack_id). We resample test_clean and test_watermarked
-prompt-IDs with replacement, independently within each gen_seed (we keep
-thresholds/splits per seed and never pool them), then append
-a cross-seed mean/std aggregate row (gen_seed = "all").
-
-We write: outputs_p3/metrics/ci_bootstrap.csv
+We kept thresholds fixed and independently resampled test scores within each
+class, seed and condition. We used the 2.5th and 97.5th percentiles of 1,000
+replicates. The rows labeled all average the per-seed endpoints. We used
+26_pooled_cluster_test.py for inference across seeds with shared prompts.
 """
 from __future__ import annotations
 

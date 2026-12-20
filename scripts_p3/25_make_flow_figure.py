@@ -1,12 +1,8 @@
-"""
-scripts_p3/25_make_flow_figure.py  (local)
+"""Earlier illustration of the ROBIN verification procedure.
 
-We draw our pipeline figure with real SD2.1 artefacts: one test-split prompt (the first one, seed 0),
-its non-watermarked and ROBIN images, the ROBIN Fourier key, four evaluation conditions
-applied with the same attack code as our scoring run, the stored detection scores of
-exactly these images, the calibration threshold, and the resulting FPR/TPR map.
-
-We write outputs_p3/figures/fig0_flow.{pdf,png} and print every number drawn.
+We illustrated generation, post-processing, inversion and calibration
+using a seed-0 pair. The final manuscript uses a different pair for
+Figure 1 (generation seed 4, prompt 262).
 """
 from __future__ import annotations
 
@@ -35,14 +31,14 @@ SHOW = ["none", "jpeg_q50", "noise_s005", "rotation"]
 
 
 def set_random_seed(seed: int) -> None:
-    """We reproduce robin_official/optim_utils.set_random_seed on CPU."""
+    """We use the ROBIN seed offsets for PyTorch, NumPy and Python."""
     torch.manual_seed(seed)
     np.random.seed(seed + 3)
     random.seed(seed + 5)
 
 
 def apply_stage(img: Image.Image, st: dict, rng_seed: int) -> Image.Image:
-    """We copy _attack_scoring_common.apply_stage here."""
+    """We apply one manifest stage to the example image."""
     op = st["op"]
     if op == "jpeg":
         buf = io.BytesIO(); img.save(buf, format="JPEG", quality=int(st["quality"])); buf.seek(0)
@@ -68,7 +64,7 @@ def attack(img, stages, rng_seed):
 
 
 def ring_mask(size=64, r_max=15, r_min=5):
-    """We reproduce robin_official circle_mask (annulus r_min < d <= r_max)."""
+    """We use the ROBIN annulus with r_min < distance <= r_max."""
     x0 = y0 = size // 2
     y, x = np.ogrid[:size, :size]; y = y[::-1]
     d2 = (x - x0) ** 2 + (y - y0) ** 2
@@ -113,7 +109,7 @@ def main() -> None:
     fig = plt.figure(figsize=(7.2, 8.6))
     fs = 7
 
-    # A. generation
+    # A. Matched image generation
     fig.text(0.01, 0.975, "A  Generation (same prompt, same initial latent, seed 0)", fontsize=8, weight="bold")
     axp = fig.add_axes([0.01, 0.745, 0.20, 0.20]); axp.axis("off")
     axp.text(0.5, 0.5, f"prompt {pid}\n\n\u201c{prompt}\u201d", ha="center", va="center", fontsize=6.5, wrap=True,
@@ -127,7 +123,7 @@ def main() -> None:
     axk.set_title("ROBIN key: $\\log(1+|w|)$,\nFourier ring $5<r\\leq15$, ch. 3", fontsize=fs)
     arrow(fig, (0.215, 0.845), (0.255, 0.845))
 
-    # B. post-processing + inversion score
+    # B. Post-processing and inversion scores
     fig.text(0.01, 0.705, "B  Post-processing, DDIM inversion to step 35, score $z=-d$ (flagged if $z>\\tau$)",
              fontsize=8, weight="bold")
     for j, aid in enumerate(SHOW):
@@ -145,7 +141,7 @@ def main() -> None:
     arrow(fig, (0.5, 0.36), (0.5, 0.325))
     fig.text(0.52, 0.338, "same threshold for every condition", fontsize=6.5, color="0.25", va="center")
 
-    # C. calibration and evaluation
+    # C. Threshold calibration and evaluation
     fig.text(0.01, 0.315, "C  Calibration on non-watermarked none (n=500) and evaluation per condition (m=500)",
              fontsize=8, weight="bold")
     ax1 = fig.add_axes([0.07, 0.05, 0.25, 0.22])

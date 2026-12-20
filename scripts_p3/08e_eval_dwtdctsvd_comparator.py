@@ -1,37 +1,11 @@
-"""
-scripts_p3/08e_eval_dwtdctsvd_comparator.py
+"""DWT-DCT-SVD verification under three conditions (E9, Appendix C).
 
-E9 (Appendix D): Our cross-family comparator on DwtDctSvd (invisible-watermark
-library, ShieldMnt/invisible-watermark, MIT), the watermark used by the
-public Stable Diffusion v1.5 / v2.1 release.
+We calibrated M3 on unmodified non-watermarked images using the fraction of
+correctly decoded key bits as the score. We then fixed this detector-specific
+threshold and estimated FPR and TPR on the test split under no additional
+processing, JPEG compression at quality 50 and center cropping.
 
-Purpose: we demonstrate that our fixed-FPR verification protocol (M3 split
-conformal threshold) generalizes to a detector from a *different family*
-than ROBIN (which is FFT-ring + DDIM-inversion). DwtDctSvd is a classical
-spatial-domain blind watermark with bit-message decoding and no inversion
-step, so our portability evidence here is genuinely cross-family rather than
-an ablation of the same FFT-ring code path.
-
-Our score convention for this comparator:
-    score_z = bit_accuracy ∈ [0, 1]
-        = (# bits matching the embedded key) / key_length
-We read higher score_z as more confident watermark presence (consistent with the
-"higher = positive" convention we use elsewhere in this codebase).
-
-We expect this input schema (outputs_p3_appd/scores/dwtdctsvd_scores.csv):
-    image_id, attack_id, source_label, split, score_z
-where:
-    attack_id     in {none, jpeg_q50, cropping}
-    source_label  in {clean, watermarked}
-    split         in {cal, test}    # we use cal rows only when source_label=clean
-
-We write: outputs_p3_appd/metrics/e9_dwtdctsvd_comparator.csv
-    columns:
-        detector, method, alpha, attack_id,
-        n_clean, n_wm,
-        empirical_fpr, fpr_ci_lo, fpr_ci_hi,
-        empirical_tpr, tpr_ci_lo, tpr_ci_hi,
-        calibration_error, delta_fpr, fpr_violation
+The directory name outputs_p3_appd preserves the original file layout.
 """
 from __future__ import annotations
 

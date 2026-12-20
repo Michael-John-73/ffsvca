@@ -1,14 +1,10 @@
-"""
-scripts_p3/22_treering_pilot_check.py  (local)
+"""Tree-Ring score checks for the seed-0 comparison.
 
-We check a Tree-Ring scoring CSV that we download from the pod:
-  1. robin_distance (label 0) vs our main run's scores_raw.csv -> same inversion?
-  2. Tree-Ring separation on the unmodified condition (clean vs Tree-Ring image).
-We write sd21_results/outputs_p3/treering/pilot_check.txt (UTF-8).
+We compared ROBIN distances on non-watermarked images with the archived
+scores and computed the unmodified Tree-Ring AUC on all available pairs.
+We used 23_treering_fpr.py for the held-out estimates in the manuscript.
 
-Usage:
-    F:\\RCE\\venv_p3\\Scripts\\python.exe scripts_p3/22_treering_pilot_check.py \\
-        --csv sd21_results/outputs_p3/treering/scores/seed_0/treering_scores.csv
+    python scripts_p3/22_treering_pilot_check.py --csv sd21_results/outputs_p3/treering/scores/seed_0/treering_scores.csv
 """
 from __future__ import annotations
 
@@ -46,7 +42,7 @@ def main() -> None:
     lines.append(f"\n[2] Tree-Ring distance, none: clean n={len(c)} mean={c.mean():.3f} "
                  f"[min {c.min():.3f}, max {c.max():.3f}]")
     lines.append(f"    Tree-Ring image n={len(w)} mean={w.mean():.3f} [min {w.min():.3f}, max {w.max():.3f}]")
-    # we compute AUC with score = -distance (Mann-Whitney, ties counted 1/2)
+    # We use negative distances and give half credit for ties.
     sc, sw = -c.to_numpy()[:, None], -w.to_numpy()[None, :]
     auc = float(np.mean((sw > sc) + 0.5 * (sw == sc)))
     lines.append(f"    AUC(none) = {auc:.4f}")

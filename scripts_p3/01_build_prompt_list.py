@@ -1,24 +1,11 @@
-"""
-scripts_p3/01_build_prompt_list.py
+"""Prompt list for paired image generation.
 
-We build the prompt list for ROBIN clean/watermarked image generation.
+We used 1,000 synthetic English prompts and kept the same prompt IDs across
+all five generation seeds. We sampled combinations of style, subject, setting,
+and modifier without replacement. If the script finds a local COCO caption
+file, it first tries that alternative source.
 
-We source prompts from MS-COCO captions if available
-(robin_official/coco/captions_val2017.json); otherwise we fall back to a
-combinatorial synthetic prompt generator (see `build_combinatorial_bank`).
-gen_clean_image.py / inject_wm_inner_latent_robin.py consume our output CSV
-via --start/--end indexing.
-
-Why we use a combinatorial bank (not a small fixed bank): our statistical machinery
-(split-conformal calibration, Wilson/bootstrap CIs over n=1000) assumes a
-reasonably diverse, roughly-representative sample. If we sampled with replacement
-from a ~15-item bank, we would collapse the effective sample size to ~15 x n_seeds
-distinct generations (each duplicated ~65x), which would silently invalidate
-every downstream CI. Our combinatorial bank below has tens of thousands of
-distinct combinations, so our `n=1000` draws without replacement are unique.
-
-Usage:
-    python scripts_p3/01_build_prompt_list.py --n 5    --mode debug
+    python scripts_p3/01_build_prompt_list.py --n 5 --mode debug
     python scripts_p3/01_build_prompt_list.py --n 1000 --mode main
 """
 from __future__ import annotations
@@ -70,9 +57,7 @@ def load_coco_captions(coco_path: Path, n: int, seed: int) -> list[str]:
 
 
 def build_combinatorial_bank(n: int, seed: int) -> list[str]:
-    """We deterministically sample n *distinct* prompts from the SUBJECTS x
-    SETTINGS x STYLES x MODIFIERS cartesian product (tens of thousands of
-    combinations); we use this only when real COCO captions are unavailable."""
+    """We sample distinct prompt combinations without replacement."""
     combos = list(itertools.product(STYLES, SUBJECTS, SETTINGS, MODIFIERS))
     rng = random.Random(seed)
     rng.shuffle(combos)

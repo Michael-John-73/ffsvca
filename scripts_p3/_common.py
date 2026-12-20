@@ -1,6 +1,8 @@
-"""
-scripts_p3/_common.py
-Shared helpers we use in the E1-E5 evaluation scripts (07-11).
+"""Shared threshold and evaluation functions.
+
+We use the strict decision rule score > threshold for both classes.
+The functions cover split-conformal calibration, empirical error rates,
+Wilson intervals, ROC AUC and paired McNemar comparisons.
 """
 from __future__ import annotations
 
@@ -9,10 +11,7 @@ import pandas as pd
 
 
 def conformal_quantile(scores: np.ndarray, alpha: float) -> float:
-    """We compute the split-conformal threshold: order statistic z_(k), k = ceil((n+1)(1-alpha)).
-
-    We return +inf when k > n, i.e. when n is too small to certify the level.
-    """
+    """We use rank ceil((n + 1)(1 - alpha)), with infinity for a rank above n."""
     s = np.sort(np.asarray(scores, dtype=float))
     n = len(s)
     if n == 0:
@@ -50,7 +49,7 @@ def wilson_ci(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 
 def roc_auc(neg: np.ndarray, pos: np.ndarray) -> float:
-    """We compute the Mann-Whitney AUC: P(score(pos) > score(neg))."""
+    """We compute ROC AUC from the ranks of the combined class scores."""
     if len(neg) == 0 or len(pos) == 0:
         return float("nan")
     s = np.concatenate([neg, pos])
@@ -86,12 +85,11 @@ def mcnemar_test(
     tau_a: float,
     tau_b: float,
 ) -> tuple[int, int, float, float]:
-    """We run a paired McNemar test on binary decisions of two thresholds A and B over
-    the same items. We return (b, c, chi2, p_value) where:
-        b = # items where A correct and B wrong
-        c = # items where A wrong   and B correct
-    We report the continuity-corrected statistic ((|b - c| - 1)^2) / (b + c) and the
-    exact two-sided binomial McNemar p-value. If b + c < 1, we return (b, c, nan, nan).
+    """We compare paired classification outcomes for thresholds A and B.
+
+    The counts b and c record correct decisions unique to A and B, respectively.
+    We return b, c, the continuity-corrected statistic and the exact two-sided
+    binomial p-value. With no discordant pairs, both test quantities are NaN.
     """
     if len(scores) != len(labels) or len(scores) == 0:
         return (0, 0, float("nan"), float("nan"))

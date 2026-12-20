@@ -1,22 +1,10 @@
-"""
-scripts_p3/17_run_quality_checks.py
+"""Consistency checks on the archived evaluation outputs.
 
-We run quality / sanity checks before paper submission.
-
-We check:
-    Q1  outputs_p3/scores/scores_raw.csv exists, no NaN in score_z, label in {0,1}
-    Q2  attack_id set matches manifest exactly (17 attacks)
-    Q3  thresholds_by_method.csv has rows for {M1,M2,M3} x alpha set
-    Q4  metrics csvs exist and are non-empty: e1, e2, e3, e4, e5
-    Q5  E4 sizes subset of {50,100,200,500}
-    Q6  No reference to forbidden ckpt 'optimized_wm5-30_embedding-step-500.pt'
-        and forbidden 'w_up_radius=30' inside outputs_p3/manifests/* and
-        outputs_p3/logs/* (regression guard)
-    Q7  At least one alpha-row per (method, alpha) reports empirical_fpr <= 1.0
-
-We write a PASS/FAIL report to:
-    outputs_p3/logs/quality_checks.log
-We exit with non-zero status if any check fails.
+We checked the score table, condition identifiers, threshold methods,
+metric files, calibration sizes, output text and empirical FPR range.
+For E7, E8 and E9, missing files produce informational messages. If present,
+these files enter the size checks. The E9 output directory retains its earlier
+name. The manuscript describes DWT-DCT-SVD in Appendix C.
 """
 from __future__ import annotations
 
@@ -75,7 +63,7 @@ def main():
     else:
         check("Q3 thresholds", False, f"missing {thp}")
 
-    # Q4 (required core experiments)
+    # Q4. Core metric files
     metrics = args.root / "metrics"
     for name in ["e1_threshold_comparison.csv", "e1_mcnemar.csv",
                  "e2_fpr_drift.csv",
@@ -84,7 +72,7 @@ def main():
         ok = p.exists() and p.stat().st_size > 0
         check(f"Q4 {name}", ok, f"size={p.stat().st_size if p.exists() else 'NA'}")
 
-    # Q4b (optional: COCO real FPR / adaptive regen — warn-only)
+    # Q4b. MS COCO and regeneration metrics, if available
     for name in ["e7_coco_real_fpr.csv", "e8_adaptive_regen.csv"]:
         p = metrics / name
         if p.exists():
@@ -93,8 +81,8 @@ def main():
         else:
             log.append(f"[INFO] Q4b {name} not present (optional, needs external scoring)")
 
-    # Q4c (optional: DwtDctSvd cross-family comparator — warn-only, App D)
-    # We keep App D under outputs_p3_appd/ (separate from our ROBIN outputs_p3/).
+    # Q4c. DWT-DCT-SVD metrics, if available (Appendix C)
+    # The output directory retains its original name.
     appd_metrics = metrics.parent.parent / "outputs_p3_appd" / "metrics"
     p = appd_metrics / "e9_dwtdctsvd_comparator.csv"
     if p.exists():
@@ -103,7 +91,7 @@ def main():
     else:
         log.append(
             "[INFO] Q4c e9_dwtdctsvd_comparator.csv not present "
-            "(optional, App D DwtDctSvd cross-family comparator)"
+            "(optional, Appendix C DWT-DCT-SVD cross-family comparator)"
         )
 
     # Q5

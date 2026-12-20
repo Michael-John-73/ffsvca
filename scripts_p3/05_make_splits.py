@@ -1,17 +1,9 @@
-"""
-scripts_p3/05_make_splits.py
+"""Shared calibration and test partitions.
 
-We split CLEAN and WATERMARKED scores into calibration / test
-pools by a shared prompt_id partition. We use --split_seed for reproducibility.
-
-We read:  outputs_p3/scores/scores_raw.csv
-We write: outputs_p3/splits/{cal_clean.csv, cal_watermarked.csv, test_clean.csv, test_watermarked.csv}
-
-We restrict both cal and test watermarked pools to the SAME prompt_id
-partition as clean (cal_ids / test_ids), so we can compute M1/M2 from
-cal_clean vs cal_watermarked without any test-split leakage.
-We keep the `seed` (gen_seed) column on every row so 06_compute_thresholds.py
-can group thresholds independently per seed.
+We split 1,000 prompt IDs into 500 calibration and 500 test IDs with split
+seed 42. We kept both labels, all conditions and all generation seeds for
+each prompt in the same partition. The four CSV files separate the two
+partitions and the two labels.
 """
 from __future__ import annotations
 
@@ -34,8 +26,8 @@ def main():
     args.out_dir.mkdir(parents=True, exist_ok=True)
     df = pd.read_csv(args.scores)
 
-    # We partition prompt_ids using the CLEAN none-attack pool (deterministic, shared
-    # by clean and watermarked, so cal/test membership is consistent across labels).
+    # We partition prompt IDs from the unmodified non-watermarked images.
+    # The same IDs define each partition across labels and generation seeds.
     clean_none = df[(df.label == 0) & (df.attack_id == "none")].copy()
     prompt_ids = sorted(clean_none["prompt_id"].astype(str).unique().tolist())
     rng = np.random.default_rng(args.split_seed)

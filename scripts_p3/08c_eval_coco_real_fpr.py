@@ -1,21 +1,12 @@
-"""
-scripts_p3/08c_eval_coco_real_fpr.py
+"""False positives on MS COCO photographs (E7).
 
-E7: We measure cross-domain real-image FPR on MS-COCO val 2017.
+We applied the seed-0 M3 threshold to 1,000 non-watermarked photographs.
+We computed the empirical FPR and a Wilson interval separately for the
+unmodified and JPEG conditions. We used no COCO scores for calibration.
+The scorer writes jpeg_q50, whereas the parser defaults to jpeg. The
+matching command for both conditions is
 
-We read a precomputed COCO-real score CSV (which we produce outside this pipeline by
-running ROBIN inversion / scoring on non-SD natural photographs) and the
-M3 thresholds we calibrated on SD-clean. For each (method, alpha, attack_id),
-we report the empirical FPR (all COCO images are by construction clean,
-label = 0) with Wilson 95% CI and the delta_fpr = empirical_fpr - alpha.
-
-We expect this input schema (outputs_p3/scores/coco_real_scores.csv):
-    image_id, attack_id, score_z
-
-We write: outputs_p3/metrics/e7_coco_real_fpr.csv
-    columns: method, alpha, attack_id, n_eval, n_pos,
-             empirical_fpr, fpr_ci_lo, fpr_ci_hi,
-             calibration_error, delta_fpr, fpr_violation
+    python scripts_p3/08c_eval_coco_real_fpr.py --attacks none jpeg_q50
 """
 from __future__ import annotations
 
@@ -56,7 +47,7 @@ def main():
     rows = []
     for alpha in args.alpha:
         for method in args.methods:
-            tau = threshold_for(thr, method, alpha, gen_seed=0)  # for E7 we reuse the seed-0 calibration (Appendix A)
+            tau = threshold_for(thr, method, alpha, gen_seed=0)  # Seed-0 calibration for E7
             for atk in args.attacks:
                 neg = df[df.attack_id == atk]["score_z"].to_numpy()
                 n_eval = int(len(neg))

@@ -1,14 +1,11 @@
-"""
-scripts_p3/26_pooled_cluster_test.py
+"""Tests of FPR exceedance with shared prompts across generation seeds.
 
-Pooled-over-seeds FPR test on the stored SD2.1 scores (no new data). Seeds share one prompt partition,
-so the per-seed false-positive indicators of a test prompt are not independent.
-  (1) Reproduce the manuscript S3 numbers (18/85 exceedances, 7 unadjusted, 0 Holm/BH, pooled Holm).
-  (2) Prompt-cluster test of the pooled FPR: Y_i = # seeds in which test prompt i is a false positive;
-      H0: E[Y_i]/5 <= alpha; cluster-robust one-sided z over the 500 test prompts and a prompt-level
-      cluster bootstrap; Holm over the 17 conditions. Conditional on the realised calibration sets.
-  (3) Design effect and cross-seed correlation of the binary false-positive indicator.
-  (4) E7 COCO FPR under none and jpeg_q50 at the seed-0 thresholds.
+We computed one-sided exact binomial tests for 85 condition-seed
+observations. For each condition, we averaged the five binary decisions
+within each of the 500 test prompts. We used these prompt-level values
+for a one-sided z test and a bootstrap test with 20,000 replicates.
+We applied Holm adjustment across 17 conditions for each budget.
+The pooled binomial reference treats observations as independent.
 """
 from __future__ import annotations
 
@@ -97,18 +94,18 @@ def main():
                 if not np.array_equal(pid, test_pids):
                     raise SystemExit("test prompts not aligned")
                 ind.append(sc > th[s])
-            ind = np.array(ind, dtype=float)  # seeds x prompts
+            ind = np.array(ind, dtype=float)  # Generation seeds by test prompts
             m = ind.shape[1]
             for x in ind.sum(1):
                 obs_p.append(binom.sf(x - 1, m, al))
                 n_exc += int(x / m > al)
             X = ind.sum()
             pooled_p.append(binom.sf(X - 1, m * len(seeds), al))
-            y = ind.mean(0)  # per-prompt FP share over seeds
+            y = ind.mean(0)  # False-positive proportion across seeds for each prompt
             phat, se = y.mean(), y.std(ddof=1) / np.sqrt(m)
             z = (phat - al) / se if se > 0 else np.inf * np.sign(phat - al)
             boot = y[rng.integers(0, m, size=(B, m))].mean(1)
-            p_boot = float(np.mean(boot - phat + al >= phat))  # shifted to H0 boundary
+            p_boot = float(np.mean(boot - phat + al >= phat))  # Bootstrap distribution centered at the null boundary
             deff = float(np.var(ind.sum(0), ddof=1) / (len(seeds) * phat * (1 - phat))) if 0 < phat < 1 else np.nan
             cc = np.corrcoef(ind)
             rho = float(np.nanmean(cc[np.triu_indices(len(seeds), 1)])) if ind.std(1).min() > 0 else np.nan

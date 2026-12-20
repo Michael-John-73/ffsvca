@@ -1,12 +1,9 @@
-"""
-scripts_p3/20_s1_e2_resplit.py
+"""Recurrence of FPR exceedances under repeated prompt splits.
 
-We follow up the split check for E2: our prompt partition (split_seed=42) is shared by all
-generation seeds. We re-draw R random shared 50/50 prompt partitions, recompute the M3
-threshold on non-watermarked `none` calibration scores per seed, and evaluate the
-non-watermarked test FPR under every evaluation condition. We report, per condition and
-alpha, where the split_seed=42 result lies in the re-split distribution, and the
-re-split distribution of the within-budget count over the 85 condition-seed observations.
+We drew 1,000 shared partitions of 500 calibration and 500 test prompts
+from the stored scores. We recalibrated M3 for each split and seed and
+compared exceedance frequencies across all 17 conditions. Each partition
+reuses the original images.
 """
 from __future__ import annotations
 
@@ -41,14 +38,14 @@ def main():
     pids = np.array(sorted(nw.pid.unique()))
     seeds = sorted(nw.seed.unique())
     attacks = sorted(nw.attack_id.unique())
-    # score[seed][attack] -> array aligned to pids
+    # We align scores by prompt ID for each seed and condition.
     score = {s: {a: g.set_index("pid").score_z.reindex(pids).to_numpy()
                  for a, g in nw[nw.seed == s].groupby("attack_id")} for s in seeds}
     n_cal = len(pids) // 2
     ks = {al: ceil((n_cal + 1) * (1 - al)) for al in ALPHAS}
 
     def fpr_matrix(ci, ti):
-        """We return a dict alpha -> array [len(attacks), len(seeds)] of test FPR."""
+        """We compute the condition-by-seed test FPR matrix for each budget."""
         res = {al: np.empty((len(attacks), len(seeds))) for al in ALPHAS}
         for j, s in enumerate(seeds):
             cal_sorted = np.sort(score[s]["none"][ci])
@@ -59,7 +56,7 @@ def main():
                     res[al][i, j] = np.mean(score[s][a][ti] > tau)
         return res
 
-    # our pipeline partition; we read it from the stored split so it matches 05_make_splits.py exactly
+    # We read the original prompt partition from the saved split files.
     cal_split = pd.read_csv(args.root / "splits" / "cal_clean.csv")
     cal_ids = set(cal_split[(cal_split.attack_id == "none") & (cal_split.seed == seeds[0])]
                   .prompt_id.astype(int))

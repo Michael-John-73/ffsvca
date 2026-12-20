@@ -1,17 +1,9 @@
-"""
-scripts_p3/10_eval_e4_calibration_size.py
+"""Sensitivity to the calibration sample size (E4).
 
-E4: We test calibration sample-size sensitivity.
-
-We keep calibration/test pools per seed and never pool them
-across gen_seed (pool_max would otherwise silently become n_cal x 5 seeds).
-For each gen_seed, we sweep calibration sizes in {30, 50, 100, 200, 500} (capped
-at that seed's own cal_clean@none pool, i.e. 500), draw `--n_repeats` random
-subsamples, compute the M3 quantile threshold, and evaluate against THAT
-seed's test_clean. We write per-seed rows, plus a cross-seed mean/std
-aggregate row (gen_seed = "all").
-
-Our output: outputs_p3/metrics/e4_calibration_size.csv
+For each seed and sample size (30, 50, 100, 200 or 500), we drew 100 subsets
+without replacement within each draw from the unmodified non-watermarked
+calibration scores. We evaluated each M3 threshold on the pooled
+non-watermarked test scores across the 17 conditions.
 """
 from __future__ import annotations
 

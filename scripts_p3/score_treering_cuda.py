@@ -1,25 +1,12 @@
-"""
-scripts_p3/score_treering_cuda.py  (RunPod / CUDA)
+"""Tree-Ring and ROBIN distances from a shared inversion pass (E10).
 
-Our second-detector experiment (the Tree-Ring comparator (E10)), one generation seed:
-  label 0: archived clean image  x 17 attack conditions (attack_manifest.json)
-  label 1: Tree-Ring image       x "none" only
-= 18 inversions per prompt, which we batch in one UNet pass per DDIM step.
+For each seed-0 prompt, we inverted 17 variants of the non-watermarked
+image and one unmodified Tree-Ring image. We used an empty prompt,
+guidance 1.0 and 50 inversion steps. We measured Tree-Ring distance at
+the final latent x_T and retained the ROBIN distance at buf[steps] for
+comparison with archived scores.
 
-Our inversion is the same as 03_score_attacks_cuda.py (same CudaRobinPipe adapter,
-null prompt, guidance 1.0, 50 steps, same attack code and rng_seed). From the
-single pass we read two distances:
-  tr_distance    : Tree-Ring l1_complex distance on the fully inverted latent x_T
-                   (official detection point)
-  robin_distance : ROBIN distance on buf[--steps], exactly as in our main run;
-                   we use it only to check that this run reproduces scores_raw.csv.
-
-We write (resumable, appended per prompt):
-  outputs_p3/treering/scores/seed_N/treering_scores.csv
-  columns: prompt_id,seed,attack_id,label,tr_distance,robin_distance
-
-Usage (pod, repo root = /workspace/PAPER3):
-    python scripts_p3/score_treering_cuda.py --gen_seed 0 --start 0 --end 20     # pilot
+    python scripts_p3/score_treering_cuda.py --gen_seed 0 --start 0 --end 20
     python scripts_p3/score_treering_cuda.py --gen_seed 0 --start 0 --end 1000
 """
 from __future__ import annotations
@@ -55,7 +42,7 @@ def log(msg: str) -> None:
 
 
 def tr_distance(x_T: torch.Tensor, gt_patch: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
-    """We reproduce the official eval_watermark (l1_complex), per batch item."""
+    """We compute the complex L1 distance for each final latent."""
     fft = torch.fft.fftshift(torch.fft.fft2(x_T.to(torch.float32)), dim=(-1, -2))
     m = mask[0]
     return torch.abs(fft[:, m] - gt_patch[0][m].unsqueeze(0)).mean(dim=1)

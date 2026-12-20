@@ -1,17 +1,12 @@
-"""
-scripts_p3/02_build_attack_manifest.py
+"""Post-processing manifest for the 17 evaluation conditions.
 
-We materialize the canonical 17-attack manifest (1 clean + 11 single-stage
-including the severity sweep + 5 composite) with FIXED severities. We need
-the severity sweep (jpeg quality, noise sigma) for RQ3/E6 (Fig. 4), so we
-MUST keep it as first-class attack ids, not merged into a single
-"jpeg"/"noise" entry.
+We included one unmodified control (none), 11 single-stage conditions,
+three two-stage composites and two three-stage composites. Each JPEG quality
+and noise level has a separate identifier. We applied composite operations
+in the order listed in stages, from left to right in the identifier.
 
-We use this script for record keeping only. We apply the actual attacks
-inside robin_official/inject_wm_inner_latent_robin.py via --attack_list with
-the same identifiers we use here (joined by `+` for composites).
-
-We write: outputs_p3/manifests/attack_manifest.json
+The scoring routines in _attack_scoring_common.py read
+outputs_p3/manifests/attack_manifest.json.
 """
 from __future__ import annotations
 
@@ -30,30 +25,30 @@ ATTACK_MANIFEST = {
         "noise": {"primary_sigma": 0.03, "sweep_sigma": [0.01, 0.03, 0.05, 0.08]},
     },
     "attacks": [
-        # ID-clean
+        # Unmodified control
         {"id": "none", "family": "ID-single", "stages": []},
-        # ID-single: JPEG severity sweep (primary = q50)
+        # JPEG quality levels (reference quality 50)
         {"id": "jpeg_q50", "family": "ID-single", "stages": [{"op": "jpeg", "quality": 50}]},
         {"id": "jpeg_q30", "family": "ID-single", "stages": [{"op": "jpeg", "quality": 30}]},
         {"id": "jpeg_q70", "family": "ID-single", "stages": [{"op": "jpeg", "quality": 70}]},
         {"id": "jpeg_q90", "family": "ID-single", "stages": [{"op": "jpeg", "quality": 90}]},
-        # ID-single: fixed-severity single attacks
+        # Single operations at fixed severity
         {"id": "rotation", "family": "ID-single", "stages": [{"op": "rotation", "degrees": 10}]},
         {"id": "cropping", "family": "ID-single", "stages": [{"op": "cropping", "ratio": 0.80}]},
         {"id": "blurring", "family": "ID-single", "stages": [{"op": "blurring", "kernel": 5, "sigma": 1.0}]},
-        # ID-single: additive-noise severity sweep (primary = sigma 0.03)
+        # Additive noise levels (reference sigma 0.03)
         {"id": "noise_s003", "family": "ID-single", "stages": [{"op": "noise", "sigma": 0.03}]},
         {"id": "noise_s001", "family": "ID-single", "stages": [{"op": "noise", "sigma": 0.01}]},
         {"id": "noise_s005", "family": "ID-single", "stages": [{"op": "noise", "sigma": 0.05}]},
         {"id": "noise_s008", "family": "ID-single", "stages": [{"op": "noise", "sigma": 0.08}]},
-        # same-family composite: within-family compositions (primary severities)
+        # Two-stage composites in application order
         {"id": "jpeg+cropping", "family": "same-family composite", "stages": [
             {"op": "jpeg", "quality": 50}, {"op": "cropping", "ratio": 0.80}]},
         {"id": "cropping+jpeg", "family": "same-family composite", "stages": [
             {"op": "cropping", "ratio": 0.80}, {"op": "jpeg", "quality": 50}]},
         {"id": "blurring+noise", "family": "same-family composite", "stages": [
             {"op": "blurring", "kernel": 5, "sigma": 1.0}, {"op": "noise", "sigma": 0.03}]},
-        # cross-family composite: cross-family compositions (primary severities)
+        # Three-stage composites in application order
         {"id": "rotation+cropping+jpeg", "family": "cross-family composite", "stages": [
             {"op": "rotation", "degrees": 10}, {"op": "cropping", "ratio": 0.80}, {"op": "jpeg", "quality": 50}]},
         {"id": "noise+blurring+jpeg", "family": "cross-family composite", "stages": [

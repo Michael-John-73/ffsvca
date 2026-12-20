@@ -1,16 +1,9 @@
-"""
-scripts_p3/_attack_scoring_common.py
+"""Shared post-processing and inversion routines for ROBIN.
 
-Our shared attack-application + resumable scoring loop, which both backends use:
-- 03_score_attacks.py       (OpenVINO / Intel Arc GPU, local machine)
-- 03_score_attacks_cuda.py  (CUDA, external GPU)
-
-We keep it identical across backends so scores are comparable regardless of which
-GPU actually ran the scoring. Any backend-specific pipeline just needs to expose:
-    pipe.get_text_embedding(prompt) -> tensor
-    pipe.get_image_latents(image_tensor, sample=False) -> tensor
-    pipe.forward_diffusion(latents=..., text_embeddings=..., guidance_scale=1.0,
-                           num_inference_steps=50, latents_b=[...]) -> (final, latents_b, noise_b)
+We applied the manifest stages to each label and recorded distances by
+prompt, condition and seed. Both scoring loops support resuming from saved
+results. The pipeline interface comprises get_text_embedding,
+get_image_latents and forward_diffusion.
 """
 from __future__ import annotations
 
@@ -27,7 +20,7 @@ from optim_utils import set_random_seed, eval_watermark, transform_img
 
 
 class WmArgs:
-    """Our minimal args namespace for optim_utils.get_watermarking_mask/eval_watermark."""
+    """Parameters for the ROBIN mask and distance functions."""
     w_channel = 3
     w_pattern = "ring"
     w_mask_shape = "circle"
@@ -70,10 +63,7 @@ def apply_attack(img: Image.Image, stages: list, rng_seed: int) -> Image.Image:
 
 def batched_ring_distance(reversed_latents: torch.Tensor, gt_patch: torch.Tensor,
                            watermarking_mask: torch.Tensor) -> torch.Tensor:
-    """We compute a vectorized equivalent of optim_utils.eval_watermark's l1_complex distance,
-    independently per batch item. reversed_latents: [B,C,H,W] real.
-    We return a 1-D tensor of B distances (same formula/scale as eval_watermark).
-    """
+    """We compute one complex L1 distance per latent in a [B, C, H, W] batch."""
     fft = torch.fft.fftshift(torch.fft.fft2(reversed_latents.to(torch.float32)), dim=(-1, -2))
     mask = watermarking_mask[0] if watermarking_mask.dim() == 4 else watermarking_mask
     target = gt_patch.to(torch.complex64)
@@ -87,9 +77,7 @@ def run_scoring_loop(pipe, opt_wm, watermarking_mask, null_emb, attacks,
                       clean_dir: Path, wm_dir: Path, out_dir: Path,
                       steps: int, num_inference_steps: int,
                       checkpoint_every: int = 10):
-    """Our backend-agnostic scoring loop. `pipe` must expose the 3 methods
-    we document at module level. We write/resume outputs_p3/scores/seed_N/<attack_id>/scores.json.
-    """
+    """We resume per-condition JSON files and score pending images individually."""
     wargs = WmArgs()
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -159,12 +147,7 @@ def run_scoring_loop_batched(pipe, opt_wm, watermarking_mask, null_emb, attacks,
                               clean_dir: Path, wm_dir: Path, out_dir: Path,
                               steps: int, num_inference_steps: int,
                               checkpoint_every: int = 10, batch_size: int = 34):
-    """Our CUDA-only variant of run_scoring_loop: we batch all pending (attack, label)
-    variants of an image together into one UNet forward pass per DDIM step,
-    instead of 34 sequential batch=1 calls. We keep the same output contract/format as
-    run_scoring_loop. We do not use it in the OpenVINO backend (static-shape IR models
-    cannot change batch size without recompilation).
-    """
+    """We batch pending variants of one pair in a single CUDA inversion pass."""
     wargs = WmArgs()
     out_dir.mkdir(parents=True, exist_ok=True)
 

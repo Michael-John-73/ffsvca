@@ -1,18 +1,10 @@
-"""
-scripts_p3/28_e8_test_sources.py
+"""Regeneration results on held-out source pairs (E8).
 
-E8 re-aggregation restricted to regeneration sources outside the M3 calibration set (no new data).
-
-regen_scores.csv holds sources i = 0..199 of generation seed 0 (image_id = f"{i:06d}" = prompt_id of
-ori-lg7.5-{i}.jpg / wm-lg7.5-{i}.jpg). The seed-0 M3 threshold is calibrated on the non-watermarked
-`none` scores of the calibration half of the split_seed=42 partition, so sources in that half are not
-independent of the threshold. This script
-  (1) checks the id correspondence and the cal/test membership of the 200 sources,
-  (2) recomputes the seed-0 M3 threshold from cal_clean.csv and checks it against thresholds_by_method.csv,
-  (3) reproduces the published all-200 E8 table,
-  (4) recomputes TPR/FPR, counts, denominators and Wilson 95% intervals on the test-half sources only,
-      with the same seed-0 threshold, the same selection for both classes and all strengths,
-  (5) redraws Figure 6 from the test-half table.
+Of 200 seed-0 source pairs, 106 belonged to the calibration partition.
+We restricted the manuscript analysis to the other 94 pairs and retained
+the seed-0 M3 threshold. At strengths 0.2, 0.3 and 0.5, we estimated TPR on
+regenerated watermarked images and FPR on regenerated controls, with
+Wilson intervals. The all-source results provide a separate diagnostic.
 """
 from __future__ import annotations
 
