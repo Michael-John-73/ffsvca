@@ -1,4 +1,4 @@
-# Score files and audit records use the exact line endings of the recorded run.
+# We preserve the original line endings in score files and audit records.
 * -text
 *.csv whitespace=cr-at-eol
 *.json whitespace=cr-at-eol

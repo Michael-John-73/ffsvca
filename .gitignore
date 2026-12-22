@@ -1,6 +1,8 @@
 __pycache__/
-*.pyc
-outputs_p3/clean/
-outputs_p3/watermarked/
-outputs_p3/attacks/
-outputs_p3/thresholds/
+*.py[cod]
+/.venv/
+/.venv-generation/
+/results/
+/runs/
+.DS_Store
+Thumbs.db

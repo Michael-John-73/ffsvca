@@ -1,0 +1,4 @@
+alpha_pct,above_seed,above_mean,reject_binomial,reject_z,reject_bootstrap,minimum_z_holm,minimum_boot_holm,reject_direct,minimum_direct_holm
+1,34,10,3,2,1,0.0021,0.0085,2,0.008090136088951977
+5,35,7,8,4,4,0.0002,0*,4,0.0007666540139316707
+10,39,9,6,3,3,0.0002,0.0009,3,0.0005212361956073072

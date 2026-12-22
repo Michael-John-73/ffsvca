@@ -1,0 +1,4 @@
+alpha_pct,k,mean_fpr_pct,seed_sd_fpr_pp,mean_tpr_pct,percentile
+1,496,1.36,0.54,99.72,89.15
+5,476,5.84,1.44,100.00,85.60
+10,451,11.52,1.25,100.00,91.10

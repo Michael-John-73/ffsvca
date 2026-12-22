@@ -1,8 +1,8 @@
-"""We analyzed the paired ROBIN score grid at fitted, seed-specific thresholds.
+"""We analyzed the paired ROBIN scores at a separate threshold for each seed.
 
-We resampled each prompt with all five seeds. M3 uses only unmodified calibration
-negatives. M3_max uses calibration scores from all 17 conditions. Rates are
-fractions and columns ending in _pp report percentage points.
+We resampled each prompt with all five seeds. We calibrated M3 on unmodified
+negatives and M3_max on negatives from all 17 conditions. We report rates as
+fractions and differences in percentage points in columns ending in _pp.
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ import pandas as pd
 import scipy
 from scipy.stats import binom, ks_2samp, mannwhitneyu, norm
 
-# Lexical order is part of the bootstrap RNG specification.
+# We processed conditions in lexical order to reproduce the bootstrap draws.
 ATTACKS = sorted([
     "none", "jpeg_q30", "jpeg_q50", "jpeg_q70", "jpeg_q90", "blurring",
     "noise_s001", "noise_s003", "noise_s005", "noise_s008", "rotation",
@@ -28,7 +28,7 @@ ATTACKS = sorted([
 NONE = ATTACKS.index("none")
 THREE = [j for j, name in enumerate(ATTACKS) if name.count("+") == 2]
 S, N, M = 5, 500, 500
-BUDGETS = (1, 5, 10)  # integer percentages
+BUDGETS = (1, 5, 10)  # We expressed the budgets as integer percentages.
 LEVEL = 0.05
 BOOT = 20_000
 SPLITS_ALL, SPLITS_NONE = 1_000, 2_000
@@ -67,7 +67,7 @@ def seed_ids(frame):
 
 
 def load_data(root):
-    """Scores indexed by condition, label, generation seed and prompt."""
+    """We indexed the scores by condition, label, generation seed and prompt."""
     plan = read_grid(root / "plan.csv", ["seed", "prompt_id"], S * (N + M),
                      ["split", "latent_seed"])
     seeds = seed_ids(plan)
@@ -98,14 +98,14 @@ def load_data(root):
 
 
 def rank(n, pct):
-    """One-based ceil((n + 1) * (1 - alpha)), without floating-point rounding."""
+    """We computed the one-based rank ceil((n + 1) * (1 - alpha)) using integer arithmetic."""
     return n + 1 - (n + 1) * pct // 100
 
 
 def youden(neg, pos):
     # We included the current observation at selection and used strict > at test.
-    # Equal scores retain the input order (negatives first). Equal class sizes
-    # make maximizing the integer difference equivalent to maximizing J.
+    # We placed negatives first in ties. With equally sized classes, we maximized
+    # the cumulative count difference to maximize the Youden index.
     scores = np.r_[neg, pos]
     idx = np.argsort(-scores, kind="stable")
     step = np.where(idx >= len(neg), 1, -1).cumsum()
@@ -154,7 +154,10 @@ def bootstrap(hits, pct, rng):
 
 
 def tests(fp, pct, rng):
-    """One separate family per budget and test. fp axes are condition, seed, prompt."""
+    """We adjusted each test separately for each budget.
+
+    We indexed false positives by condition, seed and prompt.
+    """
     alpha = pct / 100
     single, pooled = [], []
     for j, attack in enumerate(ATTACKS):
@@ -226,11 +229,11 @@ def resplits(nw, fixed):
 
 
 def e4(clean, negative_test):
-    """Paired resampling diagnostic. The reference budget concerns none only."""
+    """We assessed calibration size against the budget for unmodified negatives."""
     rng = np.random.default_rng(42)
     rows = []
     for s in range(S):
-        # Sorted arrays give the number strictly above the cutoff by right indexing.
+        # We counted scores strictly above the cutoff using the right insertion index.
         pooled = np.sort(negative_test[:, s].ravel())
         unmodified = np.sort(negative_test[NONE, s])
         for n in SIZES:
@@ -253,7 +256,7 @@ def e4(clean, negative_test):
 
 
 def power():
-    """Illustrative single-seed exact-binomial power at a grid of alternative rates."""
+    """We computed exact binomial power for a single seed at a grid of alternative rates."""
     rows = []
     for pct in BUDGETS:
         alpha = pct / 100
@@ -284,7 +287,7 @@ def paired_order(decisions, pct):
 
 
 def score_diagnostics(raw, test):
-    """Score shifts on matched test data, plus the historical full-pool KS descriptor."""
+    """We measured paired shifts on test images and the full-pool Kolmogorov-Smirnov distance."""
     rows = []
     for seed in range(S):
         for j, attack in enumerate(ATTACKS):
@@ -412,11 +415,12 @@ def summary(frames, hashes):
         rows={k: len(v) for k, v in frames.items()}, budgets=[])
     text = [
         "# ROBIN fixed-threshold score analysis", "",
-        "M3 is the primary method. All seeds use the same prompt partition and distinct "
-        "initial latent seed arguments as recorded in the plan. We kept thresholds fixed during "
-        "inference and resampled whole prompts for pooled tests. Each budget and test uses "
-        "its own Holm family of 85 individual or 17 pooled tests.", "",
-        "| Budget | None FPR | None TPR | Exceeding observations | Exceeding means | "
+        "We used M3 as our primary rule. We kept the same prompt partition across five runs "
+        "and assigned a distinct initial latent seed to each prompt–run pair. We calibrated "
+        "one threshold per run and budget and retained it across all 17 conditions. We "
+        "resampled whole prompts for pooled tests. At each budget, we applied Holm adjustment "
+        "separately to 85 individual tests and to each family of 17 pooled tests.", "",
+        "| Budget | Unmodified FPR | Unmodified TPR | Exceeding observations | Exceeding means | "
         "Individual rejections | Prompt z rejections | Prompt bootstrap rejections |",
         "|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
@@ -444,39 +448,40 @@ def summary(frames, hashes):
         text.append(f"| {pct}% | {one.fpr:.2%} | {one.tpr:.2%} | {block['above_seed']}/85 | "
                     f"{block['above_mean']}/17 | {block['rejected_seed']} | "
                     f"{len(block['rejected_z'])} | {len(block['rejected_boot'])} |")
-        lines.append(f"- At {pct}%, crop followed by JPEG minus JPEG followed by crop gave "
+        lines.append(f"- At {pct}%, we subtracted the JPEG-first rate from the crop-first rate and obtained "
                      f"{differences['fpr']:+.2f} percentage points for FPR and "
                      f"{differences['tpr']:+.2f} for TPR.")
         if block["invalid_pooled"]:
-            lines.append(f"- The zero-variance cases at {pct}% are {', '.join(block['invalid_pooled'])}. "
+            lines.append(f"- At {pct}%, we observed zero variance for {', '.join(block['invalid_pooled'])}. "
                          "We conservatively retained p = 1 in both pooled families.")
     text.extend(["", "## Paired order comparison", "", *lines, "",
-                 "These descriptive differences apply to the two fixed pipelines. "
-                 "Blur followed by noise and noise followed by blur and JPEG differ in two respects, "
-                 "so their difference cannot identify the effect of order or JPEG alone.", "",
-                 "## Reading the outputs", "",
-                 "- The tests address FPR above the budget. Non-rejection does not establish "
-                 "budget compliance. The prompt z test uses the sample SD of the prompt means "
-                 "divided by the square root of the number of test prompts. The design effect "
-                 "is the sample variance of prompt hit counts divided by 5 p(1−p), where p is pooled FPR.",
-                 "- The centered bootstrap counts ties at the integer boundary. Resplit percentiles "
-                 "include ties. The first 1,000 of 2,000 shared partitions cover all 17 conditions. "
-                 "The full 2,000 cover unmodified inputs. Re-splits reuse the same scores.",
-                 "- M1 and M2 use both calibration labels. M2 uses inclusive cumulative counts "
-                 "for selection and strict comparison for evaluation. M3 uses unmodified negatives. "
-                 "M3_max uses the largest of the 17 condition-specific calibration thresholds. "
-                 "The mitigation file reports changes relative to M3 without test-set tuning.",
-                 "- Rates are proportions. The suffix _pp denotes percentage points. The groups "
-                 "file includes none in the single-stage group and credits all tied extremes. "
-                 "Seed-level confidence intervals are pointwise 95% Wilson intervals.",
-                 "- We drew 100 samples without replacement at each size within each fixed calibration "
-                 "pool. The pooled FPR summarizes a mixture of 17 conditions. The M3 target applies "
-                 "to unmodified inputs. An unattainable rank gives an infinite cutoff.",
-                 "- Power is illustrative for one exact one-sided binomial test with 500 independent "
-                 "negatives and no multiplicity adjustment. It does not quantify power for Holm "
-                 "adjustment or prompt-cluster tests.",
-                 "- The plan establishes uniqueness of the recorded initial seed arguments. Actual "
-                 "generation and independence cannot be established from these CSVs alone.", ""])
+                 "We restrict the order contrast to the two fixed crop and JPEG sequences. "
+                 "We cannot isolate order by comparing blur followed by noise with noise "
+                 "followed by blur and JPEG because we also change the compression step.", "",
+                 "## Statistical methods", "",
+                 "- We tested whether FPR exceeded its budget. We do not infer compliance from "
+                 "a nonsignificant test. We divided the sample SD of prompt means by the square "
+                 "root of the number of test prompts to estimate the standard error. We divided "
+                 "the sample variance of prompt hit counts by 5 p(1−p) to estimate the design "
+                 "effect, using the pooled FPR for p.",
+                 "- We counted ties in the centered bootstrap and in re-split percentiles. We "
+                 "used the first 1,000 of 2,000 shared partitions for all 17 conditions and all "
+                 "2,000 for unmodified inputs. We reused the same scores.",
+                 "- We used both calibration labels for M1 and M2. For M2, we included the "
+                 "current score in the rank scan and used a strict threshold for evaluation. "
+                 "We fitted M3 on unmodified negatives and took the largest of the 17 negative "
+                 "calibration thresholds for M3_max. We compared both rules on the same test set.",
+                 "- We report proportions and use the suffix _pp for percentage points. We "
+                 "grouped the control with single operations and retained all tied extremes. "
+                 "We calculated pointwise 95% Wilson intervals per seed.",
+                 "- We drew 100 samples without replacement at each size from each fixed "
+                 "calibration pool. We report unmodified FPR separately from the average across "
+                 "17 conditions. We set the cutoff to infinity for an unattainable rank.",
+                 "- We calculated power for one unadjusted, one-sided exact binomial test with "
+                 "500 independent negatives. We did not estimate power for the pooled tests or "
+                 "for the Holm procedure.",
+                 "- We verified that all recorded initial seed arguments were distinct. We "
+                 "cannot establish independence or verify image generation from the CSVs alone.", ""])
     return info, "\n".join(text)
 
 

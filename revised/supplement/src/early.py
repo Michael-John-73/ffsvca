@@ -40,7 +40,7 @@ def adjust_holm(p):
 
 
 def paired_p(gain, loss):
-    # Under equality of paired marginal rates, discordant changes are equiprobable.
+    # We assigned gains and losses equal probability under the paired null.
     if gain + loss == 0:
         return 1.0
     return binomtest(gain, gain + loss, p=0.5, alternative="two-sided").pvalue
@@ -97,7 +97,7 @@ def validate_e9(root):
     plan = root / "plan.csv"
     if plan.is_file():
         ex.require(stamp.get("plan_sha256") == ex.sha(plan.read_bytes()), "E9 plan digest mismatch")
-    # The scoring module is external to this CPU package. Its two recorded hashes agree.
+    # We compared the hash of the original scoring module with the recorded digest.
     provenance = Path(__file__).resolve().parents[1] / "source_hashes.json"
     recorded = json.loads(provenance.read_bytes())["inputs_and_records_sha256"]["src/external.py"]
     ex.require(stamp.get("module_sha256") == recorded, "E9 source digest mismatch")

@@ -1,4 +1,4 @@
-"""CPU reanalysis of fixed-threshold watermark detection from stored scores."""
+"""We reanalyzed stored watermark scores on the CPU at fixed thresholds."""
 from pathlib import Path
 import argparse, csv, hashlib, json, math, os, platform, shutil, subprocess, sys, tempfile
 from collections import Counter
@@ -43,7 +43,7 @@ def verify_sources():
     records=load(S/'source_hashes.json')['inputs_and_records_sha256']
     for key,h in records.items():
         if key.startswith('src/'):
-            # The two original generation modules are external to the CPU replay.
+            # We recorded the generation code hashes separately from the CPU analysis.
             continue
         if key.startswith('inputs/'):
             f=S/key
@@ -81,7 +81,7 @@ def verify_sources():
     return n
 
 def compare_csv(f, ref, strict):
-    """Byte equality and numerical agreement are separate checks."""
+    """We checked byte equality and numerical agreement separately."""
     if digest(f)==digest(ref): return 'byte-identical'
     require(not strict,'Strict byte comparison failed for '+f.name)
     with f.open(encoding='utf-8',newline='') as a, ref.open(encoding='utf-8',newline='') as b:
@@ -130,7 +130,7 @@ def full(out,strict):
             ex.save(results/'external'/(name+'.csv'),ex.csv_bytes(frame))
         wam=ex.scores_by_method(run,'learned.csv',(0,),rp.learned.CONDITIONS)
         ex.save(results/'learned/wam.csv',ex.csv_bytes(rp.learned.summarize(wam,cal,test)))
-        # These records link the input scores to their reductions.
+        # We retained the records linking the scores to their summaries.
         for group in ('external','learned'):
             shutil.copy2(S/group/'summary.json',results/group/'summary.json')
         rp.matched_analysis.analyze(run)

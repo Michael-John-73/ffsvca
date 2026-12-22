@@ -1,4 +1,4 @@
-"""Regeneration rates and paired intervals from the stored score analysis."""
+"""We plotted regeneration rates and paired intervals from stored scores."""
 from __future__ import annotations
 
 import argparse
@@ -76,8 +76,8 @@ def render(root, output):
             if not 0 <= low <= value <= high <= upper:
                 raise ValueError(f"Invalid panel limits: {metric}, {strength}")
             if i == 0 and metric == "tpr":
-                # All source positives were detected. Every prompt resample
-                # gives the same rate, so no informative whisker is available.
+                # We detected all marked source images in every prompt resample.
+                # We omitted the whisker because the resampled rates were identical.
                 if low != high or row["none_hits"] != row["n_source_images"]:
                     raise ValueError("Expected a constant, fully detected source sample")
                 label = f"{percent(v)}% ({row['none_hits']}/{row['n_source_images']})"

@@ -1,20 +1,20 @@
 {
-  "E10": "Matched seeds 0,1,2. The seed SD is descriptive. No independent-seed inference.",
-  "E7": "ROBIN seed 0. Pointwise 95% Wilson intervals for the same 1000 photographs.",
+  "E10": "We use the matched seeds 0, 1 and 2 and report their descriptive standard deviation.",
+  "E7": "We use the seed-0 ROBIN threshold and pointwise 95% Wilson intervals for 1,000 photographs.",
   "E8": {
     "bootstrap_seed": 73081,
     "draws": 2000,
-    "interval": "Pointwise 95% percentile bootstrap conditional on the fitted thresholds. We averaged two draws per source and resampled each prompt with all its seeds.",
+    "interval": "We compute pointwise 95% bootstrap percentile intervals at the fitted thresholds. We average two draws per source and resample complete prompts.",
     "prompt_clusters": 200
   },
-  "E9": "Seed 0. cropping matches ROBIN. cropping_center75 uses the central 75% of each side.",
+  "E9": "We compare the ROBIN crop with a central crop retaining 75% of each side at seed 0.",
   "alpha": [
     0.05,
     0.01,
     0.1
   ],
-  "calibration": "Detector-specific M3, 500 unmodified negatives per seed. Positive iff z > tau.",
-  "changes": "Rates and deltas are fractions. Within each seed, delta_none compares paired test IDs.",
+  "calibration": "We calibrate M3 on 500 unmodified negatives per seed and detector and count z > tau as positive.",
+  "changes": "We express rates and changes as fractions and pair test IDs within each seed.",
   "input_sha256": {
     "coco.csv": "f4268ab8e120e290be927c34147fcefd199dd85d2298ae4d799556257a680b52",
     "e9.csv": "a10396f95d0bc91c27fc2bf7e4bc8f1014425a2a23408407fe2029ad1fc38b82",
@@ -34,5 +34,5 @@
     "test_score_shifts.csv": "ca26e2378f21d654d3bcee0841ae7889706cbd3b05b7782b9939deb00b89a1ae"
   },
   "primary_alpha": 0.05,
-  "score_shifts": "Test only. Sample variance uses ddof=1. KS compares paired samples descriptively. The AUC value is common to both label rows. Score shifts do not identify causes."
+  "score_shifts": "We compute test-set variance with ddof=1 and report descriptive KS distances. We repeat AUC for both labels and draw no causal inference from these shifts."
 }

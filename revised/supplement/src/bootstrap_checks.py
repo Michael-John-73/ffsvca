@@ -1,7 +1,8 @@
-"""We recomputed the ROBIN map and the centered bootstrap tail.
-Direct summation removes Monte Carlo variation conditional on the fitted
-thresholds and the empirical prompt distribution. It evaluates the same tail
-as the simulation and does not provide an exact test of the null hypothesis.
+"""We recomputed the ROBIN operating map and the centered bootstrap tail.
+
+We conditioned on the fitted thresholds and empirical prompt distribution.
+We summed the empirical tail probabilities directly to remove Monte Carlo variation.
+We did not use this sum as an exact test of the null hypothesis.
 """
 import argparse
 from bisect import bisect_left, bisect_right
@@ -65,12 +66,12 @@ def read_scores(folder):
 
 
 def direct_tail(hist, cutoff):
-    """P(sum of m iid empirical cluster totals >= cutoff), including ties.
+    """We computed the probability that the total of m independent draws reaches the cutoff.
 
-    P(t) has integer coefficients equal to the histogram, m = P(1).
-    The coefficient of degree j in Q(t)=P(t)^m counts ordered draws
-    with total j. P Q' = m P' Q gives the recurrence below. All terms
-    through degree cutoff-1 are computed with integer arithmetic.
+    We used the empirical histogram of cluster totals as the coefficients of P(t)
+    and set m = P(1). We counted ordered samples with total j using the degree-j
+    coefficient of Q(t) = P(t)^m. We used P Q' = m P' Q to compute coefficients
+    through degree cutoff - 1 with integer arithmetic, including ties in the tail.
     """
     m = sum(hist)
     require(m > 0 and min(hist) >= 0, "Invalid histogram")
@@ -124,7 +125,7 @@ def check_family(pct, grid, cal, test, pooled, seed_rates):
                 and int(rec["n_prompts"]) == 500 and int(rec["fp"]) == fp
                 and int(rec["bootstrap_cutoff"]) == cutoff and rec["valid"] == str(valid),
                 f"Bootstrap grid {alpha} {a}")
-        # As in the main analysis, a degenerate prompt grid retains its Holm slot at p=1.
+        # We kept zero-variance comparisons in the Holm family with p = 1.
         se = stdev(by_prompt) / (5 * math.sqrt(500))
         p_z[a] = .5 * math.erfc((fp / 2500 - pct / 100) / (se * math.sqrt(2))) if valid else 1.
         p_mc[a] = Fraction(b, draws) if valid else Fraction(1)
@@ -158,7 +159,7 @@ def check_family(pct, grid, cal, test, pooled, seed_rates):
 
 
 def operating_map(rows, pair, resplits):
-    """One row per processing sequence in manuscript order. Rates are fractions."""
+    """We reported rates as fractions in one row per sequence, following the order in the paper."""
     totals = {a: tuple(map(sum, zip(*pair[a]))) for a in CONDITIONS}
     fp0, tp0 = totals["none"]
     output = []
@@ -185,7 +186,7 @@ def operating_map(rows, pair, resplits):
 
 
 def paired_diagnostics(grid, test, cutoffs, matched):
-    # This within-prompt comparison differs from the all-pairs AUC.
+    # We compared matched pairs within prompts and used all pairs for AUC.
     missed = ordered = 0
     for s, tau in enumerate(cutoffs):
         for i in test:

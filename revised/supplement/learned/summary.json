@@ -4,10 +4,10 @@
     0.01,
     0.1
   ],
-  "decision": "Strict z > tau. WAM-specific M3 on 500 unmodified negatives per budget.",
-  "delta_none": "Paired difference in rates on the same test prompts vs unmodified images.",
-  "metadata_sha256": "65431efe5fdde8dbcd9f2a7af28552f672fab0abb59ad6c15380ba733effd60a",
+  "decision": "We calibrate M3 on 500 unmodified negatives and count z > tau as positive.",
+  "delta_none": "We subtract the unmodified rates on the same test prompts.",
+  "metadata_sha256": "241ae5cbd225d136c58d38ea86f803d5bdee29915569e700e8df18d8a4f019ff",
   "primary_alpha": 0.05,
-  "scope": "Descriptive presence check. One generation seed, WAM-specific marks, 500 held-out pairs. No key or localization claims. Pointwise Wilson intervals.",
+  "scope": "We assess presence on 500 held-out WAM pairs for one seed and report pointwise Wilson intervals.",
   "wam_csv_sha256": "815467abd3ef5a03382b9d54108d051b4b60ab61c22fe9d6d6da01aeb3ef66b2"
 }

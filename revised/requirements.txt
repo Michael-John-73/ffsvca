@@ -1,4 +1,4 @@
-# CPU replay. Python 3.12. Matplotlib is used for Figures 2 and 3.
+# We used Python 3.12 for CPU reanalysis and Matplotlib for Figures 2 and 3.
 numpy==1.26.4
 scipy==1.11.4
 pandas==2.3.3

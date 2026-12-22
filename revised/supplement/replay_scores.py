@@ -1,4 +1,4 @@
-"""Calibration-size and finite-bootstrap checks for the CPU analysis."""
+"""We assessed calibration size and checked the bootstrap tail probabilities on the CPU."""
 import os
 # We fixed the thread count to preserve the summation order for the regeneration intervals.
 os.environ['OPENBLAS_NUM_THREADS'] = '4'

@@ -99,13 +99,13 @@ def block(values, attack, label, indices):
 
 
 def rate_cutoffs(cal, pct):
-    # We rounded upward by integer division. Calibration axes are condition, seed, prompt.
+    # We rounded upward using integer arithmetic on a grid of conditions, seeds and prompts.
     k = ((NCAL+1)*(100-pct)+99)//100
     return np.partition(cal, k-1, axis=-1)[..., k-1]
 
 
 def holm(raw):
-    """All six order tests form one family. Degenerate contrasts retain a slot."""
+    """We included all six order tests in one Holm family, retaining zero-variance contrasts."""
     p = np.asarray(raw)
     require(len(p) == len(PERCENT)*len(OUTCOMES), "Unexpected test family")
     adjusted = np.ones(len(p))
@@ -117,7 +117,7 @@ def holm(raw):
 
 
 def contrast(first, second):
-    # Each test source contributes a pair of binary decisions for each seed.
+    # We paired the two decisions for each test source and seed.
     delta = second.astype(int) - first.astype(int)
     by_prompt = delta.mean(axis=0)
     mean = by_prompt.mean()
@@ -162,8 +162,8 @@ def order_results(rows, deltas):
 
 
 def scenarios(pct, rates):
-    # Power for true rates greater than alpha. Values at or below alpha give
-    # null rejection probabilities for a single seed.
+    # We report single-seed power for true rates above alpha and
+    # null rejection probabilities for true rates at or below alpha.
     k = 1 + np.arange(NTEST + 1)
     null_tail = binom.sf(k-1, NTEST, pct/100)
     critical = int(k[null_tail <= LEVEL][0])
@@ -190,7 +190,7 @@ def analyse(values, ci, ti):
     for pct in PERCENT:
         alpha = pct/100
         q = rate_cutoffs(cal, pct)
-        # q[0] always refers to 'none', and maximum selection uses only cal.
+        # We used q[0] for unmodified negatives and took the maximum over calibration quantiles.
         tau, mx = q[0], q.max(axis=0)
         for s in range(NSEED):
             most = [a for j,a in enumerate(ATTACKS) if q[j,s] == mx[s]]
@@ -261,7 +261,7 @@ def run(root):
                   latent_ids=int(np.unique(latent).size), test_pairs_sharing_calibration_id=overlap,
                   n_prompt_clusters=NTEST, seed_count=NSEED, two_sided_holm_family=6,
                   bootstrap_replicates=REPLICATES, bootstrap_rng=RNG, confidence_level=1-LEVEL,
-                  claims="Exploratory, conditional on fitted thresholds; intervals are pointwise.",
+                  claims="We report exploratory pointwise intervals conditional on the fitted thresholds.",
                   order_sign="crop then JPEG minus JPEG then crop",
                   mitigation_sign="M3_max minus M3",
                   rows={k:len(v) for k,v in frames.items()})

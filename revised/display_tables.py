@@ -1,4 +1,4 @@
-"""Tables from recorded or recalculated results, using the standard library."""
+"""We compiled the tables from stored or recalculated results using the Python standard library."""
 from pathlib import Path
 import csv
 import json

@@ -1,0 +1,64 @@
+{
+  "matching_function_definitions": {
+    "inverse_stable_diffusion.py": [
+      "backward_ddim",
+      "forward_ddim",
+      "__init__",
+      "get_random_latents",
+      "get_text_embedding",
+      "get_image_latents",
+      "backward_diffusion",
+      "decode_image",
+      "torch_to_numpy"
+    ],
+    "optim_utils.py": [
+      "freeze_params",
+      "to_ring",
+      "to_numpy",
+      "get_img_tensor",
+      "transform_img",
+      "latents_to_imgs",
+      "image_distortion_multi",
+      "image_distortion",
+      "measure_similarity",
+      "circle_mask",
+      "get_watermarking_mask",
+      "get_watermarking_pattern",
+      "inject_watermark",
+      "compute_psnr",
+      "compute_msssim",
+      "compute_ssim",
+      "eval_psnr_ssim_msssim",
+      "error_nmse",
+      "error_map",
+      "cosine_distance",
+      "fcosine_distance",
+      "norm_to_img"
+    ],
+    "stable_diffusion_robin.py": [
+      "get_pred_ori",
+      "__init__",
+      "__call__",
+      "xn1_latents",
+      "xn1_latents_3",
+      "decode_latents_wgrad",
+      "get_noise",
+      "get_watermark_persistence",
+      "decode_image",
+      "torch_to_numpy",
+      "get_image_latents"
+    ]
+  },
+  "sources": {
+    "inverse_stable_diffusion.py": "cb435f5cf0e9029f519c97685a51165e113e2427a17336bd1271555177057c17",
+    "optim_utils.py": "6ebd68f12f765ff077d66db11dd680873935bf162b9755cd6f82b2f99becfa9f",
+    "stable_diffusion_robin.py": "a9b846ac3e3fc547ff152021893a5748d9df307bbab6e73ec7d70df47d239ef7"
+  },
+  "upstream": "https://github.com/Hannah1102/ROBIN/tree/6b2c2ddf5e50d7d75c71a41c84a7781d2826be1f",
+  "upstream_lf": {
+    "inverse_stable_diffusion.py": "cbbe57788eadfcfcba914a73f50f5016ef0b3d3c5c2b257769c25ff650de1cad",
+    "optim_utils.py": "5c480efb3a9934d3fb1e2e570dd39dbd936e91aedf9c5d21876d42acecbd51d4",
+    "stable_diffusion_robin.py": "3ac95c1e47a47a163e921160cfd0be9ede51bcdb79fbc1077eb669629336a07d"
+  },
+  "watermark_anything_commit": "2c08af04d037d5667c02f6ddebbda9ff04581c3e"
+}

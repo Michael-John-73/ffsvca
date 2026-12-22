@@ -16,7 +16,7 @@ else:
 check = ext.require
 ATTACKS = ext.CONDITIONS
 SEEDS = (0, 1, 2)
-BUDGETS = (5, 1, 10)   # integer percentages
+BUDGETS = (5, 1, 10)   # We expressed the budgets as integer percentages.
 METRICS = ("fpr", "tpr")
 N = 500
 REPS = 20_000
@@ -92,12 +92,12 @@ def verify_raw(root, method, series):
 
 
 def interval(sums, rng, *, reference=False, switches=None):
-    """Pointwise empirical cluster bootstrap of one rate or one paired change.
+    """We bootstrapped each rate or paired change separately by prompt.
 
-    Each of the 500 original prompt totals is an integer in [-3,3]. A
-    multinomial draw of their empirical frequencies is exactly equivalent in
-    distribution to drawing 500 whole prompts with replacement for this one
-    statistic. This intentionally does not estimate a joint covariance.
+    We grouped the 500 prompt totals by their integer values in [-3, 3].
+    We drew multinomial counts from the observed frequencies to reproduce
+    the distribution of each statistic under resampling of 500 whole prompts
+    with replacement. We did not estimate joint covariance.
     """
     check(sums.shape == (N,) and np.abs(sums).max() <= len(SEEDS), "Prompt totals")
     values, frequencies = np.unique(sums, return_counts=True)
@@ -110,7 +110,7 @@ def interval(sums, rng, *, reference=False, switches=None):
         return None, None, "constant_prompt_totals", minority
     weights = rng.multinomial(N, frequencies/N, size=REPS)
     totals = np.sort(weights @ values)
-    # Inverse empirical CDF without interpolating between discrete counts.
+    # We used the inverse empirical CDF without interpolating between counts.
     lo, hi = totals[[REPS//40 - 1, REPS*39//40 - 1]] / (N*len(SEEDS))
     if hi <= lo:
         return None, None, "collapsed_bootstrap", minority
@@ -253,21 +253,19 @@ def analyze(root: Path):
         raw_matched_rows=raw_rows, primary_alpha=.05, budgets=[pct/100 for pct in BUDGETS],
         seeds=SEEDS, n_prompt_clusters=N, calibration_negatives_per_seed=N,
         conditions=ATTACKS, detectors=list(METHODS), score_key=list(ext.E9_KEYS),
-        decision="Detector- and seed-specific unmodified M3. Positive iff score_z > tau.",
-        scale="Rates and changes are fractions. k counts FP or TP according to metric, n is the denominator.",
-        tree_ring="In by_seed.csv, Tree-Ring TPR rows give k true positives among 500 marked images.",
-        changes="Paired difference vs unmodified for the same method, label, prompt and seed.",
-        intervals="Pointwise 95% percentile bootstrap across 500 prompts, conditional on fitted "
-                  "thresholds. Each prompt retains its three seeds. For paired changes it also "
-                  "retains both conditions. Multinomial counts of the discrete prompt totals "
-                  "suffice for each marginal interval. Percentiles use the inverse empirical CDF.",
-        ci_status="Missing if reference, zero discordance, constant prompt totals or collapsed "
-                  "percentiles. Sparse flags fewer than five nonmodal prompt totals.",
+        decision="We fitted M3 per detector and seed on unmodified negatives and counted score_z > tau as positive.",
+        scale="We report rates and changes as fractions. We use k for FP or TP and n for the denominator.",
+        tree_ring="We report k true positives among 500 marked images per Tree-Ring TPR row in by_seed.csv.",
+        changes="We paired each condition with its unmodified control by method, label, prompt and seed.",
+        intervals="We report pointwise 95% percentile intervals conditional on the fitted thresholds. "
+                  "We resampled 500 prompts with all three seeds and both conditions for paired changes. "
+                  "We used multinomial frequencies of prompt totals and the inverse empirical CDF.",
+        ci_status="We omit reference, zero-discordance, constant-total and collapsed intervals. "
+                  "We flag cases with fewer than five nonmodal prompt totals as sparse.",
         bootstrap_replicates=REPS, bootstrap_seed=RNG,
-        inference="Descriptive. No independent-seed assumption, detector ranking or joint intervals.",
-        comparisons="Exact raw seed-0 overlap for both labels across calibration and test. "
-                    "All three budgets checked in external and learned results. The auxiliary "
-                    "center-75% crop has no counterpart on the common grid.",
+        inference="We compare detectors descriptively without assuming independent seeds or estimating joint intervals.",
+        comparisons="We checked seed-0 overlap for both labels and splits and checked all three budgets. "
+                    "We excluded the auxiliary 75% central crop from the common grid.",
     )
     dest = root/"results"/"matched"
     for name, payload in payloads.items():

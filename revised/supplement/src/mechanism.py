@@ -1,6 +1,7 @@
 """We compared paired decisions at the 5% false-positive rate budget.
-We grouped all seeds for a prompt in each pooled z test. The crossed
-readouts cover unmarked images. The processing-order analysis covers both labels.
+
+We grouped all seeds for a prompt in each pooled z test. We compared readouts
+on unmarked images and assessed processing order for both labels.
 """
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ ALPHA = .05
 NOISE = ("noise_s003", "noise_s005", "noise_s008", "blurring+noise")
 KEYS = ("rb15", "tr15", "rb50", "tr50")
 BRIDGE = "noise+blurring"
-# Each difference is the second rate minus the first.
+# We subtracted the first rate from the second.
 COMPARISONS = (
     ("order", "blurring+noise", BRIDGE),
     ("jpeg", BRIDGE, "noise+blurring+jpeg"),
@@ -29,10 +30,10 @@ COMPARISONS = (
 
 
 def paired_test(diff):
-    """Fixed thresholds, two-sided H0 of zero mean within-prompt difference.
+    """We used a two-sided test of zero mean paired difference at fixed thresholds.
 
-    Differences may be contrasts of two or four changes. Summing the integer
-    differences across seeds before division preserves zero and exact ties.
+    We contrasted two or four changes within each prompt. We summed integer
+    differences across seeds before division to preserve zeros and exact ties.
     """
     n_seeds, n_prompts = diff.shape
     per_prompt = diff.sum(axis=0)
@@ -97,7 +98,7 @@ def read_probes(root, main, tree):
 
 
 def probe_analysis(probes, cal, test):
-    """Calibrate independent cutoffs for the four combinations on the same IDs."""
+    """We calibrated each of the four key-mask and depth combinations on the same images."""
     by_seed, changes, crossed = [], [], []
     grids = {a: {} for a in NOISE}
     for name in KEYS:
@@ -138,7 +139,7 @@ def probe_analysis(probes, cal, test):
 
 
 def bridge_analysis(main, bridge, cal, test):
-    """Compare the same labels, source images and generation seeds."""
+    """We matched labels, source images and generation seeds across processing sequences."""
     tau = np.array([ex.m3(ex.matrix(main, s, cal, "none")[:, 0], ALPHA) for s in range(5)])
     attacks = ("blurring+noise", BRIDGE, "noise+blurring+jpeg")
     decisions = {}

@@ -1,7 +1,8 @@
-"""We checked Tables 3, 4, 7 and 10 from stored scores using the standard library.
-We used the recorded re-split frequencies and bootstrap tail counts and computed
-the corresponding direct tails, Holm adjustments and paired photograph tests.
-Full replay repeats the random draws separately.
+"""We checked Tables 3, 4, 7 and 10 using stored scores and the Python standard library.
+
+We used the recorded re-split frequencies and bootstrap tail counts. We computed
+the direct tails, Holm adjustments and paired tests for photographs.
+In the full analysis, we repeated the random draws.
 """
 import argparse
 from collections import Counter
@@ -102,7 +103,7 @@ def photos(root, cutoff):
     check(len(ids) == 1000 and len(data) == 6000, "COCO grid")
     ref = index(root/"external/e7.csv", "attack_id", "alpha")
     raw, result = {}, []
-    critical = 1.96  # Match the archived Wilson intervals.
+    critical = 1.96  # We used 1.96 for the reported Wilson intervals.
     for a in COCO:
         hits = {k for k in ids if float(data[a, k]["score_z"]) > cutoff}
         if a == "none":
@@ -118,7 +119,7 @@ def photos(root, cutoff):
                               "rate": phat, "wilson_lo": lo, "wilson_hi": hi}.items():
             compare(actual, r[field], ("Table 7", a, field))
         if a in COCO[2:]:
-            # Under the paired null, the direction of each discordance is equiprobable.
+            # We assigned equal probabilities to gains and losses under the paired null.
             d = gain+loss
             raw[a] = min(1, Fraction(2*sum(math.comb(d, k) for k in range(min(gain, loss)+1)), 2**d))
         result.append(dict(attack_id=a, n=n, fp=count, fpr_pct=f"{100*phat:.1f}",
@@ -139,7 +140,7 @@ def photos(root, cutoff):
 
 
 def empirical_tail(hits, boundary):
-    """Truncated convolution of integer histograms, retaining totals below the boundary."""
+    """We convolved the integer histograms and retained totals below the boundary."""
     if boundary <= 0:
         return Fraction(1)
     freq = Counter(hits)
@@ -165,7 +166,7 @@ def table4(root, score, cal, test):
         alpha = str(pct/100)
         tau = m3(score, cal, 5, pct)
         single, z, mc, direct, plus, fp = {}, {}, {}, {}, {}, {}
-        # Exact binomial survival functions under the per-seed budget.
+        # We computed exact binomial tails under the specified budget for each seed.
         mass = [math.comb(500, k)*pct**k*(100-pct)**(500-k) for k in range(501)]
         for a in CONDITIONS:
             counts = test_counts(score, test, tau, a, 0)
@@ -223,7 +224,7 @@ def table3(root, score, cal, test, supports):
     for s in range(5):
         neg, pos = ([score["none", s, y][i] for i in cal] for y in (0, 1))
         cutoffs["M1"].append(math.fsum(neg+pos)/1000)
-        # Stable descending order. Negatives precede positives at equal scores.
+        # We sorted scores in descending order, placing negatives first for ties.
         pairs = [(v, -1) for v in neg] + [(v, 1) for v in pos]
         total, best = 0, -1001
         for value, step in sorted(pairs, key=lambda x: -x[0]):

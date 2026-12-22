@@ -1,6 +1,7 @@
 """We checked mask geometry, paired rankings, order contrasts and regeneration counts.
-The source hashes identify the original processing code. We recompute the mask
-arrays directly from their published coordinates.
+
+We identified the original processing code by its hashes and reconstructed the
+masks from their published coordinates.
 """
 import argparse
 from bisect import bisect_left, bisect_right
@@ -68,7 +69,7 @@ def load(root, name):
 
 
 def cutoff(scores, s, cal):
-    # ceil((500 + 1) * 0.95) = 476. Zero-based array position 475.
+    # We selected rank ceil((500 + 1) * 0.95) = 476 at zero-based index 475.
     return sorted(scores[s, 'none', 0][i] for i in cal)[475]
 
 
@@ -81,14 +82,14 @@ def paired_ranking(root, scores, tau, test):
         for s in SEEDS:
             neg = sorted(scores[s, a, 0][i] for i in test)
             pos = [scores[s, a, 1][i] for i in test]
-            # All positive-negative pairs, half credit for ties.
+            # We compared all positive-negative pairs and assigned half credit to ties.
             twice = sum(bisect_left(neg, p) + bisect_right(neg, p) for p in pos)
             area = twice / (2 * len(neg) * len(pos))
             require(abs(area - archive[s, a]) < 1e-12, 'AUC mismatch')
             values.append(area)
         auc[a] = dict(by_seed=values, mean=round(sum(values) / len(values), 9))
 
-    # This comparison instead uses only the negative from the same prompt and seed.
+    # We paired each missed detection with its control from the same prompt and seed.
     details = []
     for s in SEEDS:
         pos, neg = (scores[s, 'rotation', y] for y in (1, 0))

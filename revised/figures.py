@@ -1,4 +1,4 @@
-"""Five-seed operating map from the recalculated rates."""
+"""We plotted the operating points for five seeds from the recalculated rates."""
 from __future__ import annotations
 
 from pathlib import Path

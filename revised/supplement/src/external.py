@@ -37,7 +37,7 @@ def sha(data: bytes) -> str:
 
 
 def save(path, data):
-    """An atomic replacement preserves the existing file if a write fails."""
+    """We wrote a temporary file before replacing the existing result atomically."""
     path.parent.mkdir(exist_ok=True, parents=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
         temp = Path(tmp.name)
@@ -64,7 +64,7 @@ def json_bytes(obj):
 
 
 def read_frame(path, keys, expected, *, scores=True):
-    # Round-trip conversion preserves thresholds, strict comparisons and ties.
+    # We preserved thresholds and ties by reading scores at round-trip precision.
     frame = pd.read_csv(path, float_precision="round_trip")
     columns = [*keys, "score_z"] if scores else list(keys)
     require(set(columns) <= set(frame.columns), f"{path.name}: missing v3 columns")
@@ -127,7 +127,7 @@ def matrix(series, seed, ids, attack):
 
 def m3(scores, budget):
     require(len(scores) == 500, "M3 requires exactly 500 calibration scores")
-    # These three budgets are exact integer percentages.
+    # We used integer percentages for all three budgets.
     k = (501 * (100 - round(100 * budget)) + 99) // 100
     return np.sort(scores)[k - 1]
 
@@ -189,7 +189,7 @@ def regeneration_grid(path, test, latent):
 
 
 def cluster_interval(values, weights):
-    # One row per shared prompt, regardless of the numbers of seeds and draws.
+    # We kept one row per prompt across the repeated seeds and draws.
     means = weights @ values / len(values)
     return np.quantile(means, (0.025, 0.975), axis=0)
 
@@ -233,7 +233,7 @@ def evaluate_regen(path, robin, cal, test, latent):
 
 
 def compare_detectors(robin, tree, dwt, cal, test):
-    # The controls use shared image IDs. Marked images use detector-specific keys.
+    # We shared control images across detectors and used detector-specific keys for marked images.
     records, shifts = [], []
     for name, data, seeds, conditions in [
         ("ROBIN", robin, range(3), CONDITIONS),
@@ -245,7 +245,7 @@ def compare_detectors(robin, tree, dwt, cal, test):
             calibration = matrix(data, seed, cal, "none")[:, 0]
             for attack in conditions:
                 scores = matrix(data, seed, test, attack)
-                # AUC uses average ranks for ties, including discrete bit accuracies.
+                # We averaged ranks for ties in AUC, including ties in bit accuracy.
                 n = len(test)
                 auc = (rankdata(scores.T.ravel())[n:].sum() - n*(n+1)/2)/(n*n)
                 key = {"detector": name, "seed": seed, "attack_id": attack}
