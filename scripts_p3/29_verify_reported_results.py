@@ -1,8 +1,8 @@
-"""Read-only regression checks for the published ROBIN score release.
+"""Read-only regression checks for the archived ROBIN scores.
 
-Run from the repository root with Python, NumPy, pandas and SciPy. These
-checks recompute the reported statistics without importing the analysis
-scripts. They do not generate images or validate the original scoring run.
+We recompute the archived statistics with Python, NumPy, pandas and SciPy
+from the repository root without importing the analysis scripts. These
+checks do not generate images or validate the original scoring run.
 """
 import argparse
 from pathlib import Path

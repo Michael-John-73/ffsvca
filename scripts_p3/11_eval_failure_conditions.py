@@ -1,8 +1,8 @@
 """Condition counts above the nominal FPR budget (E5).
 
 For each method, seed and budget, we counted conditions with empirical FPR
-strictly above alpha. The field V_t stores the count denoted by V_s in the
-manuscript. ViolationRate divides this count by the number of conditions.
+strictly above alpha. We stored the count for seed s (V_s) in V_t and
+the proportion of conditions above budget in ViolationRate.
 The delta_fpr_OOD fields summarize FPR minus alpha for the two three-stage
 composites. These are descriptive comparisons.
 """

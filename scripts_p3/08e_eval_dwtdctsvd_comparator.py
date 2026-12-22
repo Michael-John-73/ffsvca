@@ -1,4 +1,4 @@
-"""DWT-DCT-SVD verification under three conditions (E9, Appendix C).
+"""DWT-DCT-SVD verification under three conditions (archived E9).
 
 We calibrated M3 on unmodified non-watermarked images using the fraction of
 correctly decoded key bits as the score. We then fixed this detector-specific

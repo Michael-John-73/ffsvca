@@ -1,8 +1,8 @@
 """Earlier illustration of the ROBIN verification procedure.
 
 We illustrated generation, post-processing, inversion and calibration
-using a seed-0 pair. The final manuscript uses a different pair for
-Figure 1 (generation seed 4, prompt 262).
+using a seed-0 pair from the archived run. For the ROBIN score, we read
+buffer index 35 after 15 DDIM inversion updates on a 50-step schedule.
 """
 from __future__ import annotations
 
@@ -124,7 +124,7 @@ def main() -> None:
     arrow(fig, (0.215, 0.845), (0.255, 0.845))
 
     # B. Post-processing and inversion scores
-    fig.text(0.01, 0.705, "B  Post-processing, DDIM inversion to step 35, score $z=-d$ (flagged if $z>\\tau$)",
+    fig.text(0.01, 0.705, "B  Post-processing, ROBIN score after 15 DDIM inversion updates, $z=-d$ (flagged if $z>\\tau$)",
              fontsize=8, weight="bold")
     for j, aid in enumerate(SHOW):
         st = manifest[aid]["stages"]
@@ -142,7 +142,7 @@ def main() -> None:
     fig.text(0.52, 0.338, "same threshold for every condition", fontsize=6.5, color="0.25", va="center")
 
     # C. Threshold calibration and evaluation
-    fig.text(0.01, 0.315, "C  Calibration on non-watermarked none (n=500) and evaluation per condition (m=500)",
+    fig.text(0.01, 0.315, "C  Calibration on unmodified, non-watermarked images (n=500) and testing (m=500 per class)",
              fontsize=8, weight="bold")
     ax1 = fig.add_axes([0.07, 0.05, 0.25, 0.22])
     ax1.hist(cal, bins=30, color="0.6"); ax1.axvline(tau, color="C3", ls="--", lw=1)

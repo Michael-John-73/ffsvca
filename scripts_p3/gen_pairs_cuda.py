@@ -1,10 +1,10 @@
-"""Matched image generation with ROBIN on Stable Diffusion 2.1-base.
+"""Matched image generation for the archived ROBIN run on SD 2.1-base.
 
 We initialized each pair with the same prompt and latent, using the sum
 of the prompt index and generation seed as the random seed. We used the
-released optimized_r5_15_step10.pt checkpoint and embedded the watermark
-at step 35 of 50. We generated both classes in batches and saved the two
-sets of JPEG files in separate directories.
+previously optimized ROBIN checkpoint (optimized_r5_15_step10.pt) and
+embedded the watermark after 35 of 50 generation updates. We generated
+both classes in batches and saved their JPEG files in separate directories.
 
     python scripts_p3/gen_pairs_cuda.py --gen_seed 0 --start 0 --end 1000 --batch_size 16 --out_clean_dir outputs_p3/clean/seed_0 --out_wm_dir outputs_p3/watermarked/seed_0
 """

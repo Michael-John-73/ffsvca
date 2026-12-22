@@ -1,0 +1,13 @@
+{
+  "budgets": [
+    0.05,
+    0.01,
+    0.1
+  ],
+  "decision": "Strict z > tau. WAM-specific M3 on 500 unmodified negatives per budget.",
+  "delta_none": "Paired difference in rates on the same test prompts vs unmodified images.",
+  "metadata_sha256": "65431efe5fdde8dbcd9f2a7af28552f672fab0abb59ad6c15380ba733effd60a",
+  "primary_alpha": 0.05,
+  "scope": "Descriptive presence check. One generation seed, WAM-specific marks, 500 held-out pairs. No key or localization claims. Pointwise Wilson intervals.",
+  "wam_csv_sha256": "815467abd3ef5a03382b9d54108d051b4b60ab61c22fe9d6d6da01aeb3ef66b2"
+}

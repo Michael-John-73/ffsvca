@@ -9,7 +9,7 @@ for each image and strength without setting a regeneration seed.
 
 We saved 1,200 scores in outputs_p3/scores/regen_scores.csv.
 08d_eval_adaptive_regen.py summarizes all sources. We used
-28_e8_test_sources.py for the 94 test sources in the manuscript.
+28_e8_test_sources.py for the 94 held-out sources in this archived run.
 
     python scripts_p3/score_adaptive_regen.py --num_images 200 --gen_seed 0
 """

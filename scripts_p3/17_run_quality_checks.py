@@ -4,7 +4,7 @@ We checked the score table, condition identifiers, threshold methods,
 metric files, calibration sizes, output text and empirical FPR range.
 For E7, E8 and E9, missing files produce informational messages. If present,
 these files enter the size checks. The E9 output directory retains its earlier
-name. The manuscript describes DWT-DCT-SVD in Appendix C.
+name, outputs_p3_appd.
 """
 from __future__ import annotations
 
@@ -81,7 +81,7 @@ def main():
         else:
             log.append(f"[INFO] Q4b {name} not present (optional, needs external scoring)")
 
-    # Q4c. DWT-DCT-SVD metrics, if available (Appendix C)
+    # Q4c. DWT-DCT-SVD metrics, if available
     # The output directory retains its original name.
     appd_metrics = metrics.parent.parent / "outputs_p3_appd" / "metrics"
     p = appd_metrics / "e9_dwtdctsvd_comparator.csv"
@@ -91,7 +91,7 @@ def main():
     else:
         log.append(
             "[INFO] Q4c e9_dwtdctsvd_comparator.csv not present "
-            "(optional, Appendix C DWT-DCT-SVD cross-family comparator)"
+            "(optional, archived E9 DWT-DCT-SVD comparison)"
         )
 
     # Q5

@@ -1,0 +1,40 @@
+{
+  "cutoff": -49.474491119384766,
+  "table": [
+    [
+      "Processing",
+      "Control score",
+      "Decision",
+      "ROBIN score",
+      "Decision"
+    ],
+    [
+      "Unmodified",
+      "-49.393",
+      "Positive",
+      "-44.208",
+      "Positive"
+    ],
+    [
+      "JPEG 50",
+      "-48.671",
+      "Positive",
+      "-44.633",
+      "Positive"
+    ],
+    [
+      "Noise 0.05",
+      "-47.885",
+      "Positive",
+      "-43.723",
+      "Positive"
+    ],
+    [
+      "Rotation 10°",
+      "-52.734",
+      "Negative",
+      "-51.995",
+      "Negative"
+    ]
+  ]
+}

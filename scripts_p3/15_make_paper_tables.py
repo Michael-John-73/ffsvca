@@ -1,11 +1,11 @@
 """
 scripts_p3/15_make_paper_tables.py
 
-We export supporting CSVs from the stored evaluation metrics. Their legacy
-table numbers can differ from those in the current manuscript. E8 uses only
-the held-out test_half rows from 28_e8_test_sources.py. We retain the historical
-all-source metrics separately. The legacy safe/unsafe fields describe empirical
-budget comparisons, without a guarantee of compliance.
+We export CSVs from the archived metrics and retain the table numbers for
+this run. For E8, we use only the held-out test_half rows from
+28_e8_test_sources.py. We store the all-source metrics separately.
+The legacy safe/unsafe fields describe empirical budget comparisons
+without a guarantee of compliance.
 
 Tables produced (default alpha = 0.05):
     Table 1: threshold method comparison (M1/M2/M3) at alpha=0.05
@@ -14,6 +14,7 @@ Tables produced (default alpha = 0.05):
     Table 4: calibration-size sensitivity (E4)
     Table 5: COCO real FPR (E7)
     Table 6: regeneration TPR/FPR vs strength (E8)
+    Table 7: DWT-DCT-SVD comparison (E9, if available)
     operating_range_summary.csv (condition-seed counts and separate condition means)
     final_summary.csv (one row per gen_seed, method, alpha and condition)
         The gen_seed=all rows summarize the seeds. Their E2 fpr_violation
@@ -152,8 +153,8 @@ def main():
     elif (args.metrics_dir / "e8_adaptive_regen.csv").exists():
         print("[15] We skipped E8 because only historical all-source estimates are available.")
 
-    # --- Table 7: DwtDctSvd cross-family comparator (E9, Appendix C) ---
-    # Appendix C uses a separate output root (outputs_p3_appd/).
+    # --- Table 7: DWT-DCT-SVD comparison (E9) ---
+    # We store the E9 results separately in outputs_p3_appd/.
     appd_root = args.metrics_dir.parent.parent / "outputs_p3_appd"
     e9_path = appd_root / "metrics" / "e9_dwtdctsvd_comparator.csv"
     if e9_path.exists():

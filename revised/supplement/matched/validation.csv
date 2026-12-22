@@ -1,0 +1,16 @@
+check,reference,detector,attack_id,rows,status
+float64_bits,e9.csv,DWT-DCT-SVD,none,2000,PASS
+float64_bits,e9.csv,DWT-DCT-SVD,jpeg_q50,2000,PASS
+float64_bits,e9.csv,DWT-DCT-SVD,cropping,2000,PASS
+float64_bits,learned.csv,WAM-MIT,none,2000,PASS
+float64_bits,learned.csv,WAM-MIT,jpeg_q50,2000,PASS
+float64_bits,learned.csv,WAM-MIT,noise_s003,2000,PASS
+float64_bits,learned.csv,WAM-MIT,noise_s005,2000,PASS
+float64_bits,learned.csv,WAM-MIT,noise_s008,2000,PASS
+float64_bits,learned.csv,WAM-MIT,blurring+noise,2000,PASS
+aggregate,results/external/e10.csv,ROBIN,none|jpeg_q30|jpeg_q50|jpeg_q70|jpeg_q90|blurring|noise_s001|noise_s003|noise_s005|noise_s008|rotation|cropping|jpeg+cropping|cropping+jpeg|blurring+noise|rotation+cropping+jpeg|noise+blurring+jpeg,306,PASS
+aggregate,results/external/e10.csv,Tree-Ring,none|jpeg_q30|jpeg_q50|jpeg_q70|jpeg_q90|blurring|noise_s001|noise_s003|noise_s005|noise_s008|rotation|cropping|jpeg+cropping|cropping+jpeg|blurring+noise|rotation+cropping+jpeg|noise+blurring+jpeg,306,PASS
+aggregate,results/external/e9.csv,DWT-DCT-SVD,none|jpeg_q50|cropping,18,PASS
+aggregate,results/learned/wam.csv,WAM-MIT,none|jpeg_q50|noise_s003|noise_s005|noise_s008|blurring+noise,36,PASS
+aggregate,results/external/e10_means.csv,ROBIN,none|jpeg_q30|jpeg_q50|jpeg_q70|jpeg_q90|blurring|noise_s001|noise_s003|noise_s005|noise_s008|rotation|cropping|jpeg+cropping|cropping+jpeg|blurring+noise|rotation+cropping+jpeg|noise+blurring+jpeg,102,PASS
+aggregate,results/external/e10_means.csv,Tree-Ring,none|jpeg_q30|jpeg_q50|jpeg_q70|jpeg_q90|blurring|noise_s001|noise_s003|noise_s005|noise_s008|rotation|cropping|jpeg+cropping|cropping+jpeg|blurring+noise|rotation+cropping+jpeg|noise+blurring+jpeg,102,PASS

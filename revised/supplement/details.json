@@ -1,0 +1,229 @@
+{
+  "alpha": 0.05,
+  "masks": {
+    "ROBIN": {
+      "count": 628,
+      "overlap_with_mask_at_fftshift_zero": 586,
+      "rule": "25 < r^2 <= 225",
+      "sha256": "f7a0445b84ccd109f0d3481c56151cef298b7ca5fc95c1b11e9b07903fdcff1f",
+      "unique_to_each_mask": 42
+    },
+    "Tree-Ring": {
+      "count": 317,
+      "overlap_with_mask_at_fftshift_zero": 296,
+      "rule": "r^2 <= 100",
+      "sha256": "c9da8fc32459871cce4ebef78634d8dc227f12153e60667aabc3b5303a28f7ab",
+      "unique_to_each_mask": 21
+    },
+    "axes": [
+      "row",
+      "column"
+    ],
+    "channel": 3,
+    "digest_input": "4096 row-major bytes, 1 inside and 0 outside",
+    "engine_sha256": "8b55fac0325c4c0a6bf1a6c58579240eec64a6c68e33ecbd2c5040c36eb04def",
+    "external_optim_utils_sha256": "9a6d81848fbb5fa3b45e03afea4723bf88ba8d98d12cf41da920e5542da508aa",
+    "fftshift_zero": [
+      32,
+      32
+    ],
+    "index_base": 0,
+    "mask_center": [
+      31,
+      32
+    ],
+    "size": [
+      64,
+      64
+    ],
+    "squared_radius": "(row-31)^2 + (column-32)^2"
+  },
+  "matched_signs": {
+    "denominator_per_seed": 500,
+    "false_positive_count_changes": {
+      "blurring+noise": {
+        "ROBIN": [
+          14,
+          4,
+          14
+        ],
+        "Tree-Ring": [
+          -14,
+          -12,
+          -12
+        ]
+      },
+      "noise_s003": {
+        "ROBIN": [
+          12,
+          0,
+          9
+        ],
+        "Tree-Ring": [
+          -10,
+          -6,
+          -13
+        ]
+      },
+      "noise_s005": {
+        "ROBIN": [
+          20,
+          1,
+          17
+        ],
+        "Tree-Ring": [
+          -14,
+          -6,
+          -12
+        ]
+      },
+      "noise_s008": {
+        "ROBIN": [
+          19,
+          -4,
+          16
+        ],
+        "Tree-Ring": [
+          -14,
+          -10,
+          -21
+        ]
+      }
+    },
+    "robin_up_tree_ring_down_every_seed": [
+      "noise_s005",
+      "blurring+noise"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "order_tpr": {
+    "comparison": "noise+blurring minus blurring+noise",
+    "delta_pp": -0.08,
+    "gain": 0,
+    "loss": 2,
+    "n_nonzero_prompts": 2,
+    "n_prompts": 500
+  },
+  "ranking": {
+    "auc": {
+      "blurring+noise": {
+        "by_seed": [
+          0.998992,
+          0.99952,
+          0.999076,
+          0.999288,
+          0.999136
+        ],
+        "mean": 0.9992024
+      },
+      "noise_s001": {
+        "by_seed": [
+          0.999928,
+          0.99992,
+          0.999872,
+          0.999936,
+          0.999896
+        ],
+        "mean": 0.9999104
+      },
+      "noise_s003": {
+        "by_seed": [
+          0.999876,
+          0.999824,
+          0.9998,
+          0.999864,
+          0.999904
+        ],
+        "mean": 0.9998536
+      },
+      "noise_s005": {
+        "by_seed": [
+          0.999188,
+          0.999436,
+          0.999356,
+          0.999432,
+          0.99948
+        ],
+        "mean": 0.9993784
+      },
+      "noise_s008": {
+        "by_seed": [
+          0.997512,
+          0.998364,
+          0.998408,
+          0.997776,
+          0.997884
+        ],
+        "mean": 0.9979888
+      },
+      "none": {
+        "by_seed": [
+          0.999752,
+          0.999832,
+          0.999876,
+          0.99994,
+          0.999836
+        ],
+        "mean": 0.9998472
+      },
+      "rotation": {
+        "by_seed": [
+          0.86848,
+          0.872454,
+          0.879956,
+          0.877612,
+          0.881708
+        ],
+        "mean": 0.876042
+      }
+    },
+    "rotation": {
+      "by_seed": [
+        {
+          "missed": 466,
+          "missed_above_paired_control": 454,
+          "seed": 0
+        },
+        {
+          "missed": 478,
+          "missed_above_paired_control": 463,
+          "seed": 1
+        },
+        {
+          "missed": 469,
+          "missed_above_paired_control": 453,
+          "seed": 2
+        },
+        {
+          "missed": 486,
+          "missed_above_paired_control": 476,
+          "seed": 3
+        },
+        {
+          "missed": 470,
+          "missed_above_paired_control": 459,
+          "seed": 4
+        }
+      ],
+      "missed": 2369,
+      "missed_above_paired_control": 2305,
+      "total": 2500
+    }
+  },
+  "regeneration_tpr": {
+    "n_draws_per_strength": 1200,
+    "n_prompts": 200,
+    "n_sources": 600,
+    "source_interval_status": "constant_prompt_totals",
+    "source_tp": 600,
+    "true_positives_by_strength": {
+      "0.2": 1180,
+      "0.3": 962,
+      "0.5": 462
+    }
+  }
+}

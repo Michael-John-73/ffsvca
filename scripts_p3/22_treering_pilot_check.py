@@ -2,7 +2,7 @@
 
 We compared ROBIN distances on non-watermarked images with the archived
 scores and computed the unmodified Tree-Ring AUC on all available pairs.
-We used 23_treering_fpr.py for the held-out estimates in the manuscript.
+We used 23_treering_fpr.py for the held-out estimates in this archived run.
 
     python scripts_p3/22_treering_pilot_check.py --csv sd21_results/outputs_p3/treering/scores/seed_0/treering_scores.csv
 """

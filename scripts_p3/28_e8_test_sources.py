@@ -1,13 +1,13 @@
 """Regeneration results on held-out source pairs (E8).
 
 Of 200 seed-0 source pairs, 106 belonged to the calibration partition.
-We restricted the manuscript analysis to the other 94 pairs and retained
+We restricted this archived analysis to the other 94 pairs and retained
 the seed-0 M3 threshold. At strengths 0.2, 0.3 and 0.5, we estimated TPR on
 regenerated watermarked images and FPR on regenerated controls, with
 Wilson intervals. The all-source results provide a separate diagnostic.
-The stored scores support recomputation. The run used one substitute
-prompt per pair and one noise draw per image and strength with no
-explicit regeneration seed.
+We used one substitute prompt per pair and one noise draw per image and
+strength without setting a regeneration seed. We retained the scores
+for recomputation.
 """
 from __future__ import annotations
 

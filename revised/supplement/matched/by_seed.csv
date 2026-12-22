@@ -1,0 +1,1225 @@
+detector,source,positive_source,score_type,alpha,attack_id,metric,label,seed,tau,calibration_ties,n,k,rate,none_k,none_rate,ties,gain,loss,delta_none,delta_budget
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,none,fpr,0,0,-49.474491119384766,1,500,23,0.046,23,0.046,0,0,0,0.0,-0.0040000000000000036
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,none,fpr,0,1,-49.43510055541992,1,500,36,0.072,36,0.072,0,0,0,0.0,0.021999999999999992
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,none,fpr,0,2,-49.63026428222656,1,500,34,0.068,34,0.068,0,0,0,0.0,0.018000000000000002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,none,tpr,1,0,-49.474491119384766,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,none,tpr,1,1,-49.43510055541992,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,none,tpr,1,2,-49.63026428222656,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q30,fpr,0,0,-49.474491119384766,1,500,13,0.026,23,0.046,0,3,13,-0.02,-0.024000000000000004
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q30,fpr,0,1,-49.43510055541992,1,500,17,0.034,36,0.072,0,6,25,-0.038,-0.016
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q30,fpr,0,2,-49.63026428222656,1,500,17,0.034,34,0.068,0,4,21,-0.034,-0.016
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q30,tpr,1,0,-49.474491119384766,1,500,495,0.99,500,1.0,0,0,5,-0.01,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q30,tpr,1,1,-49.43510055541992,1,500,494,0.988,500,1.0,0,0,6,-0.012,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q30,tpr,1,2,-49.63026428222656,1,500,497,0.994,500,1.0,0,0,3,-0.006,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q50,fpr,0,0,-49.474491119384766,1,500,18,0.036,23,0.046,0,2,7,-0.01,-0.014000000000000005
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q50,fpr,0,1,-49.43510055541992,1,500,18,0.036,36,0.072,0,2,20,-0.036,-0.014000000000000005
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q50,fpr,0,2,-49.63026428222656,1,500,16,0.032,34,0.068,0,2,20,-0.036,-0.018000000000000002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q50,tpr,1,0,-49.474491119384766,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q50,tpr,1,1,-49.43510055541992,1,500,497,0.994,500,1.0,0,0,3,-0.006,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q50,tpr,1,2,-49.63026428222656,1,500,497,0.994,500,1.0,0,0,3,-0.006,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q70,fpr,0,0,-49.474491119384766,1,500,20,0.04,23,0.046,0,4,7,-0.006,-0.010000000000000002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q70,fpr,0,1,-49.43510055541992,1,500,25,0.05,36,0.072,0,2,13,-0.022,0.0
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q70,fpr,0,2,-49.63026428222656,1,500,25,0.05,34,0.068,0,2,11,-0.018,0.0
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q70,tpr,1,0,-49.474491119384766,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q70,tpr,1,1,-49.43510055541992,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q70,tpr,1,2,-49.63026428222656,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q90,fpr,0,0,-49.474491119384766,1,500,25,0.05,23,0.046,0,4,2,0.004,0.0
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q90,fpr,0,1,-49.43510055541992,1,500,40,0.08,36,0.072,0,4,0,0.008,0.03
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q90,fpr,0,2,-49.63026428222656,1,500,37,0.074,34,0.068,0,6,3,0.006,0.023999999999999994
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q90,tpr,1,0,-49.474491119384766,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q90,tpr,1,1,-49.43510055541992,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg_q90,tpr,1,2,-49.63026428222656,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,blurring,fpr,0,0,-49.474491119384766,1,500,21,0.042,23,0.046,0,5,7,-0.004,-0.008
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,blurring,fpr,0,1,-49.43510055541992,1,500,33,0.066,36,0.072,0,5,8,-0.006,0.016
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,blurring,fpr,0,2,-49.63026428222656,1,500,31,0.062,34,0.068,0,8,11,-0.006,0.011999999999999997
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,blurring,tpr,1,0,-49.474491119384766,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,blurring,tpr,1,1,-49.43510055541992,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,blurring,tpr,1,2,-49.63026428222656,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s001,fpr,0,0,-49.474491119384766,1,500,24,0.048,23,0.046,0,4,3,0.002,-0.0020000000000000018
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s001,fpr,0,1,-49.43510055541992,1,500,26,0.052,36,0.072,0,3,13,-0.02,0.001999999999999995
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s001,fpr,0,2,-49.63026428222656,1,500,26,0.052,34,0.068,0,4,12,-0.016,0.001999999999999995
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s001,tpr,1,0,-49.474491119384766,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s001,tpr,1,1,-49.43510055541992,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s001,tpr,1,2,-49.63026428222656,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s003,fpr,0,0,-49.474491119384766,1,500,35,0.07,23,0.046,0,16,4,0.024,0.020000000000000004
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s003,fpr,0,1,-49.43510055541992,1,500,36,0.072,36,0.072,0,12,12,0.0,0.021999999999999992
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s003,fpr,0,2,-49.63026428222656,1,500,43,0.086,34,0.068,0,17,8,0.018,0.03599999999999999
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s003,tpr,1,0,-49.474491119384766,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s003,tpr,1,1,-49.43510055541992,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s003,tpr,1,2,-49.63026428222656,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s005,fpr,0,0,-49.474491119384766,1,500,43,0.086,23,0.046,0,24,4,0.04,0.03599999999999999
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s005,fpr,0,1,-49.43510055541992,1,500,37,0.074,36,0.072,0,14,13,0.002,0.023999999999999994
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s005,fpr,0,2,-49.63026428222656,1,500,51,0.102,34,0.068,0,26,9,0.034,0.05199999999999999
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s005,tpr,1,0,-49.474491119384766,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s005,tpr,1,1,-49.43510055541992,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s005,tpr,1,2,-49.63026428222656,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s008,fpr,0,0,-49.474491119384766,1,500,42,0.084,23,0.046,0,23,4,0.038,0.034
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s008,fpr,0,1,-49.43510055541992,1,500,32,0.064,36,0.072,0,14,18,-0.008,0.013999999999999999
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s008,fpr,0,2,-49.63026428222656,1,500,50,0.1,34,0.068,0,26,10,0.032,0.05
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s008,tpr,1,0,-49.474491119384766,1,500,495,0.99,500,1.0,0,0,5,-0.01,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s008,tpr,1,1,-49.43510055541992,1,500,498,0.996,500,1.0,0,0,2,-0.004,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise_s008,tpr,1,2,-49.63026428222656,1,500,498,0.996,500,1.0,0,0,2,-0.004,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,rotation,fpr,0,0,-49.474491119384766,1,500,3,0.006,23,0.046,0,1,21,-0.04,-0.044000000000000004
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,rotation,fpr,0,1,-49.43510055541992,1,500,2,0.004,36,0.072,0,0,34,-0.068,-0.046
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,rotation,fpr,0,2,-49.63026428222656,1,500,2,0.004,34,0.068,0,1,33,-0.064,-0.046
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,rotation,tpr,1,0,-49.474491119384766,1,500,34,0.068,500,1.0,0,0,466,-0.932,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,rotation,tpr,1,1,-49.43510055541992,1,500,22,0.044,500,1.0,0,0,478,-0.956,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,rotation,tpr,1,2,-49.63026428222656,1,500,31,0.062,500,1.0,0,0,469,-0.938,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,cropping,fpr,0,0,-49.474491119384766,1,500,20,0.04,23,0.046,0,9,12,-0.006,-0.010000000000000002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,cropping,fpr,0,1,-49.43510055541992,1,500,27,0.054,36,0.072,0,7,16,-0.018,0.003999999999999997
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,cropping,fpr,0,2,-49.63026428222656,1,500,23,0.046,34,0.068,0,9,20,-0.022,-0.0040000000000000036
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,cropping,tpr,1,0,-49.474491119384766,1,500,353,0.706,500,1.0,0,0,147,-0.294,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,cropping,tpr,1,1,-49.43510055541992,1,500,350,0.7,500,1.0,0,0,150,-0.3,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,cropping,tpr,1,2,-49.63026428222656,1,500,391,0.782,500,1.0,0,0,109,-0.218,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg+cropping,fpr,0,0,-49.474491119384766,1,500,9,0.018,23,0.046,0,4,18,-0.028,-0.032
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg+cropping,fpr,0,1,-49.43510055541992,1,500,9,0.018,36,0.072,0,2,29,-0.054,-0.032
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg+cropping,fpr,0,2,-49.63026428222656,1,500,11,0.022,34,0.068,0,5,28,-0.046,-0.028000000000000004
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg+cropping,tpr,1,0,-49.474491119384766,1,500,199,0.398,500,1.0,0,0,301,-0.602,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg+cropping,tpr,1,1,-49.43510055541992,1,500,194,0.388,500,1.0,0,0,306,-0.612,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,jpeg+cropping,tpr,1,2,-49.63026428222656,1,500,216,0.432,500,1.0,0,0,284,-0.568,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,cropping+jpeg,fpr,0,0,-49.474491119384766,1,500,15,0.03,23,0.046,0,7,15,-0.016,-0.020000000000000004
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,cropping+jpeg,fpr,0,1,-49.43510055541992,1,500,12,0.024,36,0.072,0,1,25,-0.048,-0.026000000000000002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,cropping+jpeg,fpr,0,2,-49.63026428222656,1,500,20,0.04,34,0.068,0,6,20,-0.028,-0.010000000000000002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,cropping+jpeg,tpr,1,0,-49.474491119384766,1,500,253,0.506,500,1.0,0,0,247,-0.494,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,cropping+jpeg,tpr,1,1,-49.43510055541992,1,500,224,0.448,500,1.0,0,0,276,-0.552,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,cropping+jpeg,tpr,1,2,-49.63026428222656,1,500,267,0.534,500,1.0,0,0,233,-0.466,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,blurring+noise,fpr,0,0,-49.474491119384766,1,500,37,0.074,23,0.046,0,20,6,0.028,0.023999999999999994
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,blurring+noise,fpr,0,1,-49.43510055541992,1,500,40,0.08,36,0.072,0,14,10,0.008,0.03
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,blurring+noise,fpr,0,2,-49.63026428222656,1,500,48,0.096,34,0.068,0,22,8,0.028,0.046
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,blurring+noise,tpr,1,0,-49.474491119384766,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,blurring+noise,tpr,1,1,-49.43510055541992,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,blurring+noise,tpr,1,2,-49.63026428222656,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,rotation+cropping+jpeg,fpr,0,0,-49.474491119384766,1,500,8,0.016,23,0.046,0,1,16,-0.03,-0.034
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,rotation+cropping+jpeg,fpr,0,1,-49.43510055541992,1,500,2,0.004,36,0.072,0,0,34,-0.068,-0.046
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,rotation+cropping+jpeg,fpr,0,2,-49.63026428222656,1,500,2,0.004,34,0.068,0,0,32,-0.064,-0.046
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,rotation+cropping+jpeg,tpr,1,0,-49.474491119384766,1,500,21,0.042,500,1.0,0,0,479,-0.958,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,rotation+cropping+jpeg,tpr,1,1,-49.43510055541992,1,500,20,0.04,500,1.0,0,0,480,-0.96,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,rotation+cropping+jpeg,tpr,1,2,-49.63026428222656,1,500,27,0.054,500,1.0,0,0,473,-0.946,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise+blurring+jpeg,fpr,0,0,-49.474491119384766,1,500,9,0.018,23,0.046,0,6,20,-0.028,-0.032
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise+blurring+jpeg,fpr,0,1,-49.43510055541992,1,500,9,0.018,36,0.072,0,1,28,-0.054,-0.032
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise+blurring+jpeg,fpr,0,2,-49.63026428222656,1,500,12,0.024,34,0.068,0,2,24,-0.044,-0.026000000000000002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise+blurring+jpeg,tpr,1,0,-49.474491119384766,1,500,489,0.978,500,1.0,0,0,11,-0.022,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise+blurring+jpeg,tpr,1,1,-49.43510055541992,1,500,487,0.974,500,1.0,0,0,13,-0.026,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.05,noise+blurring+jpeg,tpr,1,2,-49.63026428222656,1,500,491,0.982,500,1.0,0,0,9,-0.018,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,none,fpr,0,0,-47.71086502075195,1,500,5,0.01,5,0.01,0,0,0,0.0,0.0
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,none,fpr,0,1,-48.04815673828125,1,500,11,0.022,11,0.022,0,0,0,0.0,0.011999999999999999
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,none,fpr,0,2,-48.138328552246094,1,500,7,0.014,7,0.014,0,0,0,0.0,0.004
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,none,tpr,1,0,-47.71086502075195,1,500,499,0.998,499,0.998,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,none,tpr,1,1,-48.04815673828125,1,500,499,0.998,499,0.998,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,none,tpr,1,2,-48.138328552246094,1,500,499,0.998,499,0.998,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q30,fpr,0,0,-47.71086502075195,1,500,6,0.012,5,0.01,0,4,3,0.002,0.002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q30,fpr,0,1,-48.04815673828125,1,500,9,0.018,11,0.022,0,5,7,-0.004,0.007999999999999998
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q30,fpr,0,2,-48.138328552246094,1,500,8,0.016,7,0.014,0,4,3,0.002,0.006
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q30,tpr,1,0,-47.71086502075195,1,500,470,0.94,499,0.998,0,0,29,-0.058,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q30,tpr,1,1,-48.04815673828125,1,500,475,0.95,499,0.998,0,1,25,-0.048,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q30,tpr,1,2,-48.138328552246094,1,500,477,0.954,499,0.998,0,0,22,-0.044,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q50,fpr,0,0,-47.71086502075195,1,500,4,0.008,5,0.01,0,3,4,-0.002,-0.002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q50,fpr,0,1,-48.04815673828125,1,500,5,0.01,11,0.022,0,1,7,-0.012,0.0
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q50,fpr,0,2,-48.138328552246094,1,500,5,0.01,7,0.014,0,1,3,-0.004,0.0
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q50,tpr,1,0,-47.71086502075195,1,500,484,0.968,499,0.998,0,0,15,-0.03,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q50,tpr,1,1,-48.04815673828125,1,500,488,0.976,499,0.998,0,0,11,-0.022,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q50,tpr,1,2,-48.138328552246094,1,500,492,0.984,499,0.998,0,0,7,-0.014,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q70,fpr,0,0,-47.71086502075195,1,500,4,0.008,5,0.01,0,1,2,-0.002,-0.002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q70,fpr,0,1,-48.04815673828125,1,500,8,0.016,11,0.022,0,2,5,-0.006,0.006
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q70,fpr,0,2,-48.138328552246094,1,500,6,0.012,7,0.014,0,0,1,-0.002,0.002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q70,tpr,1,0,-47.71086502075195,1,500,496,0.992,499,0.998,0,0,3,-0.006,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q70,tpr,1,1,-48.04815673828125,1,500,499,0.998,499,0.998,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q70,tpr,1,2,-48.138328552246094,1,500,496,0.992,499,0.998,0,0,3,-0.006,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q90,fpr,0,0,-47.71086502075195,1,500,5,0.01,5,0.01,0,1,1,0.0,0.0
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q90,fpr,0,1,-48.04815673828125,1,500,9,0.018,11,0.022,0,1,3,-0.004,0.007999999999999998
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q90,fpr,0,2,-48.138328552246094,1,500,8,0.016,7,0.014,0,3,2,0.002,0.006
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q90,tpr,1,0,-47.71086502075195,1,500,499,0.998,499,0.998,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q90,tpr,1,1,-48.04815673828125,1,500,499,0.998,499,0.998,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg_q90,tpr,1,2,-48.138328552246094,1,500,499,0.998,499,0.998,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,blurring,fpr,0,0,-47.71086502075195,1,500,4,0.008,5,0.01,0,0,1,-0.002,-0.002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,blurring,fpr,0,1,-48.04815673828125,1,500,10,0.02,11,0.022,0,1,2,-0.002,0.01
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,blurring,fpr,0,2,-48.138328552246094,1,500,5,0.01,7,0.014,0,2,4,-0.004,0.0
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,blurring,tpr,1,0,-47.71086502075195,1,500,498,0.996,499,0.998,0,0,1,-0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,blurring,tpr,1,1,-48.04815673828125,1,500,499,0.998,499,0.998,0,1,1,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,blurring,tpr,1,2,-48.138328552246094,1,500,498,0.996,499,0.998,0,0,1,-0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s001,fpr,0,0,-47.71086502075195,1,500,7,0.014,5,0.01,0,3,1,0.004,0.004
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s001,fpr,0,1,-48.04815673828125,1,500,5,0.01,11,0.022,0,1,7,-0.012,0.0
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s001,fpr,0,2,-48.138328552246094,1,500,6,0.012,7,0.014,0,2,3,-0.002,0.002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s001,tpr,1,0,-47.71086502075195,1,500,500,1.0,499,0.998,0,1,0,0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s001,tpr,1,1,-48.04815673828125,1,500,500,1.0,499,0.998,0,1,0,0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s001,tpr,1,2,-48.138328552246094,1,500,499,0.998,499,0.998,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s003,fpr,0,0,-47.71086502075195,1,500,9,0.018,5,0.01,0,5,1,0.008,0.007999999999999998
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s003,fpr,0,1,-48.04815673828125,1,500,10,0.02,11,0.022,0,2,3,-0.002,0.01
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s003,fpr,0,2,-48.138328552246094,1,500,11,0.022,7,0.014,0,6,2,0.008,0.011999999999999999
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s003,tpr,1,0,-47.71086502075195,1,500,499,0.998,499,0.998,0,1,1,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s003,tpr,1,1,-48.04815673828125,1,500,500,1.0,499,0.998,0,1,0,0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s003,tpr,1,2,-48.138328552246094,1,500,499,0.998,499,0.998,0,1,1,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s005,fpr,0,0,-47.71086502075195,1,500,7,0.014,5,0.01,0,3,1,0.004,0.004
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s005,fpr,0,1,-48.04815673828125,1,500,9,0.018,11,0.022,0,3,5,-0.004,0.007999999999999998
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s005,fpr,0,2,-48.138328552246094,1,500,15,0.03,7,0.014,0,10,2,0.016,0.019999999999999997
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s005,tpr,1,0,-47.71086502075195,1,500,494,0.988,499,0.998,0,1,6,-0.01,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s005,tpr,1,1,-48.04815673828125,1,500,494,0.988,499,0.998,0,1,6,-0.01,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s005,tpr,1,2,-48.138328552246094,1,500,497,0.994,499,0.998,0,0,2,-0.004,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s008,fpr,0,0,-47.71086502075195,1,500,5,0.01,5,0.01,0,2,2,0.0,0.0
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s008,fpr,0,1,-48.04815673828125,1,500,6,0.012,11,0.022,0,2,7,-0.01,0.002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s008,fpr,0,2,-48.138328552246094,1,500,10,0.02,7,0.014,0,7,4,0.006,0.01
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s008,tpr,1,0,-47.71086502075195,1,500,475,0.95,499,0.998,0,1,25,-0.048,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s008,tpr,1,1,-48.04815673828125,1,500,486,0.972,499,0.998,0,1,14,-0.026,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise_s008,tpr,1,2,-48.138328552246094,1,500,489,0.978,499,0.998,0,1,11,-0.02,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,rotation,fpr,0,0,-47.71086502075195,1,500,2,0.004,5,0.01,0,0,3,-0.006,-0.006
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,rotation,fpr,0,1,-48.04815673828125,1,500,0,0.0,11,0.022,0,0,11,-0.022,-0.01
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,rotation,fpr,0,2,-48.138328552246094,1,500,0,0.0,7,0.014,0,0,7,-0.014,-0.01
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,rotation,tpr,1,0,-47.71086502075195,1,500,1,0.002,499,0.998,0,0,498,-0.996,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,rotation,tpr,1,1,-48.04815673828125,1,500,6,0.012,499,0.998,0,0,493,-0.986,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,rotation,tpr,1,2,-48.138328552246094,1,500,5,0.01,499,0.998,0,0,494,-0.988,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,cropping,fpr,0,0,-47.71086502075195,1,500,4,0.008,5,0.01,0,1,2,-0.002,-0.002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,cropping,fpr,0,1,-48.04815673828125,1,500,5,0.01,11,0.022,0,1,7,-0.012,0.0
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,cropping,fpr,0,2,-48.138328552246094,1,500,7,0.014,7,0.014,0,4,4,0.0,0.004
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,cropping,tpr,1,0,-47.71086502075195,1,500,193,0.386,499,0.998,0,0,306,-0.612,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,cropping,tpr,1,1,-48.04815673828125,1,500,231,0.462,499,0.998,0,1,269,-0.536,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,cropping,tpr,1,2,-48.138328552246094,1,500,234,0.468,499,0.998,0,0,265,-0.53,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg+cropping,fpr,0,0,-47.71086502075195,1,500,2,0.004,5,0.01,0,1,4,-0.006,-0.006
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg+cropping,fpr,0,1,-48.04815673828125,1,500,2,0.004,11,0.022,0,1,10,-0.018,-0.006
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg+cropping,fpr,0,2,-48.138328552246094,1,500,4,0.008,7,0.014,0,2,5,-0.006,-0.002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg+cropping,tpr,1,0,-47.71086502075195,1,500,53,0.106,499,0.998,0,0,446,-0.892,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg+cropping,tpr,1,1,-48.04815673828125,1,500,65,0.13,499,0.998,0,0,434,-0.868,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,jpeg+cropping,tpr,1,2,-48.138328552246094,1,500,77,0.154,499,0.998,0,0,422,-0.844,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,cropping+jpeg,fpr,0,0,-47.71086502075195,1,500,4,0.008,5,0.01,0,1,2,-0.002,-0.002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,cropping+jpeg,fpr,0,1,-48.04815673828125,1,500,1,0.002,11,0.022,0,0,10,-0.02,-0.008
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,cropping+jpeg,fpr,0,2,-48.138328552246094,1,500,4,0.008,7,0.014,0,2,5,-0.006,-0.002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,cropping+jpeg,tpr,1,0,-47.71086502075195,1,500,77,0.154,499,0.998,0,0,422,-0.844,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,cropping+jpeg,tpr,1,1,-48.04815673828125,1,500,99,0.198,499,0.998,0,0,400,-0.8,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,cropping+jpeg,tpr,1,2,-48.138328552246094,1,500,114,0.228,499,0.998,0,0,385,-0.77,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,blurring+noise,fpr,0,0,-47.71086502075195,1,500,10,0.02,5,0.01,0,7,2,0.01,0.01
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,blurring+noise,fpr,0,1,-48.04815673828125,1,500,14,0.028,11,0.022,0,6,3,0.006,0.018000000000000002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,blurring+noise,fpr,0,2,-48.138328552246094,1,500,17,0.034,7,0.014,0,12,2,0.02,0.024
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,blurring+noise,tpr,1,0,-47.71086502075195,1,500,494,0.988,499,0.998,0,1,6,-0.01,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,blurring+noise,tpr,1,1,-48.04815673828125,1,500,498,0.996,499,0.998,0,1,2,-0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,blurring+noise,tpr,1,2,-48.138328552246094,1,500,497,0.994,499,0.998,0,1,3,-0.004,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,rotation+cropping+jpeg,fpr,0,0,-47.71086502075195,1,500,2,0.004,5,0.01,0,0,3,-0.006,-0.006
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,rotation+cropping+jpeg,fpr,0,1,-48.04815673828125,1,500,2,0.004,11,0.022,0,0,9,-0.018,-0.006
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,rotation+cropping+jpeg,fpr,0,2,-48.138328552246094,1,500,1,0.002,7,0.014,0,0,6,-0.012,-0.008
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,rotation+cropping+jpeg,tpr,1,0,-47.71086502075195,1,500,3,0.006,499,0.998,0,0,496,-0.992,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,rotation+cropping+jpeg,tpr,1,1,-48.04815673828125,1,500,4,0.008,499,0.998,0,0,495,-0.99,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,rotation+cropping+jpeg,tpr,1,2,-48.138328552246094,1,500,3,0.006,499,0.998,0,0,496,-0.992,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise+blurring+jpeg,fpr,0,0,-47.71086502075195,1,500,0,0.0,5,0.01,0,0,5,-0.01,-0.01
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise+blurring+jpeg,fpr,0,1,-48.04815673828125,1,500,1,0.002,11,0.022,0,0,10,-0.02,-0.008
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise+blurring+jpeg,fpr,0,2,-48.138328552246094,1,500,2,0.004,7,0.014,0,0,5,-0.01,-0.006
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise+blurring+jpeg,tpr,1,0,-47.71086502075195,1,500,446,0.892,499,0.998,0,0,53,-0.106,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise+blurring+jpeg,tpr,1,1,-48.04815673828125,1,500,465,0.93,499,0.998,0,0,34,-0.068,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.01,noise+blurring+jpeg,tpr,1,2,-48.138328552246094,1,500,461,0.922,499,0.998,0,0,38,-0.076,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,none,fpr,0,0,-50.568782806396484,1,500,57,0.114,57,0.114,0,0,0,0.0,0.013999999999999999
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,none,fpr,0,1,-50.479061126708984,1,500,62,0.124,62,0.124,0,0,0,0.0,0.023999999999999994
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,none,fpr,0,2,-50.639923095703125,1,500,65,0.13,65,0.13,0,0,0,0.0,0.03
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,none,tpr,1,0,-50.568782806396484,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,none,tpr,1,1,-50.479061126708984,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,none,tpr,1,2,-50.639923095703125,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q30,fpr,0,0,-50.568782806396484,1,500,35,0.07,57,0.114,0,10,32,-0.044,-0.03
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q30,fpr,0,1,-50.479061126708984,1,500,32,0.064,62,0.124,0,7,37,-0.06,-0.036000000000000004
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q30,fpr,0,2,-50.639923095703125,1,500,35,0.07,65,0.13,0,8,38,-0.06,-0.03
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q30,tpr,1,0,-50.568782806396484,1,500,498,0.996,500,1.0,0,0,2,-0.004,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q30,tpr,1,1,-50.479061126708984,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q30,tpr,1,2,-50.639923095703125,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q50,fpr,0,0,-50.568782806396484,1,500,31,0.062,57,0.114,0,3,29,-0.052,-0.038000000000000006
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q50,fpr,0,1,-50.479061126708984,1,500,27,0.054,62,0.124,0,0,35,-0.07,-0.046000000000000006
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q50,fpr,0,2,-50.639923095703125,1,500,38,0.076,65,0.13,0,6,33,-0.054,-0.024000000000000007
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q50,tpr,1,0,-50.568782806396484,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q50,tpr,1,1,-50.479061126708984,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q50,tpr,1,2,-50.639923095703125,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q70,fpr,0,0,-50.568782806396484,1,500,45,0.09,57,0.114,0,3,15,-0.024,-0.010000000000000009
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q70,fpr,0,1,-50.479061126708984,1,500,51,0.102,62,0.124,0,3,14,-0.022,0.001999999999999988
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q70,fpr,0,2,-50.639923095703125,1,500,56,0.112,65,0.13,0,5,14,-0.018,0.011999999999999997
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q70,tpr,1,0,-50.568782806396484,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q70,tpr,1,1,-50.479061126708984,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q70,tpr,1,2,-50.639923095703125,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q90,fpr,0,0,-50.568782806396484,1,500,60,0.12,57,0.114,0,5,2,0.006,0.01999999999999999
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q90,fpr,0,1,-50.479061126708984,1,500,63,0.126,62,0.124,0,4,3,0.002,0.025999999999999995
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q90,fpr,0,2,-50.639923095703125,1,500,62,0.124,65,0.13,0,3,6,-0.006,0.023999999999999994
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q90,tpr,1,0,-50.568782806396484,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q90,tpr,1,1,-50.479061126708984,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg_q90,tpr,1,2,-50.639923095703125,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,blurring,fpr,0,0,-50.568782806396484,1,500,51,0.102,57,0.114,0,7,13,-0.012,0.001999999999999988
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,blurring,fpr,0,1,-50.479061126708984,1,500,55,0.11,62,0.124,0,5,12,-0.014,0.009999999999999995
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,blurring,fpr,0,2,-50.639923095703125,1,500,61,0.122,65,0.13,0,9,13,-0.008,0.021999999999999992
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,blurring,tpr,1,0,-50.568782806396484,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,blurring,tpr,1,1,-50.479061126708984,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,blurring,tpr,1,2,-50.639923095703125,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s001,fpr,0,0,-50.568782806396484,1,500,51,0.102,57,0.114,0,4,10,-0.012,0.001999999999999988
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s001,fpr,0,1,-50.479061126708984,1,500,55,0.11,62,0.124,0,5,12,-0.014,0.009999999999999995
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s001,fpr,0,2,-50.639923095703125,1,500,62,0.124,65,0.13,0,9,12,-0.006,0.023999999999999994
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s001,tpr,1,0,-50.568782806396484,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s001,tpr,1,1,-50.479061126708984,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s001,tpr,1,2,-50.639923095703125,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s003,fpr,0,0,-50.568782806396484,1,500,64,0.128,57,0.114,0,18,11,0.014,0.027999999999999997
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s003,fpr,0,1,-50.479061126708984,1,500,57,0.114,62,0.124,0,9,14,-0.01,0.013999999999999999
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s003,fpr,0,2,-50.639923095703125,1,500,66,0.132,65,0.13,0,15,14,0.002,0.032
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s003,tpr,1,0,-50.568782806396484,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s003,tpr,1,1,-50.479061126708984,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s003,tpr,1,2,-50.639923095703125,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s005,fpr,0,0,-50.568782806396484,1,500,70,0.14,57,0.114,0,23,10,0.026,0.04000000000000001
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s005,fpr,0,1,-50.479061126708984,1,500,64,0.128,62,0.124,0,16,14,0.004,0.027999999999999997
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s005,fpr,0,2,-50.639923095703125,1,500,79,0.158,65,0.13,0,27,13,0.028,0.057999999999999996
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s005,tpr,1,0,-50.568782806396484,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s005,tpr,1,1,-50.479061126708984,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s005,tpr,1,2,-50.639923095703125,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s008,fpr,0,0,-50.568782806396484,1,500,74,0.148,57,0.114,0,30,13,0.034,0.04799999999999999
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s008,fpr,0,1,-50.479061126708984,1,500,67,0.134,62,0.124,0,19,14,0.01,0.034
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s008,fpr,0,2,-50.639923095703125,1,500,80,0.16,65,0.13,0,30,15,0.03,0.06
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s008,tpr,1,0,-50.568782806396484,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s008,tpr,1,1,-50.479061126708984,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise_s008,tpr,1,2,-50.639923095703125,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,rotation,fpr,0,0,-50.568782806396484,1,500,9,0.018,57,0.114,0,1,49,-0.096,-0.082
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,rotation,fpr,0,1,-50.479061126708984,1,500,6,0.012,62,0.124,0,1,57,-0.112,-0.08800000000000001
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,rotation,fpr,0,2,-50.639923095703125,1,500,5,0.01,65,0.13,0,0,60,-0.12,-0.09000000000000001
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,rotation,tpr,1,0,-50.568782806396484,1,500,92,0.184,500,1.0,0,0,408,-0.816,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,rotation,tpr,1,1,-50.479061126708984,1,500,83,0.166,500,1.0,0,0,417,-0.834,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,rotation,tpr,1,2,-50.639923095703125,1,500,83,0.166,500,1.0,0,0,417,-0.834,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,cropping,fpr,0,0,-50.568782806396484,1,500,50,0.1,57,0.114,0,10,17,-0.014,0.0
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,cropping,fpr,0,1,-50.479061126708984,1,500,55,0.11,62,0.124,0,13,20,-0.014,0.009999999999999995
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,cropping,fpr,0,2,-50.639923095703125,1,500,58,0.116,65,0.13,0,15,22,-0.014,0.016
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,cropping,tpr,1,0,-50.568782806396484,1,500,428,0.856,500,1.0,0,0,72,-0.144,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,cropping,tpr,1,1,-50.479061126708984,1,500,422,0.844,500,1.0,0,0,78,-0.156,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,cropping,tpr,1,2,-50.639923095703125,1,500,436,0.872,500,1.0,0,0,64,-0.128,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg+cropping,fpr,0,0,-50.568782806396484,1,500,27,0.054,57,0.114,0,5,35,-0.06,-0.046000000000000006
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg+cropping,fpr,0,1,-50.479061126708984,1,500,24,0.048,62,0.124,0,4,42,-0.076,-0.052000000000000005
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg+cropping,fpr,0,2,-50.639923095703125,1,500,27,0.054,65,0.13,0,2,40,-0.076,-0.046000000000000006
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg+cropping,tpr,1,0,-50.568782806396484,1,500,299,0.598,500,1.0,0,0,201,-0.402,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg+cropping,tpr,1,1,-50.479061126708984,1,500,294,0.588,500,1.0,0,0,206,-0.412,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,jpeg+cropping,tpr,1,2,-50.639923095703125,1,500,333,0.666,500,1.0,0,0,167,-0.334,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,cropping+jpeg,fpr,0,0,-50.568782806396484,1,500,41,0.082,57,0.114,0,12,28,-0.032,-0.018000000000000002
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,cropping+jpeg,fpr,0,1,-50.479061126708984,1,500,34,0.068,62,0.124,0,9,37,-0.056,-0.032
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,cropping+jpeg,fpr,0,2,-50.639923095703125,1,500,37,0.074,65,0.13,0,7,35,-0.056,-0.02600000000000001
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,cropping+jpeg,tpr,1,0,-50.568782806396484,1,500,340,0.68,500,1.0,0,0,160,-0.32,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,cropping+jpeg,tpr,1,1,-50.479061126708984,1,500,345,0.69,500,1.0,0,0,155,-0.31,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,cropping+jpeg,tpr,1,2,-50.639923095703125,1,500,351,0.702,500,1.0,0,0,149,-0.298,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,blurring+noise,fpr,0,0,-50.568782806396484,1,500,68,0.136,57,0.114,0,22,11,0.022,0.036000000000000004
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,blurring+noise,fpr,0,1,-50.479061126708984,1,500,66,0.132,62,0.124,0,18,14,0.008,0.032
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,blurring+noise,fpr,0,2,-50.639923095703125,1,500,77,0.154,65,0.13,0,24,12,0.024,0.05399999999999999
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,blurring+noise,tpr,1,0,-50.568782806396484,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,blurring+noise,tpr,1,1,-50.479061126708984,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,blurring+noise,tpr,1,2,-50.639923095703125,1,500,500,1.0,500,1.0,0,0,0,0.0,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,rotation+cropping+jpeg,fpr,0,0,-50.568782806396484,1,500,12,0.024,57,0.114,0,4,49,-0.09,-0.07600000000000001
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,rotation+cropping+jpeg,fpr,0,1,-50.479061126708984,1,500,9,0.018,62,0.124,0,0,53,-0.106,-0.082
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,rotation+cropping+jpeg,fpr,0,2,-50.639923095703125,1,500,16,0.032,65,0.13,0,1,50,-0.098,-0.068
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,rotation+cropping+jpeg,tpr,1,0,-50.568782806396484,1,500,57,0.114,500,1.0,0,0,443,-0.886,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,rotation+cropping+jpeg,tpr,1,1,-50.479061126708984,1,500,52,0.104,500,1.0,0,0,448,-0.896,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,rotation+cropping+jpeg,tpr,1,2,-50.639923095703125,1,500,71,0.142,500,1.0,0,0,429,-0.858,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise+blurring+jpeg,fpr,0,0,-50.568782806396484,1,500,24,0.048,57,0.114,0,2,35,-0.066,-0.052000000000000005
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise+blurring+jpeg,fpr,0,1,-50.479061126708984,1,500,29,0.058,62,0.124,0,3,36,-0.066,-0.042
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise+blurring+jpeg,fpr,0,2,-50.639923095703125,1,500,27,0.054,65,0.13,0,6,44,-0.076,-0.046000000000000006
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise+blurring+jpeg,tpr,1,0,-50.568782806396484,1,500,496,0.992,500,1.0,0,0,4,-0.008,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise+blurring+jpeg,tpr,1,1,-50.479061126708984,1,500,494,0.988,500,1.0,0,0,6,-0.012,
+ROBIN,main.csv,ROBIN diffusion generation,inverted latent score,0.1,noise+blurring+jpeg,tpr,1,2,-50.639923095703125,1,500,497,0.994,500,1.0,0,0,3,-0.006,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,none,fpr,0,0,-77.32415771484375,1,500,25,0.05,25,0.05,0,0,0,0.0,0.0
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,none,fpr,0,1,-77.58110809326172,1,500,23,0.046,23,0.046,0,0,0,0.0,-0.0040000000000000036
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,none,fpr,0,2,-77.79728698730469,1,500,37,0.074,37,0.074,0,0,0,0.0,0.023999999999999994
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,none,tpr,1,0,-77.32415771484375,1,500,499,0.998,499,0.998,0,0,0,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,none,tpr,1,1,-77.58110809326172,1,500,491,0.982,491,0.982,0,0,0,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,none,tpr,1,2,-77.79728698730469,1,500,496,0.992,496,0.992,0,0,0,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q30,fpr,0,0,-77.32415771484375,1,500,9,0.018,25,0.05,0,4,20,-0.032,-0.032
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q30,fpr,0,1,-77.58110809326172,1,500,14,0.028,23,0.046,0,11,20,-0.018,-0.022000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q30,fpr,0,2,-77.79728698730469,1,500,16,0.032,37,0.074,0,8,29,-0.042,-0.018000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q30,tpr,1,0,-77.32415771484375,1,500,446,0.892,499,0.998,0,0,53,-0.106,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q30,tpr,1,1,-77.58110809326172,1,500,458,0.916,491,0.982,0,4,37,-0.066,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q30,tpr,1,2,-77.79728698730469,1,500,463,0.926,496,0.992,0,2,35,-0.066,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q50,fpr,0,0,-77.32415771484375,1,500,16,0.032,25,0.05,0,9,18,-0.018,-0.018000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q50,fpr,0,1,-77.58110809326172,1,500,12,0.024,23,0.046,0,4,15,-0.022,-0.026000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q50,fpr,0,2,-77.79728698730469,1,500,20,0.04,37,0.074,0,7,24,-0.034,-0.010000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q50,tpr,1,0,-77.32415771484375,1,500,480,0.96,499,0.998,0,0,19,-0.038,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q50,tpr,1,1,-77.58110809326172,1,500,478,0.956,491,0.982,0,3,16,-0.026,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q50,tpr,1,2,-77.79728698730469,1,500,492,0.984,496,0.992,0,2,6,-0.008,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q70,fpr,0,0,-77.32415771484375,1,500,22,0.044,25,0.05,0,5,8,-0.006,-0.006000000000000005
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q70,fpr,0,1,-77.58110809326172,1,500,16,0.032,23,0.046,0,7,14,-0.014,-0.018000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q70,fpr,0,2,-77.79728698730469,1,500,25,0.05,37,0.074,0,1,13,-0.024,0.0
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q70,tpr,1,0,-77.32415771484375,1,500,497,0.994,499,0.998,0,1,3,-0.004,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q70,tpr,1,1,-77.58110809326172,1,500,493,0.986,491,0.982,0,4,2,0.004,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q70,tpr,1,2,-77.79728698730469,1,500,494,0.988,496,0.992,0,0,2,-0.004,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q90,fpr,0,0,-77.32415771484375,1,500,25,0.05,25,0.05,0,3,3,0.0,0.0
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q90,fpr,0,1,-77.58110809326172,1,500,24,0.048,23,0.046,0,6,5,0.002,-0.0020000000000000018
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q90,fpr,0,2,-77.79728698730469,1,500,37,0.074,37,0.074,0,6,6,0.0,0.023999999999999994
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q90,tpr,1,0,-77.32415771484375,1,500,499,0.998,499,0.998,0,1,1,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q90,tpr,1,1,-77.58110809326172,1,500,493,0.986,491,0.982,0,2,0,0.004,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg_q90,tpr,1,2,-77.79728698730469,1,500,494,0.988,496,0.992,0,0,2,-0.004,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,blurring,fpr,0,0,-77.32415771484375,1,500,15,0.03,25,0.05,0,3,13,-0.02,-0.020000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,blurring,fpr,0,1,-77.58110809326172,1,500,14,0.028,23,0.046,0,4,13,-0.018,-0.022000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,blurring,fpr,0,2,-77.79728698730469,1,500,27,0.054,37,0.074,0,8,18,-0.02,0.003999999999999997
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,blurring,tpr,1,0,-77.32415771484375,1,500,496,0.992,499,0.998,0,0,3,-0.006,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,blurring,tpr,1,1,-77.58110809326172,1,500,487,0.974,491,0.982,0,0,4,-0.008,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,blurring,tpr,1,2,-77.79728698730469,1,500,495,0.99,496,0.992,0,1,2,-0.002,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s001,fpr,0,0,-77.32415771484375,1,500,19,0.038,25,0.05,0,7,13,-0.012,-0.012000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s001,fpr,0,1,-77.58110809326172,1,500,22,0.044,23,0.046,0,7,8,-0.002,-0.006000000000000005
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s001,fpr,0,2,-77.79728698730469,1,500,27,0.054,37,0.074,0,3,13,-0.02,0.003999999999999997
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s001,tpr,1,0,-77.32415771484375,1,500,496,0.992,499,0.998,0,1,4,-0.006,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s001,tpr,1,1,-77.58110809326172,1,500,492,0.984,491,0.982,0,5,4,0.002,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s001,tpr,1,2,-77.79728698730469,1,500,495,0.99,496,0.992,0,0,1,-0.002,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s003,fpr,0,0,-77.32415771484375,1,500,15,0.03,25,0.05,0,8,18,-0.02,-0.020000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s003,fpr,0,1,-77.58110809326172,1,500,17,0.034,23,0.046,0,8,14,-0.012,-0.016
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s003,fpr,0,2,-77.79728698730469,1,500,24,0.048,37,0.074,0,8,21,-0.026,-0.0020000000000000018
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s003,tpr,1,0,-77.32415771484375,1,500,495,0.99,499,0.998,0,1,5,-0.008,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s003,tpr,1,1,-77.58110809326172,1,500,481,0.962,491,0.982,0,4,14,-0.02,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s003,tpr,1,2,-77.79728698730469,1,500,491,0.982,496,0.992,0,3,8,-0.01,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s005,fpr,0,0,-77.32415771484375,1,500,11,0.022,25,0.05,0,4,18,-0.028,-0.028000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s005,fpr,0,1,-77.58110809326172,1,500,17,0.034,23,0.046,0,11,17,-0.012,-0.016
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s005,fpr,0,2,-77.79728698730469,1,500,25,0.05,37,0.074,0,11,23,-0.024,0.0
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s005,tpr,1,0,-77.32415771484375,1,500,485,0.97,499,0.998,0,1,15,-0.028,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s005,tpr,1,1,-77.58110809326172,1,500,477,0.954,491,0.982,0,4,18,-0.028,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s005,tpr,1,2,-77.79728698730469,1,500,483,0.966,496,0.992,0,3,16,-0.026,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s008,fpr,0,0,-77.32415771484375,1,500,11,0.022,25,0.05,0,7,21,-0.028,-0.028000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s008,fpr,0,1,-77.58110809326172,1,500,13,0.026,23,0.046,0,9,19,-0.02,-0.024000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s008,fpr,0,2,-77.79728698730469,1,500,16,0.032,37,0.074,0,8,29,-0.042,-0.018000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s008,tpr,1,0,-77.32415771484375,1,500,453,0.906,499,0.998,0,1,47,-0.092,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s008,tpr,1,1,-77.58110809326172,1,500,459,0.918,491,0.982,0,4,36,-0.064,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise_s008,tpr,1,2,-77.79728698730469,1,500,468,0.936,496,0.992,0,3,31,-0.056,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,rotation,fpr,0,0,-77.32415771484375,1,500,13,0.026,25,0.05,0,7,19,-0.024,-0.024000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,rotation,fpr,0,1,-77.58110809326172,1,500,12,0.024,23,0.046,0,9,20,-0.022,-0.026000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,rotation,fpr,0,2,-77.79728698730469,1,500,15,0.03,37,0.074,0,12,34,-0.044,-0.020000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,rotation,tpr,1,0,-77.32415771484375,1,500,205,0.41,499,0.998,0,0,294,-0.588,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,rotation,tpr,1,1,-77.58110809326172,1,500,224,0.448,491,0.982,0,3,270,-0.534,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,rotation,tpr,1,2,-77.79728698730469,1,500,245,0.49,496,0.992,0,0,251,-0.502,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,cropping,fpr,0,0,-77.32415771484375,1,500,15,0.03,25,0.05,0,10,20,-0.02,-0.020000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,cropping,fpr,0,1,-77.58110809326172,1,500,20,0.04,23,0.046,0,16,19,-0.006,-0.010000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,cropping,fpr,0,2,-77.79728698730469,1,500,24,0.048,37,0.074,0,14,27,-0.026,-0.0020000000000000018
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,cropping,tpr,1,0,-77.32415771484375,1,500,249,0.498,499,0.998,0,0,250,-0.5,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,cropping,tpr,1,1,-77.58110809326172,1,500,273,0.546,491,0.982,0,0,218,-0.436,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,cropping,tpr,1,2,-77.79728698730469,1,500,293,0.586,496,0.992,0,1,204,-0.406,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg+cropping,fpr,0,0,-77.32415771484375,1,500,9,0.018,25,0.05,0,5,21,-0.032,-0.032
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg+cropping,fpr,0,1,-77.58110809326172,1,500,14,0.028,23,0.046,0,9,18,-0.018,-0.022000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg+cropping,fpr,0,2,-77.79728698730469,1,500,16,0.032,37,0.074,0,12,33,-0.042,-0.018000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg+cropping,tpr,1,0,-77.32415771484375,1,500,150,0.3,499,0.998,0,1,350,-0.698,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg+cropping,tpr,1,1,-77.58110809326172,1,500,180,0.36,491,0.982,0,0,311,-0.622,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,jpeg+cropping,tpr,1,2,-77.79728698730469,1,500,204,0.408,496,0.992,0,1,293,-0.584,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,cropping+jpeg,fpr,0,0,-77.32415771484375,1,500,13,0.026,25,0.05,0,10,22,-0.024,-0.024000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,cropping+jpeg,fpr,0,1,-77.58110809326172,1,500,20,0.04,23,0.046,0,16,19,-0.006,-0.010000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,cropping+jpeg,fpr,0,2,-77.79728698730469,1,500,23,0.046,37,0.074,0,19,33,-0.028,-0.0040000000000000036
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,cropping+jpeg,tpr,1,0,-77.32415771484375,1,500,178,0.356,499,0.998,0,1,322,-0.642,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,cropping+jpeg,tpr,1,1,-77.58110809326172,1,500,199,0.398,491,0.982,0,2,294,-0.584,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,cropping+jpeg,tpr,1,2,-77.79728698730469,1,500,233,0.466,496,0.992,0,1,264,-0.526,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,blurring+noise,fpr,0,0,-77.32415771484375,1,500,11,0.022,25,0.05,0,5,19,-0.028,-0.028000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,blurring+noise,fpr,0,1,-77.58110809326172,1,500,11,0.022,23,0.046,0,6,18,-0.024,-0.028000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,blurring+noise,fpr,0,2,-77.79728698730469,1,500,25,0.05,37,0.074,0,11,23,-0.024,0.0
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,blurring+noise,tpr,1,0,-77.32415771484375,1,500,483,0.966,499,0.998,0,1,17,-0.032,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,blurring+noise,tpr,1,1,-77.58110809326172,1,500,474,0.948,491,0.982,0,3,20,-0.034,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,blurring+noise,tpr,1,2,-77.79728698730469,1,500,482,0.964,496,0.992,0,3,17,-0.028,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,rotation+cropping+jpeg,fpr,0,0,-77.32415771484375,1,500,6,0.012,25,0.05,0,6,25,-0.038,-0.038000000000000006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,rotation+cropping+jpeg,fpr,0,1,-77.58110809326172,1,500,7,0.014,23,0.046,0,7,23,-0.032,-0.036000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,rotation+cropping+jpeg,fpr,0,2,-77.79728698730469,1,500,19,0.038,37,0.074,0,14,32,-0.036,-0.012000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,rotation+cropping+jpeg,tpr,1,0,-77.32415771484375,1,500,45,0.09,499,0.998,0,0,454,-0.908,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,rotation+cropping+jpeg,tpr,1,1,-77.58110809326172,1,500,59,0.118,491,0.982,0,3,435,-0.864,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,rotation+cropping+jpeg,tpr,1,2,-77.79728698730469,1,500,63,0.126,496,0.992,0,0,433,-0.866,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise+blurring+jpeg,fpr,0,0,-77.32415771484375,1,500,12,0.024,25,0.05,0,6,19,-0.026,-0.026000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise+blurring+jpeg,fpr,0,1,-77.58110809326172,1,500,12,0.024,23,0.046,0,8,19,-0.022,-0.026000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise+blurring+jpeg,fpr,0,2,-77.79728698730469,1,500,19,0.038,37,0.074,0,12,30,-0.036,-0.012000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise+blurring+jpeg,tpr,1,0,-77.32415771484375,1,500,470,0.94,499,0.998,0,1,30,-0.058,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise+blurring+jpeg,tpr,1,1,-77.58110809326172,1,500,465,0.93,491,0.982,0,3,29,-0.052,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.05,noise+blurring+jpeg,tpr,1,2,-77.79728698730469,1,500,470,0.94,496,0.992,0,1,27,-0.052,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,none,fpr,0,0,-75.5638427734375,1,500,5,0.01,5,0.01,0,0,0,0.0,0.0
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,none,fpr,0,1,-75.73274993896484,1,500,5,0.01,5,0.01,0,0,0,0.0,0.0
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,none,fpr,0,2,-75.7291488647461,1,500,5,0.01,5,0.01,0,0,0,0.0,0.0
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,none,tpr,1,0,-75.5638427734375,1,500,490,0.98,490,0.98,0,0,0,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,none,tpr,1,1,-75.73274993896484,1,500,484,0.968,484,0.968,0,0,0,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,none,tpr,1,2,-75.7291488647461,1,500,489,0.978,489,0.978,0,0,0,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q30,fpr,0,0,-75.5638427734375,1,500,2,0.004,5,0.01,0,1,4,-0.006,-0.006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q30,fpr,0,1,-75.73274993896484,1,500,1,0.002,5,0.01,0,1,5,-0.008,-0.008
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q30,fpr,0,2,-75.7291488647461,1,500,2,0.004,5,0.01,0,1,4,-0.006,-0.006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q30,tpr,1,0,-75.5638427734375,1,500,394,0.788,490,0.98,0,0,96,-0.192,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q30,tpr,1,1,-75.73274993896484,1,500,416,0.832,484,0.968,0,2,70,-0.136,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q30,tpr,1,2,-75.7291488647461,1,500,420,0.84,489,0.978,0,3,72,-0.138,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q50,fpr,0,0,-75.5638427734375,1,500,1,0.002,5,0.01,0,0,4,-0.008,-0.008
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q50,fpr,0,1,-75.73274993896484,1,500,3,0.006,5,0.01,0,1,3,-0.004,-0.004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q50,fpr,0,2,-75.7291488647461,1,500,3,0.006,5,0.01,0,1,3,-0.004,-0.004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q50,tpr,1,0,-75.5638427734375,1,500,454,0.908,490,0.98,0,1,37,-0.072,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q50,tpr,1,1,-75.73274993896484,1,500,457,0.914,484,0.968,0,3,30,-0.054,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q50,tpr,1,2,-75.7291488647461,1,500,470,0.94,489,0.978,0,5,24,-0.038,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q70,fpr,0,0,-75.5638427734375,1,500,3,0.006,5,0.01,0,0,2,-0.004,-0.004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q70,fpr,0,1,-75.73274993896484,1,500,1,0.002,5,0.01,0,0,4,-0.008,-0.008
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q70,fpr,0,2,-75.7291488647461,1,500,5,0.01,5,0.01,0,1,1,0.0,0.0
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q70,tpr,1,0,-75.5638427734375,1,500,478,0.956,490,0.98,0,0,12,-0.024,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q70,tpr,1,1,-75.73274993896484,1,500,479,0.958,484,0.968,0,3,8,-0.01,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q70,tpr,1,2,-75.7291488647461,1,500,481,0.962,489,0.978,0,3,11,-0.016,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q90,fpr,0,0,-75.5638427734375,1,500,6,0.012,5,0.01,0,2,1,0.002,0.002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q90,fpr,0,1,-75.73274993896484,1,500,3,0.006,5,0.01,0,0,2,-0.004,-0.004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q90,fpr,0,2,-75.7291488647461,1,500,4,0.008,5,0.01,0,0,1,-0.002,-0.002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q90,tpr,1,0,-75.5638427734375,1,500,491,0.982,490,0.98,0,3,2,0.002,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q90,tpr,1,1,-75.73274993896484,1,500,483,0.966,484,0.968,0,2,3,-0.002,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg_q90,tpr,1,2,-75.7291488647461,1,500,487,0.974,489,0.978,0,3,5,-0.004,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,blurring,fpr,0,0,-75.5638427734375,1,500,4,0.008,5,0.01,0,2,3,-0.002,-0.002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,blurring,fpr,0,1,-75.73274993896484,1,500,4,0.008,5,0.01,0,2,3,-0.002,-0.002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,blurring,fpr,0,2,-75.7291488647461,1,500,6,0.012,5,0.01,0,3,2,0.002,0.002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,blurring,tpr,1,0,-75.5638427734375,1,500,486,0.972,490,0.98,0,2,6,-0.008,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,blurring,tpr,1,1,-75.73274993896484,1,500,474,0.948,484,0.968,0,0,10,-0.02,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,blurring,tpr,1,2,-75.7291488647461,1,500,482,0.964,489,0.978,0,3,10,-0.014,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s001,fpr,0,0,-75.5638427734375,1,500,3,0.006,5,0.01,0,0,2,-0.004,-0.004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s001,fpr,0,1,-75.73274993896484,1,500,2,0.004,5,0.01,0,0,3,-0.006,-0.006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s001,fpr,0,2,-75.7291488647461,1,500,6,0.012,5,0.01,0,2,1,0.002,0.002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s001,tpr,1,0,-75.5638427734375,1,500,488,0.976,490,0.98,0,2,4,-0.004,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s001,tpr,1,1,-75.73274993896484,1,500,485,0.97,484,0.968,0,8,7,0.002,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s001,tpr,1,2,-75.7291488647461,1,500,481,0.962,489,0.978,0,3,11,-0.016,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s003,fpr,0,0,-75.5638427734375,1,500,2,0.004,5,0.01,0,1,4,-0.006,-0.006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s003,fpr,0,1,-75.73274993896484,1,500,4,0.008,5,0.01,0,3,4,-0.002,-0.002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s003,fpr,0,2,-75.7291488647461,1,500,3,0.006,5,0.01,0,2,4,-0.004,-0.004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s003,tpr,1,0,-75.5638427734375,1,500,471,0.942,490,0.98,0,3,22,-0.038,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s003,tpr,1,1,-75.73274993896484,1,500,467,0.934,484,0.968,0,4,21,-0.034,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s003,tpr,1,2,-75.7291488647461,1,500,470,0.94,489,0.978,0,2,21,-0.038,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s005,fpr,0,0,-75.5638427734375,1,500,1,0.002,5,0.01,0,0,4,-0.008,-0.008
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s005,fpr,0,1,-75.73274993896484,1,500,2,0.004,5,0.01,0,1,4,-0.006,-0.006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s005,fpr,0,2,-75.7291488647461,1,500,3,0.006,5,0.01,0,3,5,-0.004,-0.004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s005,tpr,1,0,-75.5638427734375,1,500,443,0.886,490,0.98,0,3,50,-0.094,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s005,tpr,1,1,-75.73274993896484,1,500,444,0.888,484,0.968,0,2,42,-0.08,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s005,tpr,1,2,-75.7291488647461,1,500,455,0.91,489,0.978,0,2,36,-0.068,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s008,fpr,0,0,-75.5638427734375,1,500,1,0.002,5,0.01,0,1,5,-0.008,-0.008
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s008,fpr,0,1,-75.73274993896484,1,500,1,0.002,5,0.01,0,0,4,-0.008,-0.008
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s008,fpr,0,2,-75.7291488647461,1,500,2,0.004,5,0.01,0,2,5,-0.006,-0.006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s008,tpr,1,0,-75.5638427734375,1,500,401,0.802,490,0.98,0,1,90,-0.178,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s008,tpr,1,1,-75.73274993896484,1,500,407,0.814,484,0.968,0,2,79,-0.154,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise_s008,tpr,1,2,-75.7291488647461,1,500,410,0.82,489,0.978,0,2,81,-0.158,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,rotation,fpr,0,0,-75.5638427734375,1,500,0,0.0,5,0.01,0,0,5,-0.01,-0.01
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,rotation,fpr,0,1,-75.73274993896484,1,500,2,0.004,5,0.01,0,2,5,-0.006,-0.006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,rotation,fpr,0,2,-75.7291488647461,1,500,0,0.0,5,0.01,0,0,5,-0.01,-0.01
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,rotation,tpr,1,0,-75.5638427734375,1,500,78,0.156,490,0.98,0,1,413,-0.824,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,rotation,tpr,1,1,-75.73274993896484,1,500,92,0.184,484,0.968,0,1,393,-0.784,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,rotation,tpr,1,2,-75.7291488647461,1,500,85,0.17,489,0.978,0,1,405,-0.808,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,cropping,fpr,0,0,-75.5638427734375,1,500,1,0.002,5,0.01,0,0,4,-0.008,-0.008
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,cropping,fpr,0,1,-75.73274993896484,1,500,2,0.004,5,0.01,0,0,3,-0.006,-0.006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,cropping,fpr,0,2,-75.7291488647461,1,500,0,0.0,5,0.01,0,0,5,-0.01,-0.01
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,cropping,tpr,1,0,-75.5638427734375,1,500,144,0.288,490,0.98,0,1,347,-0.692,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,cropping,tpr,1,1,-75.73274993896484,1,500,148,0.296,484,0.968,0,2,338,-0.672,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,cropping,tpr,1,2,-75.7291488647461,1,500,163,0.326,489,0.978,0,0,326,-0.652,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg+cropping,fpr,0,0,-75.5638427734375,1,500,2,0.004,5,0.01,0,0,3,-0.006,-0.006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg+cropping,fpr,0,1,-75.73274993896484,1,500,1,0.002,5,0.01,0,0,4,-0.008,-0.008
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg+cropping,fpr,0,2,-75.7291488647461,1,500,1,0.002,5,0.01,0,1,5,-0.008,-0.008
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg+cropping,tpr,1,0,-75.5638427734375,1,500,71,0.142,490,0.98,0,0,419,-0.838,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg+cropping,tpr,1,1,-75.73274993896484,1,500,74,0.148,484,0.968,0,0,410,-0.82,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,jpeg+cropping,tpr,1,2,-75.7291488647461,1,500,88,0.176,489,0.978,0,1,402,-0.802,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,cropping+jpeg,fpr,0,0,-75.5638427734375,1,500,2,0.004,5,0.01,0,1,4,-0.006,-0.006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,cropping+jpeg,fpr,0,1,-75.73274993896484,1,500,5,0.01,5,0.01,0,5,5,0.0,0.0
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,cropping+jpeg,fpr,0,2,-75.7291488647461,1,500,5,0.01,5,0.01,0,5,5,0.0,0.0
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,cropping+jpeg,tpr,1,0,-75.5638427734375,1,500,77,0.154,490,0.98,0,0,413,-0.826,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,cropping+jpeg,tpr,1,1,-75.73274993896484,1,500,96,0.192,484,0.968,0,0,388,-0.776,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,cropping+jpeg,tpr,1,2,-75.7291488647461,1,500,100,0.2,489,0.978,0,1,390,-0.778,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,blurring+noise,fpr,0,0,-75.5638427734375,1,500,2,0.004,5,0.01,0,1,4,-0.006,-0.006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,blurring+noise,fpr,0,1,-75.73274993896484,1,500,1,0.002,5,0.01,0,1,5,-0.008,-0.008
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,blurring+noise,fpr,0,2,-75.7291488647461,1,500,2,0.004,5,0.01,0,2,5,-0.006,-0.006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,blurring+noise,tpr,1,0,-75.5638427734375,1,500,436,0.872,490,0.98,0,1,55,-0.108,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,blurring+noise,tpr,1,1,-75.73274993896484,1,500,442,0.884,484,0.968,0,3,45,-0.084,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,blurring+noise,tpr,1,2,-75.7291488647461,1,500,452,0.904,489,0.978,0,3,40,-0.074,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,rotation+cropping+jpeg,fpr,0,0,-75.5638427734375,1,500,1,0.002,5,0.01,0,1,5,-0.008,-0.008
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,rotation+cropping+jpeg,fpr,0,1,-75.73274993896484,1,500,1,0.002,5,0.01,0,1,5,-0.008,-0.008
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,rotation+cropping+jpeg,fpr,0,2,-75.7291488647461,1,500,1,0.002,5,0.01,0,1,5,-0.008,-0.008
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,rotation+cropping+jpeg,tpr,1,0,-75.5638427734375,1,500,9,0.018,490,0.98,0,0,481,-0.962,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,rotation+cropping+jpeg,tpr,1,1,-75.73274993896484,1,500,13,0.026,484,0.968,0,1,472,-0.942,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,rotation+cropping+jpeg,tpr,1,2,-75.7291488647461,1,500,10,0.02,489,0.978,0,0,479,-0.958,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise+blurring+jpeg,fpr,0,0,-75.5638427734375,1,500,0,0.0,5,0.01,0,0,5,-0.01,-0.01
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise+blurring+jpeg,fpr,0,1,-75.73274993896484,1,500,2,0.004,5,0.01,0,1,4,-0.006,-0.006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise+blurring+jpeg,fpr,0,2,-75.7291488647461,1,500,3,0.006,5,0.01,0,2,4,-0.004,-0.004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise+blurring+jpeg,tpr,1,0,-75.5638427734375,1,500,417,0.834,490,0.98,0,0,73,-0.146,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise+blurring+jpeg,tpr,1,1,-75.73274993896484,1,500,423,0.846,484,0.968,0,1,62,-0.122,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.01,noise+blurring+jpeg,tpr,1,2,-75.7291488647461,1,500,423,0.846,489,0.978,0,2,68,-0.132,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,none,fpr,0,0,-78.28663635253906,1,500,47,0.094,47,0.094,0,0,0,0.0,-0.006000000000000005
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,none,fpr,0,1,-78.59489440917969,1,500,50,0.1,50,0.1,0,0,0,0.0,0.0
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,none,fpr,0,2,-78.89923858642578,1,500,67,0.134,67,0.134,0,0,0,0.0,0.034
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,none,tpr,1,0,-78.28663635253906,1,500,499,0.998,499,0.998,0,0,0,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,none,tpr,1,1,-78.59489440917969,1,500,497,0.994,497,0.994,0,0,0,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,none,tpr,1,2,-78.89923858642578,1,500,497,0.994,497,0.994,0,0,0,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q30,fpr,0,0,-78.28663635253906,1,500,22,0.044,47,0.094,0,11,36,-0.05,-0.05600000000000001
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q30,fpr,0,1,-78.59489440917969,1,500,30,0.06,50,0.1,0,15,35,-0.04,-0.04000000000000001
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q30,fpr,0,2,-78.89923858642578,1,500,39,0.078,67,0.134,0,18,46,-0.056,-0.022000000000000006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q30,tpr,1,0,-78.28663635253906,1,500,464,0.928,499,0.998,0,0,35,-0.07,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q30,tpr,1,1,-78.59489440917969,1,500,474,0.948,497,0.994,0,2,25,-0.046,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q30,tpr,1,2,-78.89923858642578,1,500,484,0.968,497,0.994,0,1,14,-0.026,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q50,fpr,0,0,-78.28663635253906,1,500,32,0.064,47,0.094,0,8,23,-0.03,-0.036000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q50,fpr,0,1,-78.59489440917969,1,500,25,0.05,50,0.1,0,8,33,-0.05,-0.05
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q50,fpr,0,2,-78.89923858642578,1,500,51,0.102,67,0.134,0,17,33,-0.032,0.001999999999999988
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q50,tpr,1,0,-78.28663635253906,1,500,489,0.978,499,0.998,0,0,10,-0.02,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q50,tpr,1,1,-78.59489440917969,1,500,489,0.978,497,0.994,0,3,11,-0.016,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q50,tpr,1,2,-78.89923858642578,1,500,496,0.992,497,0.994,0,1,2,-0.002,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q70,fpr,0,0,-78.28663635253906,1,500,36,0.072,47,0.094,0,4,15,-0.022,-0.02800000000000001
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q70,fpr,0,1,-78.59489440917969,1,500,38,0.076,50,0.1,0,8,20,-0.024,-0.024000000000000007
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q70,fpr,0,2,-78.89923858642578,1,500,57,0.114,67,0.134,0,8,18,-0.02,0.013999999999999999
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q70,tpr,1,0,-78.28663635253906,1,500,498,0.996,499,0.998,0,1,2,-0.002,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q70,tpr,1,1,-78.59489440917969,1,500,495,0.99,497,0.994,0,2,4,-0.004,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q70,tpr,1,2,-78.89923858642578,1,500,498,0.996,497,0.994,0,1,0,0.002,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q90,fpr,0,0,-78.28663635253906,1,500,46,0.092,47,0.094,0,5,6,-0.002,-0.008000000000000007
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q90,fpr,0,1,-78.59489440917969,1,500,49,0.098,50,0.1,0,8,9,-0.002,-0.0020000000000000018
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q90,fpr,0,2,-78.89923858642578,1,500,64,0.128,67,0.134,0,3,6,-0.006,0.027999999999999997
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q90,tpr,1,0,-78.28663635253906,1,500,500,1.0,499,0.998,0,1,0,0.002,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q90,tpr,1,1,-78.59489440917969,1,500,497,0.994,497,0.994,0,0,0,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg_q90,tpr,1,2,-78.89923858642578,1,500,497,0.994,497,0.994,0,0,0,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,blurring,fpr,0,0,-78.28663635253906,1,500,30,0.06,47,0.094,0,4,21,-0.034,-0.04000000000000001
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,blurring,fpr,0,1,-78.59489440917969,1,500,33,0.066,50,0.1,0,11,28,-0.034,-0.034
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,blurring,fpr,0,2,-78.89923858642578,1,500,56,0.112,67,0.134,0,13,24,-0.022,0.011999999999999997
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,blurring,tpr,1,0,-78.28663635253906,1,500,497,0.994,499,0.998,0,0,2,-0.004,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,blurring,tpr,1,1,-78.59489440917969,1,500,495,0.99,497,0.994,0,1,3,-0.004,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,blurring,tpr,1,2,-78.89923858642578,1,500,497,0.994,497,0.994,0,0,0,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s001,fpr,0,0,-78.28663635253906,1,500,39,0.078,47,0.094,0,8,16,-0.016,-0.022000000000000006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s001,fpr,0,1,-78.59489440917969,1,500,47,0.094,50,0.1,0,12,15,-0.006,-0.006000000000000005
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s001,fpr,0,2,-78.89923858642578,1,500,54,0.108,67,0.134,0,6,19,-0.026,0.007999999999999993
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s001,tpr,1,0,-78.28663635253906,1,500,499,0.998,499,0.998,0,1,1,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s001,tpr,1,1,-78.59489440917969,1,500,495,0.99,497,0.994,0,1,3,-0.004,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s001,tpr,1,2,-78.89923858642578,1,500,497,0.994,497,0.994,0,0,0,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s003,fpr,0,0,-78.28663635253906,1,500,35,0.07,47,0.094,0,10,22,-0.024,-0.03
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s003,fpr,0,1,-78.59489440917969,1,500,36,0.072,50,0.1,0,13,27,-0.028,-0.02800000000000001
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s003,fpr,0,2,-78.89923858642578,1,500,43,0.086,67,0.134,0,12,36,-0.048,-0.014000000000000012
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s003,tpr,1,0,-78.28663635253906,1,500,500,1.0,499,0.998,0,1,0,0.002,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s003,tpr,1,1,-78.59489440917969,1,500,489,0.978,497,0.994,0,2,10,-0.016,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s003,tpr,1,2,-78.89923858642578,1,500,497,0.994,497,0.994,0,2,2,0.0,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s005,fpr,0,0,-78.28663635253906,1,500,34,0.068,47,0.094,0,15,28,-0.026,-0.032
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s005,fpr,0,1,-78.59489440917969,1,500,36,0.072,50,0.1,0,18,32,-0.028,-0.02800000000000001
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s005,fpr,0,2,-78.89923858642578,1,500,47,0.094,67,0.134,0,18,38,-0.04,-0.006000000000000005
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s005,tpr,1,0,-78.28663635253906,1,500,497,0.994,499,0.998,0,1,3,-0.004,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s005,tpr,1,1,-78.59489440917969,1,500,484,0.968,497,0.994,0,2,15,-0.026,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s005,tpr,1,2,-78.89923858642578,1,500,491,0.982,497,0.994,0,2,8,-0.012,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s008,fpr,0,0,-78.28663635253906,1,500,26,0.052,47,0.094,0,10,31,-0.042,-0.04800000000000001
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s008,fpr,0,1,-78.59489440917969,1,500,32,0.064,50,0.1,0,21,39,-0.036,-0.036000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s008,fpr,0,2,-78.89923858642578,1,500,40,0.08,67,0.134,0,18,45,-0.054,-0.020000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s008,tpr,1,0,-78.28663635253906,1,500,475,0.95,499,0.998,0,1,25,-0.048,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s008,tpr,1,1,-78.59489440917969,1,500,475,0.95,497,0.994,0,2,24,-0.044,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise_s008,tpr,1,2,-78.89923858642578,1,500,483,0.966,497,0.994,0,2,16,-0.028,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,rotation,fpr,0,0,-78.28663635253906,1,500,25,0.05,47,0.094,0,12,34,-0.044,-0.05
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,rotation,fpr,0,1,-78.59489440917969,1,500,28,0.056,50,0.1,0,16,38,-0.044,-0.044000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,rotation,fpr,0,2,-78.89923858642578,1,500,38,0.076,67,0.134,0,19,48,-0.058,-0.024000000000000007
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,rotation,tpr,1,0,-78.28663635253906,1,500,289,0.578,499,0.998,0,1,211,-0.42,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,rotation,tpr,1,1,-78.59489440917969,1,500,323,0.646,497,0.994,0,1,175,-0.348,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,rotation,tpr,1,2,-78.89923858642578,1,500,327,0.654,497,0.994,0,0,170,-0.34,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,cropping,fpr,0,0,-78.28663635253906,1,500,34,0.068,47,0.094,0,23,36,-0.026,-0.032
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,cropping,fpr,0,1,-78.59489440917969,1,500,41,0.082,50,0.1,0,25,34,-0.018,-0.018000000000000002
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,cropping,fpr,0,2,-78.89923858642578,1,500,63,0.126,67,0.134,0,39,43,-0.008,0.025999999999999995
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,cropping,tpr,1,0,-78.28663635253906,1,500,311,0.622,499,0.998,0,1,189,-0.376,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,cropping,tpr,1,1,-78.59489440917969,1,500,336,0.672,497,0.994,0,1,162,-0.322,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,cropping,tpr,1,2,-78.89923858642578,1,500,353,0.706,497,0.994,0,1,145,-0.288,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg+cropping,fpr,0,0,-78.28663635253906,1,500,22,0.044,47,0.094,0,17,42,-0.05,-0.05600000000000001
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg+cropping,fpr,0,1,-78.59489440917969,1,500,32,0.064,50,0.1,0,21,39,-0.036,-0.036000000000000004
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg+cropping,fpr,0,2,-78.89923858642578,1,500,42,0.084,67,0.134,0,29,54,-0.05,-0.016
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg+cropping,tpr,1,0,-78.28663635253906,1,500,207,0.414,499,0.998,0,1,293,-0.584,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg+cropping,tpr,1,1,-78.59489440917969,1,500,248,0.496,497,0.994,0,1,250,-0.498,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,jpeg+cropping,tpr,1,2,-78.89923858642578,1,500,273,0.546,497,0.994,0,1,225,-0.448,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,cropping+jpeg,fpr,0,0,-78.28663635253906,1,500,30,0.06,47,0.094,0,21,38,-0.034,-0.04000000000000001
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,cropping+jpeg,fpr,0,1,-78.59489440917969,1,500,35,0.07,50,0.1,0,19,34,-0.03,-0.03
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,cropping+jpeg,fpr,0,2,-78.89923858642578,1,500,48,0.096,67,0.134,0,30,49,-0.038,-0.0040000000000000036
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,cropping+jpeg,tpr,1,0,-78.28663635253906,1,500,240,0.48,499,0.998,0,1,260,-0.518,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,cropping+jpeg,tpr,1,1,-78.59489440917969,1,500,262,0.524,497,0.994,0,2,237,-0.47,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,cropping+jpeg,tpr,1,2,-78.89923858642578,1,500,303,0.606,497,0.994,0,1,195,-0.388,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,blurring+noise,fpr,0,0,-78.28663635253906,1,500,26,0.052,47,0.094,0,8,29,-0.042,-0.04800000000000001
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,blurring+noise,fpr,0,1,-78.59489440917969,1,500,29,0.058,50,0.1,0,12,33,-0.042,-0.042
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,blurring+noise,fpr,0,2,-78.89923858642578,1,500,47,0.094,67,0.134,0,21,41,-0.04,-0.006000000000000005
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,blurring+noise,tpr,1,0,-78.28663635253906,1,500,490,0.98,499,0.998,0,1,10,-0.018,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,blurring+noise,tpr,1,1,-78.59489440917969,1,500,480,0.96,497,0.994,0,2,19,-0.034,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,blurring+noise,tpr,1,2,-78.89923858642578,1,500,487,0.974,497,0.994,0,2,12,-0.02,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,rotation+cropping+jpeg,fpr,0,0,-78.28663635253906,1,500,15,0.03,47,0.094,0,10,42,-0.064,-0.07
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,rotation+cropping+jpeg,fpr,0,1,-78.59489440917969,1,500,16,0.032,50,0.1,0,13,47,-0.068,-0.068
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,rotation+cropping+jpeg,fpr,0,2,-78.89923858642578,1,500,31,0.062,67,0.134,0,19,55,-0.072,-0.038000000000000006
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,rotation+cropping+jpeg,tpr,1,0,-78.28663635253906,1,500,81,0.162,499,0.998,0,0,418,-0.836,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,rotation+cropping+jpeg,tpr,1,1,-78.59489440917969,1,500,118,0.236,497,0.994,0,2,381,-0.758,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,rotation+cropping+jpeg,tpr,1,2,-78.89923858642578,1,500,123,0.246,497,0.994,0,1,375,-0.748,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise+blurring+jpeg,fpr,0,0,-78.28663635253906,1,500,30,0.06,47,0.094,0,12,29,-0.034,-0.04000000000000001
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise+blurring+jpeg,fpr,0,1,-78.59489440917969,1,500,29,0.058,50,0.1,0,11,32,-0.042,-0.042
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise+blurring+jpeg,fpr,0,2,-78.89923858642578,1,500,46,0.092,67,0.134,0,18,39,-0.042,-0.008000000000000007
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise+blurring+jpeg,tpr,1,0,-78.28663635253906,1,500,477,0.954,499,0.998,0,1,23,-0.044,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise+blurring+jpeg,tpr,1,1,-78.59489440917969,1,500,480,0.96,497,0.994,0,0,17,-0.034,
+Tree-Ring,tree.csv,Tree-Ring diffusion generation,inverted latent score,0.1,noise+blurring+jpeg,tpr,1,2,-78.89923858642578,1,500,481,0.962,497,0.994,0,2,18,-0.032,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,none,fpr,0,0,0.609375,13,500,27,0.054,27,0.054,5,0,0,0.0,0.003999999999999997
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,none,fpr,0,1,0.609375,7,500,17,0.034,17,0.034,15,0,0,0.0,-0.016
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,none,fpr,0,2,0.609375,13,500,21,0.042,21,0.042,13,0,0,0.0,-0.008
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,none,tpr,1,0,0.609375,13,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,none,tpr,1,1,0.609375,7,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,none,tpr,1,2,0.609375,13,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q30,fpr,0,0,0.609375,13,500,4,0.008,27,0.054,9,4,27,-0.046,-0.042
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q30,fpr,0,1,0.609375,7,500,7,0.014,17,0.034,3,7,17,-0.02,-0.036000000000000004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q30,fpr,0,2,0.609375,13,500,2,0.004,21,0.042,5,1,20,-0.038,-0.046
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q30,tpr,1,0,0.609375,13,500,102,0.204,500,1.0,21,0,398,-0.796,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q30,tpr,1,1,0.609375,7,500,99,0.198,500,1.0,28,0,401,-0.802,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q30,tpr,1,2,0.609375,13,500,95,0.19,500,1.0,20,0,405,-0.81,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q50,fpr,0,0,0.609375,13,500,18,0.036,27,0.054,7,12,21,-0.018,-0.014000000000000005
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q50,fpr,0,1,0.609375,7,500,18,0.036,17,0.034,18,14,13,0.002,-0.014000000000000005
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q50,fpr,0,2,0.609375,13,500,14,0.028,21,0.042,5,9,16,-0.014,-0.022000000000000002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q50,tpr,1,0,0.609375,13,500,374,0.748,500,1.0,8,0,126,-0.252,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q50,tpr,1,1,0.609375,7,500,363,0.726,500,1.0,11,0,137,-0.274,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q50,tpr,1,2,0.609375,13,500,377,0.754,500,1.0,7,0,123,-0.246,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q70,fpr,0,0,0.609375,13,500,20,0.04,27,0.054,10,10,17,-0.014,-0.010000000000000002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q70,fpr,0,1,0.609375,7,500,18,0.036,17,0.034,4,10,9,0.002,-0.014000000000000005
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q70,fpr,0,2,0.609375,13,500,12,0.024,21,0.042,9,4,13,-0.018,-0.026000000000000002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q70,tpr,1,0,0.609375,13,500,499,0.998,500,1.0,1,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q70,tpr,1,1,0.609375,7,500,497,0.994,500,1.0,0,0,3,-0.006,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q70,tpr,1,2,0.609375,13,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q90,fpr,0,0,0.609375,13,500,23,0.046,27,0.054,11,10,14,-0.008,-0.0040000000000000036
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q90,fpr,0,1,0.609375,7,500,18,0.036,17,0.034,14,5,4,0.002,-0.014000000000000005
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q90,fpr,0,2,0.609375,13,500,26,0.052,21,0.042,10,13,8,0.01,0.001999999999999995
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q90,tpr,1,0,0.609375,13,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q90,tpr,1,1,0.609375,7,500,496,0.992,500,1.0,0,0,4,-0.008,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg_q90,tpr,1,2,0.609375,13,500,498,0.996,500,1.0,1,0,2,-0.004,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,blurring,fpr,0,0,0.609375,13,500,22,0.044,27,0.054,16,13,18,-0.01,-0.006000000000000005
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,blurring,fpr,0,1,0.609375,7,500,26,0.052,17,0.034,12,13,4,0.018,0.001999999999999995
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,blurring,fpr,0,2,0.609375,13,500,16,0.032,21,0.042,17,8,13,-0.01,-0.018000000000000002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,blurring,tpr,1,0,0.609375,13,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,blurring,tpr,1,1,0.609375,7,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,blurring,tpr,1,2,0.609375,13,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s001,fpr,0,0,0.609375,13,500,21,0.042,27,0.054,14,13,19,-0.012,-0.008
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s001,fpr,0,1,0.609375,7,500,23,0.046,17,0.034,11,14,8,0.012,-0.0040000000000000036
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s001,fpr,0,2,0.609375,13,500,29,0.058,21,0.042,10,16,8,0.016,0.008
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s001,tpr,1,0,0.609375,13,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s001,tpr,1,1,0.609375,7,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s001,tpr,1,2,0.609375,13,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s003,fpr,0,0,0.609375,13,500,22,0.044,27,0.054,12,17,22,-0.01,-0.006000000000000005
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s003,fpr,0,1,0.609375,7,500,14,0.028,17,0.034,21,9,12,-0.006,-0.022000000000000002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s003,fpr,0,2,0.609375,13,500,25,0.05,21,0.042,18,17,13,0.008,0.0
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s003,tpr,1,0,0.609375,13,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s003,tpr,1,1,0.609375,7,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s003,tpr,1,2,0.609375,13,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s005,fpr,0,0,0.609375,13,500,17,0.034,27,0.054,13,15,25,-0.02,-0.016
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s005,fpr,0,1,0.609375,7,500,25,0.05,17,0.034,9,21,13,0.016,0.0
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s005,fpr,0,2,0.609375,13,500,16,0.032,21,0.042,20,14,19,-0.01,-0.018000000000000002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s005,tpr,1,0,0.609375,13,500,490,0.98,500,1.0,0,0,10,-0.02,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s005,tpr,1,1,0.609375,7,500,498,0.996,500,1.0,1,0,2,-0.004,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s005,tpr,1,2,0.609375,13,500,497,0.994,500,1.0,0,0,3,-0.006,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s008,fpr,0,0,0.609375,13,500,19,0.038,27,0.054,16,16,24,-0.016,-0.012000000000000004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s008,fpr,0,1,0.609375,7,500,22,0.044,17,0.034,7,21,16,0.01,-0.006000000000000005
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s008,fpr,0,2,0.609375,13,500,17,0.034,21,0.042,12,17,21,-0.008,-0.016
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s008,tpr,1,0,0.609375,13,500,460,0.92,500,1.0,3,0,40,-0.08,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s008,tpr,1,1,0.609375,7,500,469,0.938,500,1.0,3,0,31,-0.062,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise_s008,tpr,1,2,0.609375,13,500,458,0.916,500,1.0,8,0,42,-0.084,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,rotation,fpr,0,0,0.609375,13,500,3,0.006,27,0.054,3,2,26,-0.048,-0.044000000000000004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,rotation,fpr,0,1,0.609375,7,500,4,0.008,17,0.034,6,2,15,-0.026,-0.042
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,rotation,fpr,0,2,0.609375,13,500,8,0.016,21,0.042,5,4,17,-0.026,-0.034
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,rotation,tpr,1,0,0.609375,13,500,311,0.622,500,1.0,21,0,189,-0.378,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,rotation,tpr,1,1,0.609375,7,500,310,0.62,500,1.0,25,0,190,-0.38,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,rotation,tpr,1,2,0.609375,13,500,310,0.62,500,1.0,32,0,190,-0.38,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,cropping,fpr,0,0,0.609375,13,500,11,0.022,27,0.054,12,10,26,-0.032,-0.028000000000000004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,cropping,fpr,0,1,0.609375,7,500,15,0.03,17,0.034,12,13,15,-0.004,-0.020000000000000004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,cropping,fpr,0,2,0.609375,13,500,22,0.044,21,0.042,4,15,14,0.002,-0.006000000000000005
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,cropping,tpr,1,0,0.609375,13,500,90,0.18,500,1.0,25,0,410,-0.82,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,cropping,tpr,1,1,0.609375,7,500,85,0.17,500,1.0,27,0,415,-0.83,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,cropping,tpr,1,2,0.609375,13,500,87,0.174,500,1.0,26,0,413,-0.826,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg+cropping,fpr,0,0,0.609375,13,500,22,0.044,27,0.054,10,19,24,-0.01,-0.006000000000000005
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg+cropping,fpr,0,1,0.609375,7,500,17,0.034,17,0.034,10,16,16,0.0,-0.016
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg+cropping,fpr,0,2,0.609375,13,500,16,0.032,21,0.042,17,11,16,-0.01,-0.018000000000000002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg+cropping,tpr,1,0,0.609375,13,500,37,0.074,500,1.0,12,0,463,-0.926,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg+cropping,tpr,1,1,0.609375,7,500,28,0.056,500,1.0,23,0,472,-0.944,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,jpeg+cropping,tpr,1,2,0.609375,13,500,40,0.08,500,1.0,22,0,460,-0.92,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,cropping+jpeg,fpr,0,0,0.609375,13,500,13,0.026,27,0.054,9,10,24,-0.028,-0.024000000000000004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,cropping+jpeg,fpr,0,1,0.609375,7,500,12,0.024,17,0.034,11,10,15,-0.01,-0.026000000000000002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,cropping+jpeg,fpr,0,2,0.609375,13,500,16,0.032,21,0.042,7,12,17,-0.01,-0.018000000000000002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,cropping+jpeg,tpr,1,0,0.609375,13,500,44,0.088,500,1.0,23,0,456,-0.912,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,cropping+jpeg,tpr,1,1,0.609375,7,500,31,0.062,500,1.0,21,0,469,-0.938,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,cropping+jpeg,tpr,1,2,0.609375,13,500,43,0.086,500,1.0,14,0,457,-0.914,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,blurring+noise,fpr,0,0,0.609375,13,500,21,0.042,27,0.054,16,17,23,-0.012,-0.008
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,blurring+noise,fpr,0,1,0.609375,7,500,20,0.04,17,0.034,18,13,10,0.006,-0.010000000000000002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,blurring+noise,fpr,0,2,0.609375,13,500,20,0.04,21,0.042,20,12,13,-0.002,-0.010000000000000002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,blurring+noise,tpr,1,0,0.609375,13,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,blurring+noise,tpr,1,1,0.609375,7,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,blurring+noise,tpr,1,2,0.609375,13,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,rotation+cropping+jpeg,fpr,0,0,0.609375,13,500,15,0.03,27,0.054,10,14,26,-0.024,-0.020000000000000004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,rotation+cropping+jpeg,fpr,0,1,0.609375,7,500,11,0.022,17,0.034,9,11,17,-0.012,-0.028000000000000004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,rotation+cropping+jpeg,fpr,0,2,0.609375,13,500,11,0.022,21,0.042,5,7,17,-0.02,-0.028000000000000004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,rotation+cropping+jpeg,tpr,1,0,0.609375,13,500,21,0.042,500,1.0,7,0,479,-0.958,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,rotation+cropping+jpeg,tpr,1,1,0.609375,7,500,19,0.038,500,1.0,11,0,481,-0.962,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,rotation+cropping+jpeg,tpr,1,2,0.609375,13,500,23,0.046,500,1.0,10,0,477,-0.954,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise+blurring+jpeg,fpr,0,0,0.609375,13,500,17,0.034,27,0.054,8,11,21,-0.02,-0.016
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise+blurring+jpeg,fpr,0,1,0.609375,7,500,13,0.026,17,0.034,8,8,12,-0.008,-0.024000000000000004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise+blurring+jpeg,fpr,0,2,0.609375,13,500,18,0.036,21,0.042,7,13,16,-0.006,-0.014000000000000005
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise+blurring+jpeg,tpr,1,0,0.609375,13,500,407,0.814,500,1.0,11,0,93,-0.186,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise+blurring+jpeg,tpr,1,1,0.609375,7,500,417,0.834,500,1.0,6,0,83,-0.166,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.05,noise+blurring+jpeg,tpr,1,2,0.609375,13,500,414,0.828,500,1.0,12,0,86,-0.172,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,none,fpr,0,0,0.65625,3,500,6,0.012,6,0.012,3,0,0,0.0,0.002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,none,fpr,0,1,0.671875,2,500,2,0.004,2,0.004,2,0,0,0.0,-0.006
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,none,fpr,0,2,0.640625,4,500,8,0.016,8,0.016,8,0,0,0.0,0.006
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,none,tpr,1,0,0.65625,3,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,none,tpr,1,1,0.671875,2,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,none,tpr,1,2,0.640625,4,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q30,fpr,0,0,0.65625,3,500,1,0.002,6,0.012,1,1,6,-0.01,-0.008
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q30,fpr,0,1,0.671875,2,500,0,0.0,2,0.004,1,0,2,-0.004,-0.01
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q30,fpr,0,2,0.640625,4,500,0,0.0,8,0.016,0,0,8,-0.016,-0.01
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q30,tpr,1,0,0.65625,3,500,49,0.098,500,1.0,20,0,451,-0.902,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q30,tpr,1,1,0.671875,2,500,42,0.084,500,1.0,15,0,458,-0.916,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q30,tpr,1,2,0.640625,4,500,71,0.142,500,1.0,11,0,429,-0.858,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q50,fpr,0,0,0.65625,3,500,5,0.01,6,0.012,3,5,6,-0.002,0.0
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q50,fpr,0,1,0.671875,2,500,2,0.004,2,0.004,4,1,1,0.0,-0.006
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q50,fpr,0,2,0.640625,4,500,4,0.008,8,0.016,5,2,6,-0.008,-0.002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q50,tpr,1,0,0.65625,3,500,350,0.7,500,1.0,7,0,150,-0.3,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q50,tpr,1,1,0.671875,2,500,336,0.672,500,1.0,7,0,164,-0.328,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q50,tpr,1,2,0.640625,4,500,365,0.73,500,1.0,8,0,135,-0.27,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q70,fpr,0,0,0.65625,3,500,1,0.002,6,0.012,7,1,6,-0.01,-0.008
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q70,fpr,0,1,0.671875,2,500,2,0.004,2,0.004,0,1,1,0.0,-0.006
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q70,fpr,0,2,0.640625,4,500,7,0.014,8,0.016,4,2,3,-0.002,0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q70,tpr,1,0,0.65625,3,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q70,tpr,1,1,0.671875,2,500,497,0.994,500,1.0,0,0,3,-0.006,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q70,tpr,1,2,0.640625,4,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q90,fpr,0,0,0.65625,3,500,3,0.006,6,0.012,3,1,4,-0.006,-0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q90,fpr,0,1,0.671875,2,500,2,0.004,2,0.004,2,0,0,0.0,-0.006
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q90,fpr,0,2,0.640625,4,500,9,0.018,8,0.016,5,3,2,0.002,0.007999999999999998
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q90,tpr,1,0,0.65625,3,500,498,0.996,500,1.0,1,0,2,-0.004,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q90,tpr,1,1,0.671875,2,500,495,0.99,500,1.0,0,0,5,-0.01,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg_q90,tpr,1,2,0.640625,4,500,496,0.992,500,1.0,0,0,4,-0.008,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,blurring,fpr,0,0,0.65625,3,500,6,0.012,6,0.012,2,4,4,0.0,0.002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,blurring,fpr,0,1,0.671875,2,500,4,0.008,2,0.004,1,3,1,0.004,-0.002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,blurring,fpr,0,2,0.640625,4,500,7,0.014,8,0.016,3,1,2,-0.002,0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,blurring,tpr,1,0,0.65625,3,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,blurring,tpr,1,1,0.671875,2,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,blurring,tpr,1,2,0.640625,4,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s001,fpr,0,0,0.65625,3,500,4,0.008,6,0.012,4,2,4,-0.004,-0.002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s001,fpr,0,1,0.671875,2,500,5,0.01,2,0.004,2,5,2,0.006,0.0
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s001,fpr,0,2,0.640625,4,500,9,0.018,8,0.016,10,6,5,0.002,0.007999999999999998
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s001,tpr,1,0,0.65625,3,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s001,tpr,1,1,0.671875,2,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s001,tpr,1,2,0.640625,4,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s003,fpr,0,0,0.65625,3,500,3,0.006,6,0.012,2,2,5,-0.006,-0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s003,fpr,0,1,0.671875,2,500,2,0.004,2,0.004,2,2,2,0.0,-0.006
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s003,fpr,0,2,0.640625,4,500,9,0.018,8,0.016,7,7,6,0.002,0.007999999999999998
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s003,tpr,1,0,0.65625,3,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s003,tpr,1,1,0.671875,2,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s003,tpr,1,2,0.640625,4,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s005,fpr,0,0,0.65625,3,500,3,0.006,6,0.012,3,2,5,-0.006,-0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s005,fpr,0,1,0.671875,2,500,2,0.004,2,0.004,2,2,2,0.0,-0.006
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s005,fpr,0,2,0.640625,4,500,2,0.004,8,0.016,4,2,8,-0.012,-0.006
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s005,tpr,1,0,0.65625,3,500,487,0.974,500,1.0,2,0,13,-0.026,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s005,tpr,1,1,0.671875,2,500,498,0.996,500,1.0,0,0,2,-0.004,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s005,tpr,1,2,0.640625,4,500,496,0.992,500,1.0,0,0,4,-0.008,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s008,fpr,0,0,0.65625,3,500,4,0.008,6,0.012,2,4,6,-0.004,-0.002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s008,fpr,0,1,0.671875,2,500,4,0.008,2,0.004,2,4,2,0.004,-0.002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s008,fpr,0,2,0.640625,4,500,4,0.008,8,0.016,5,4,8,-0.008,-0.002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s008,tpr,1,0,0.65625,3,500,450,0.9,500,1.0,6,0,50,-0.1,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s008,tpr,1,1,0.671875,2,500,446,0.892,500,1.0,8,0,54,-0.108,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise_s008,tpr,1,2,0.640625,4,500,451,0.902,500,1.0,2,0,49,-0.098,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,rotation,fpr,0,0,0.65625,3,500,0,0.0,6,0.012,0,0,6,-0.012,-0.01
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,rotation,fpr,0,1,0.671875,2,500,1,0.002,2,0.004,0,1,2,-0.002,-0.008
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,rotation,fpr,0,2,0.640625,4,500,3,0.006,8,0.016,1,3,8,-0.01,-0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,rotation,tpr,1,0,0.65625,3,500,207,0.414,500,1.0,35,0,293,-0.586,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,rotation,tpr,1,1,0.671875,2,500,190,0.38,500,1.0,31,0,310,-0.62,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,rotation,tpr,1,2,0.640625,4,500,245,0.49,500,1.0,35,0,255,-0.51,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,cropping,fpr,0,0,0.65625,3,500,3,0.006,6,0.012,2,2,5,-0.006,-0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,cropping,fpr,0,1,0.671875,2,500,2,0.004,2,0.004,0,2,2,0.0,-0.006
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,cropping,fpr,0,2,0.640625,4,500,12,0.024,8,0.016,4,9,5,0.008,0.014
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,cropping,tpr,1,0,0.65625,3,500,33,0.066,500,1.0,23,0,467,-0.934,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,cropping,tpr,1,1,0.671875,2,500,20,0.04,500,1.0,7,0,480,-0.96,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,cropping,tpr,1,2,0.640625,4,500,60,0.12,500,1.0,7,0,440,-0.88,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg+cropping,fpr,0,0,0.65625,3,500,4,0.008,6,0.012,4,4,6,-0.004,-0.002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg+cropping,fpr,0,1,0.671875,2,500,3,0.006,2,0.004,1,3,2,0.002,-0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg+cropping,fpr,0,2,0.640625,4,500,3,0.006,8,0.016,11,2,7,-0.01,-0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg+cropping,tpr,1,0,0.65625,3,500,5,0.01,500,1.0,6,0,495,-0.99,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg+cropping,tpr,1,1,0.671875,2,500,4,0.008,500,1.0,3,0,496,-0.992,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,jpeg+cropping,tpr,1,2,0.640625,4,500,16,0.032,500,1.0,12,0,484,-0.968,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,cropping+jpeg,fpr,0,0,0.65625,3,500,5,0.01,6,0.012,1,5,6,-0.002,0.0
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,cropping+jpeg,fpr,0,1,0.671875,2,500,1,0.002,2,0.004,1,1,2,-0.002,-0.008
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,cropping+jpeg,fpr,0,2,0.640625,4,500,7,0.014,8,0.016,3,6,7,-0.002,0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,cropping+jpeg,tpr,1,0,0.65625,3,500,13,0.026,500,1.0,9,0,487,-0.974,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,cropping+jpeg,tpr,1,1,0.671875,2,500,4,0.008,500,1.0,7,0,496,-0.992,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,cropping+jpeg,tpr,1,2,0.640625,4,500,17,0.034,500,1.0,10,0,483,-0.966,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,blurring+noise,fpr,0,0,0.65625,3,500,3,0.006,6,0.012,4,2,5,-0.006,-0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,blurring+noise,fpr,0,1,0.671875,2,500,3,0.006,2,0.004,0,3,2,0.002,-0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,blurring+noise,fpr,0,2,0.640625,4,500,7,0.014,8,0.016,3,7,8,-0.002,0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,blurring+noise,tpr,1,0,0.65625,3,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,blurring+noise,tpr,1,1,0.671875,2,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,blurring+noise,tpr,1,2,0.640625,4,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,rotation+cropping+jpeg,fpr,0,0,0.65625,3,500,3,0.006,6,0.012,2,3,6,-0.006,-0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,rotation+cropping+jpeg,fpr,0,1,0.671875,2,500,1,0.002,2,0.004,0,1,2,-0.002,-0.008
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,rotation+cropping+jpeg,fpr,0,2,0.640625,4,500,3,0.006,8,0.016,3,2,7,-0.01,-0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,rotation+cropping+jpeg,tpr,1,0,0.65625,3,500,2,0.004,500,1.0,6,0,498,-0.996,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,rotation+cropping+jpeg,tpr,1,1,0.671875,2,500,1,0.002,500,1.0,1,0,499,-0.998,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,rotation+cropping+jpeg,tpr,1,2,0.640625,4,500,8,0.016,500,1.0,7,0,492,-0.984,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise+blurring+jpeg,fpr,0,0,0.65625,3,500,4,0.008,6,0.012,1,3,5,-0.004,-0.002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise+blurring+jpeg,fpr,0,1,0.671875,2,500,1,0.002,2,0.004,2,1,2,-0.002,-0.008
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise+blurring+jpeg,fpr,0,2,0.640625,4,500,7,0.014,8,0.016,6,6,7,-0.002,0.004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise+blurring+jpeg,tpr,1,0,0.65625,3,500,380,0.76,500,1.0,7,0,120,-0.24,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise+blurring+jpeg,tpr,1,1,0.671875,2,500,369,0.738,500,1.0,16,0,131,-0.262,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.01,noise+blurring+jpeg,tpr,1,2,0.640625,4,500,396,0.792,500,1.0,7,0,104,-0.208,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,none,fpr,0,0,0.578125,33,500,48,0.096,48,0.096,34,0,0,0.0,-0.0040000000000000036
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,none,fpr,0,1,0.578125,26,500,46,0.092,46,0.092,32,0,0,0.0,-0.008000000000000007
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,none,fpr,0,2,0.578125,27,500,54,0.108,54,0.108,31,0,0,0.0,0.007999999999999993
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,none,tpr,1,0,0.578125,33,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,none,tpr,1,1,0.578125,26,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,none,tpr,1,2,0.578125,27,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q30,fpr,0,0,0.578125,33,500,19,0.038,48,0.096,8,16,45,-0.058,-0.062000000000000006
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q30,fpr,0,1,0.578125,26,500,14,0.028,46,0.092,12,10,42,-0.064,-0.07200000000000001
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q30,fpr,0,2,0.578125,27,500,9,0.018,54,0.108,9,3,48,-0.09,-0.082
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q30,tpr,1,0,0.578125,33,500,140,0.28,500,1.0,23,0,360,-0.72,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q30,tpr,1,1,0.578125,26,500,143,0.286,500,1.0,25,0,357,-0.714,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q30,tpr,1,2,0.578125,27,500,134,0.268,500,1.0,38,0,366,-0.732,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q50,fpr,0,0,0.578125,33,500,34,0.068,48,0.096,28,22,36,-0.028,-0.032
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q50,fpr,0,1,0.578125,26,500,41,0.082,46,0.092,18,25,30,-0.01,-0.018000000000000002
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q50,fpr,0,2,0.578125,27,500,34,0.068,54,0.108,17,18,38,-0.04,-0.032
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q50,tpr,1,0,0.578125,33,500,390,0.78,500,1.0,7,0,110,-0.22,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q50,tpr,1,1,0.578125,26,500,376,0.752,500,1.0,7,0,124,-0.248,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q50,tpr,1,2,0.578125,27,500,389,0.778,500,1.0,8,0,111,-0.222,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q70,fpr,0,0,0.578125,33,500,38,0.076,48,0.096,18,16,26,-0.02,-0.024000000000000007
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q70,fpr,0,1,0.578125,26,500,34,0.068,46,0.092,21,17,29,-0.024,-0.032
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q70,fpr,0,2,0.578125,27,500,35,0.07,54,0.108,22,14,33,-0.038,-0.03
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q70,tpr,1,0,0.578125,33,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q70,tpr,1,1,0.578125,26,500,497,0.994,500,1.0,1,0,3,-0.006,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q70,tpr,1,2,0.578125,27,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q90,fpr,0,0,0.578125,33,500,46,0.092,48,0.096,38,18,20,-0.004,-0.008000000000000007
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q90,fpr,0,1,0.578125,26,500,48,0.096,46,0.092,32,18,16,0.004,-0.0040000000000000036
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q90,fpr,0,2,0.578125,27,500,52,0.104,54,0.108,38,16,18,-0.004,0.00399999999999999
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q90,tpr,1,0,0.578125,33,500,499,0.998,500,1.0,1,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q90,tpr,1,1,0.578125,26,500,497,0.994,500,1.0,0,0,3,-0.006,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg_q90,tpr,1,2,0.578125,27,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,blurring,fpr,0,0,0.578125,33,500,55,0.11,48,0.096,30,25,18,0.014,0.009999999999999995
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,blurring,fpr,0,1,0.578125,26,500,62,0.124,46,0.092,32,32,16,0.032,0.023999999999999994
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,blurring,fpr,0,2,0.578125,27,500,51,0.102,54,0.108,33,19,22,-0.006,0.001999999999999988
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,blurring,tpr,1,0,0.578125,33,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,blurring,tpr,1,1,0.578125,26,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,blurring,tpr,1,2,0.578125,27,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s001,fpr,0,0,0.578125,33,500,56,0.112,48,0.096,27,34,26,0.016,0.011999999999999997
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s001,fpr,0,1,0.578125,26,500,60,0.12,46,0.092,39,34,20,0.028,0.01999999999999999
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s001,fpr,0,2,0.578125,27,500,58,0.116,54,0.108,36,33,29,0.008,0.016
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s001,tpr,1,0,0.578125,33,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s001,tpr,1,1,0.578125,26,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s001,tpr,1,2,0.578125,27,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s003,fpr,0,0,0.578125,33,500,56,0.112,48,0.096,27,41,33,0.016,0.011999999999999997
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s003,fpr,0,1,0.578125,26,500,65,0.13,46,0.092,28,40,21,0.038,0.03
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s003,fpr,0,2,0.578125,27,500,64,0.128,54,0.108,33,45,35,0.02,0.027999999999999997
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s003,tpr,1,0,0.578125,33,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s003,tpr,1,1,0.578125,26,500,499,0.998,500,1.0,1,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s003,tpr,1,2,0.578125,27,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s005,fpr,0,0,0.578125,33,500,51,0.102,48,0.096,33,37,34,0.006,0.001999999999999988
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s005,fpr,0,1,0.578125,26,500,51,0.102,46,0.092,33,36,31,0.01,0.001999999999999988
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s005,fpr,0,2,0.578125,27,500,65,0.13,54,0.108,41,48,37,0.022,0.03
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s005,tpr,1,0,0.578125,33,500,490,0.98,500,1.0,2,0,10,-0.02,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s005,tpr,1,1,0.578125,26,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s005,tpr,1,2,0.578125,27,500,497,0.994,500,1.0,0,0,3,-0.006,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s008,fpr,0,0,0.578125,33,500,50,0.1,48,0.096,18,40,38,0.004,0.0
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s008,fpr,0,1,0.578125,26,500,45,0.09,46,0.092,20,38,39,-0.002,-0.010000000000000009
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s008,fpr,0,2,0.578125,27,500,50,0.1,54,0.108,24,45,49,-0.008,0.0
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s008,tpr,1,0,0.578125,33,500,464,0.928,500,1.0,4,0,36,-0.072,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s008,tpr,1,1,0.578125,26,500,477,0.954,500,1.0,2,0,23,-0.046,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise_s008,tpr,1,2,0.578125,27,500,478,0.956,500,1.0,1,0,22,-0.044,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,rotation,fpr,0,0,0.578125,33,500,16,0.032,48,0.096,14,10,42,-0.064,-0.068
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,rotation,fpr,0,1,0.578125,26,500,21,0.042,46,0.092,3,9,34,-0.05,-0.058
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,rotation,fpr,0,2,0.578125,27,500,17,0.034,54,0.108,12,9,46,-0.074,-0.066
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,rotation,tpr,1,0,0.578125,33,500,362,0.724,500,1.0,25,0,138,-0.276,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,rotation,tpr,1,1,0.578125,26,500,367,0.734,500,1.0,27,0,133,-0.266,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,rotation,tpr,1,2,0.578125,27,500,375,0.75,500,1.0,23,0,125,-0.25,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,cropping,fpr,0,0,0.578125,33,500,38,0.076,48,0.096,32,28,38,-0.02,-0.024000000000000007
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,cropping,fpr,0,1,0.578125,26,500,43,0.086,46,0.092,26,31,34,-0.006,-0.014000000000000012
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,cropping,fpr,0,2,0.578125,27,500,38,0.076,54,0.108,31,21,37,-0.032,-0.024000000000000007
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,cropping,tpr,1,0,0.578125,33,500,165,0.33,500,1.0,89,0,335,-0.67,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,cropping,tpr,1,1,0.578125,26,500,175,0.35,500,1.0,86,0,325,-0.65,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,cropping,tpr,1,2,0.578125,27,500,160,0.32,500,1.0,84,0,340,-0.68,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg+cropping,fpr,0,0,0.578125,33,500,40,0.08,48,0.096,18,32,40,-0.016,-0.020000000000000004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg+cropping,fpr,0,1,0.578125,26,500,42,0.084,46,0.092,27,34,38,-0.008,-0.016
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg+cropping,fpr,0,2,0.578125,27,500,43,0.086,54,0.108,18,30,41,-0.022,-0.014000000000000012
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg+cropping,tpr,1,0,0.578125,33,500,77,0.154,500,1.0,27,0,423,-0.846,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg+cropping,tpr,1,1,0.578125,26,500,75,0.15,500,1.0,35,0,425,-0.85,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,jpeg+cropping,tpr,1,2,0.578125,27,500,89,0.178,500,1.0,33,0,411,-0.822,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,cropping+jpeg,fpr,0,0,0.578125,33,500,34,0.068,48,0.096,25,28,42,-0.028,-0.032
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,cropping+jpeg,fpr,0,1,0.578125,26,500,34,0.068,46,0.092,20,25,37,-0.024,-0.032
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,cropping+jpeg,fpr,0,2,0.578125,27,500,37,0.074,54,0.108,20,26,43,-0.034,-0.02600000000000001
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,cropping+jpeg,tpr,1,0,0.578125,33,500,92,0.184,500,1.0,25,0,408,-0.816,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,cropping+jpeg,tpr,1,1,0.578125,26,500,71,0.142,500,1.0,39,0,429,-0.858,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,cropping+jpeg,tpr,1,2,0.578125,27,500,87,0.174,500,1.0,36,0,413,-0.826,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,blurring+noise,fpr,0,0,0.578125,33,500,47,0.094,48,0.096,31,30,31,-0.002,-0.006000000000000005
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,blurring+noise,fpr,0,1,0.578125,26,500,56,0.112,46,0.092,30,32,22,0.02,0.011999999999999997
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,blurring+noise,fpr,0,2,0.578125,27,500,65,0.13,54,0.108,32,45,34,0.022,0.03
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,blurring+noise,tpr,1,0,0.578125,33,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,blurring+noise,tpr,1,1,0.578125,26,500,500,1.0,500,1.0,0,0,0,0.0,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,blurring+noise,tpr,1,2,0.578125,27,500,499,0.998,500,1.0,0,0,1,-0.002,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,rotation+cropping+jpeg,fpr,0,0,0.578125,33,500,34,0.068,48,0.096,18,31,45,-0.028,-0.032
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,rotation+cropping+jpeg,fpr,0,1,0.578125,26,500,34,0.068,46,0.092,20,28,40,-0.024,-0.032
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,rotation+cropping+jpeg,fpr,0,2,0.578125,27,500,27,0.054,54,0.108,13,19,46,-0.054,-0.046000000000000006
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,rotation+cropping+jpeg,tpr,1,0,0.578125,33,500,41,0.082,500,1.0,18,0,459,-0.918,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,rotation+cropping+jpeg,tpr,1,1,0.578125,26,500,46,0.092,500,1.0,25,0,454,-0.908,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,rotation+cropping+jpeg,tpr,1,2,0.578125,27,500,47,0.094,500,1.0,20,0,453,-0.906,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise+blurring+jpeg,fpr,0,0,0.578125,33,500,39,0.078,48,0.096,27,25,34,-0.018,-0.022000000000000006
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise+blurring+jpeg,fpr,0,1,0.578125,26,500,30,0.06,46,0.092,23,17,33,-0.032,-0.04000000000000001
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise+blurring+jpeg,fpr,0,2,0.578125,27,500,40,0.08,54,0.108,27,26,40,-0.028,-0.020000000000000004
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise+blurring+jpeg,tpr,1,0,0.578125,33,500,426,0.852,500,1.0,7,0,74,-0.148,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise+blurring+jpeg,tpr,1,1,0.578125,26,500,427,0.854,500,1.0,7,0,73,-0.146,
+DWT-DCT-SVD,matched/dwt.csv,embedding in decoded control,64-bit accuracy,0.1,noise+blurring+jpeg,tpr,1,2,0.578125,27,500,430,0.86,500,1.0,5,0,70,-0.14,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,none,fpr,0,0,0.05759966368929531,1,500,24,0.048,24,0.048,0,0,0,0.0,-0.0020000000000000018
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,none,fpr,0,1,0.05606971537220852,1,500,20,0.04,20,0.04,0,0,0,0.0,-0.010000000000000002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,none,fpr,0,2,0.05576909282496523,1,500,26,0.052,26,0.052,0,0,0,0.0,0.001999999999999995
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,none,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,none,tpr,1,1,0.05606971537220852,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,none,tpr,1,2,0.05576909282496523,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q30,fpr,0,0,0.05759966368929531,1,500,66,0.132,24,0.048,0,48,6,0.084,0.082
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q30,fpr,0,1,0.05606971537220852,1,500,76,0.152,20,0.04,0,60,4,0.112,0.102
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q30,fpr,0,2,0.05576909282496523,1,500,82,0.164,26,0.052,0,63,7,0.112,0.114
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q30,tpr,1,0,0.05759966368929531,1,500,497,0.994,500,1.0,0,0,3,-0.006,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q30,tpr,1,1,0.05606971537220852,1,500,498,0.996,500,1.0,0,0,2,-0.004,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q30,tpr,1,2,0.05576909282496523,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q50,fpr,0,0,0.05759966368929531,1,500,46,0.092,24,0.048,0,27,5,0.044,0.041999999999999996
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q50,fpr,0,1,0.05606971537220852,1,500,48,0.096,20,0.04,0,31,3,0.056,0.046
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q50,fpr,0,2,0.05576909282496523,1,500,45,0.09,26,0.052,0,26,7,0.038,0.039999999999999994
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q50,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q50,tpr,1,1,0.05606971537220852,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q50,tpr,1,2,0.05576909282496523,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q70,fpr,0,0,0.05759966368929531,1,500,26,0.052,24,0.048,0,6,4,0.004,0.001999999999999995
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q70,fpr,0,1,0.05606971537220852,1,500,25,0.05,20,0.04,0,6,1,0.01,0.0
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q70,fpr,0,2,0.05576909282496523,1,500,31,0.062,26,0.052,0,6,1,0.01,0.011999999999999997
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q70,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q70,tpr,1,1,0.05606971537220852,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q70,tpr,1,2,0.05576909282496523,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q90,fpr,0,0,0.05759966368929531,1,500,23,0.046,24,0.048,0,3,4,-0.002,-0.0040000000000000036
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q90,fpr,0,1,0.05606971537220852,1,500,24,0.048,20,0.04,0,5,1,0.008,-0.0020000000000000018
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q90,fpr,0,2,0.05576909282496523,1,500,32,0.064,26,0.052,0,6,0,0.012,0.013999999999999999
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q90,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q90,tpr,1,1,0.05606971537220852,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg_q90,tpr,1,2,0.05576909282496523,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,blurring,fpr,0,0,0.05759966368929531,1,500,27,0.054,24,0.048,0,3,0,0.006,0.003999999999999997
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,blurring,fpr,0,1,0.05606971537220852,1,500,25,0.05,20,0.04,0,5,0,0.01,0.0
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,blurring,fpr,0,2,0.05576909282496523,1,500,30,0.06,26,0.052,0,4,0,0.008,0.009999999999999995
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,blurring,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,blurring,tpr,1,1,0.05606971537220852,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,blurring,tpr,1,2,0.05576909282496523,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s001,fpr,0,0,0.05759966368929531,1,500,12,0.024,24,0.048,0,0,12,-0.024,-0.026000000000000002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s001,fpr,0,1,0.05606971537220852,1,500,9,0.018,20,0.04,0,2,13,-0.022,-0.032
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s001,fpr,0,2,0.05576909282496523,1,500,5,0.01,26,0.052,0,0,21,-0.042,-0.04
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s001,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s001,tpr,1,1,0.05606971537220852,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s001,tpr,1,2,0.05576909282496523,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s003,fpr,0,0,0.05759966368929531,1,500,9,0.018,24,0.048,0,3,18,-0.03,-0.032
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s003,fpr,0,1,0.05606971537220852,1,500,8,0.016,20,0.04,0,5,17,-0.024,-0.034
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s003,fpr,0,2,0.05576909282496523,1,500,3,0.006,26,0.052,0,1,24,-0.046,-0.044000000000000004
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s003,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s003,tpr,1,1,0.05606971537220852,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s003,tpr,1,2,0.05576909282496523,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s005,fpr,0,0,0.05759966368929531,1,500,8,0.016,24,0.048,0,3,19,-0.032,-0.034
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s005,fpr,0,1,0.05606971537220852,1,500,6,0.012,20,0.04,0,3,17,-0.028,-0.038000000000000006
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s005,fpr,0,2,0.05576909282496523,1,500,6,0.012,26,0.052,0,3,23,-0.04,-0.038000000000000006
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s005,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s005,tpr,1,1,0.05606971537220852,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s005,tpr,1,2,0.05576909282496523,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s008,fpr,0,0,0.05759966368929531,1,500,12,0.024,24,0.048,0,9,21,-0.024,-0.026000000000000002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s008,fpr,0,1,0.05606971537220852,1,500,12,0.024,20,0.04,0,8,16,-0.016,-0.026000000000000002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s008,fpr,0,2,0.05576909282496523,1,500,13,0.026,26,0.052,0,11,24,-0.026,-0.024000000000000004
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s008,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s008,tpr,1,1,0.05606971537220852,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise_s008,tpr,1,2,0.05576909282496523,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,rotation,fpr,0,0,0.05759966368929531,1,500,15,0.03,24,0.048,0,2,11,-0.018,-0.020000000000000004
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,rotation,fpr,0,1,0.05606971537220852,1,500,14,0.028,20,0.04,0,3,9,-0.012,-0.022000000000000002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,rotation,fpr,0,2,0.05576909282496523,1,500,21,0.042,26,0.052,0,6,11,-0.01,-0.008
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,rotation,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,rotation,tpr,1,1,0.05606971537220852,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,rotation,tpr,1,2,0.05576909282496523,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,cropping,fpr,0,0,0.05759966368929531,1,500,21,0.042,24,0.048,0,6,9,-0.006,-0.008
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,cropping,fpr,0,1,0.05606971537220852,1,500,23,0.046,20,0.04,0,6,3,0.006,-0.0040000000000000036
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,cropping,fpr,0,2,0.05576909282496523,1,500,20,0.04,26,0.052,0,2,8,-0.012,-0.010000000000000002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,cropping,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,cropping,tpr,1,1,0.05606971537220852,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,cropping,tpr,1,2,0.05576909282496523,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg+cropping,fpr,0,0,0.05759966368929531,1,500,46,0.092,24,0.048,0,32,10,0.044,0.041999999999999996
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg+cropping,fpr,0,1,0.05606971537220852,1,500,47,0.094,20,0.04,0,31,4,0.054,0.044
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg+cropping,fpr,0,2,0.05576909282496523,1,500,37,0.074,26,0.052,0,22,11,0.022,0.023999999999999994
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg+cropping,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg+cropping,tpr,1,1,0.05606971537220852,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,jpeg+cropping,tpr,1,2,0.05576909282496523,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,cropping+jpeg,fpr,0,0,0.05759966368929531,1,500,39,0.078,24,0.048,0,24,9,0.03,0.027999999999999997
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,cropping+jpeg,fpr,0,1,0.05606971537220852,1,500,41,0.082,20,0.04,0,23,2,0.042,0.032
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,cropping+jpeg,fpr,0,2,0.05576909282496523,1,500,38,0.076,26,0.052,0,19,7,0.024,0.025999999999999995
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,cropping+jpeg,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,cropping+jpeg,tpr,1,1,0.05606971537220852,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,cropping+jpeg,tpr,1,2,0.05576909282496523,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,blurring+noise,fpr,0,0,0.05759966368929531,1,500,10,0.02,24,0.048,0,3,17,-0.028,-0.030000000000000002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,blurring+noise,fpr,0,1,0.05606971537220852,1,500,8,0.016,20,0.04,0,5,17,-0.024,-0.034
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,blurring+noise,fpr,0,2,0.05576909282496523,1,500,5,0.01,26,0.052,0,2,23,-0.042,-0.04
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,blurring+noise,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,blurring+noise,tpr,1,1,0.05606971537220852,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,blurring+noise,tpr,1,2,0.05576909282496523,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,rotation+cropping+jpeg,fpr,0,0,0.05759966368929531,1,500,38,0.076,24,0.048,0,27,13,0.028,0.025999999999999995
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,rotation+cropping+jpeg,fpr,0,1,0.05606971537220852,1,500,46,0.092,20,0.04,0,29,3,0.052,0.041999999999999996
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,rotation+cropping+jpeg,fpr,0,2,0.05576909282496523,1,500,42,0.084,26,0.052,0,25,9,0.032,0.034
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,rotation+cropping+jpeg,tpr,1,0,0.05759966368929531,1,500,439,0.878,500,1.0,0,0,61,-0.122,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,rotation+cropping+jpeg,tpr,1,1,0.05606971537220852,1,500,447,0.894,500,1.0,0,0,53,-0.106,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,rotation+cropping+jpeg,tpr,1,2,0.05576909282496523,1,500,438,0.876,500,1.0,0,0,62,-0.124,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise+blurring+jpeg,fpr,0,0,0.05759966368929531,1,500,57,0.114,24,0.048,0,42,9,0.066,0.064
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise+blurring+jpeg,fpr,0,1,0.05606971537220852,1,500,46,0.092,20,0.04,0,33,7,0.052,0.041999999999999996
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise+blurring+jpeg,fpr,0,2,0.05576909282496523,1,500,72,0.144,26,0.052,0,53,7,0.092,0.09399999999999999
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise+blurring+jpeg,tpr,1,0,0.05759966368929531,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise+blurring+jpeg,tpr,1,1,0.05606971537220852,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.05,noise+blurring+jpeg,tpr,1,2,0.05576909282496523,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,none,fpr,0,0,0.12403534095272684,1,500,1,0.002,1,0.002,0,0,0,0.0,-0.008
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,none,fpr,0,1,0.09116255904891077,1,500,5,0.01,5,0.01,0,0,0,0.0,0.0
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,none,fpr,0,2,0.10344567415229733,1,500,5,0.01,5,0.01,0,0,0,0.0,0.0
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,none,tpr,1,0,0.12403534095272684,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,none,tpr,1,1,0.09116255904891077,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,none,tpr,1,2,0.10344567415229733,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q30,fpr,0,0,0.12403534095272684,1,500,8,0.016,1,0.002,0,7,0,0.014,0.006
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q30,fpr,0,1,0.09116255904891077,1,500,21,0.042,5,0.01,0,17,1,0.032,0.032
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q30,fpr,0,2,0.10344567415229733,1,500,18,0.036,5,0.01,0,14,1,0.026,0.025999999999999995
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q30,tpr,1,0,0.12403534095272684,1,500,490,0.98,500,1.0,0,0,10,-0.02,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q30,tpr,1,1,0.09116255904891077,1,500,494,0.988,500,1.0,0,0,6,-0.012,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q30,tpr,1,2,0.10344567415229733,1,500,496,0.992,500,1.0,0,0,4,-0.008,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q50,fpr,0,0,0.12403534095272684,1,500,3,0.006,1,0.002,0,2,0,0.004,-0.004
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q50,fpr,0,1,0.09116255904891077,1,500,14,0.028,5,0.01,0,11,2,0.018,0.018000000000000002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q50,fpr,0,2,0.10344567415229733,1,500,5,0.01,5,0.01,0,2,2,0.0,0.0
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q50,tpr,1,0,0.12403534095272684,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q50,tpr,1,1,0.09116255904891077,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q50,tpr,1,2,0.10344567415229733,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q70,fpr,0,0,0.12403534095272684,1,500,2,0.004,1,0.002,0,1,0,0.002,-0.006
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q70,fpr,0,1,0.09116255904891077,1,500,4,0.008,5,0.01,0,0,1,-0.002,-0.002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q70,fpr,0,2,0.10344567415229733,1,500,3,0.006,5,0.01,0,0,2,-0.004,-0.004
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q70,tpr,1,0,0.12403534095272684,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q70,tpr,1,1,0.09116255904891077,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q70,tpr,1,2,0.10344567415229733,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q90,fpr,0,0,0.12403534095272684,1,500,1,0.002,1,0.002,0,0,0,0.0,-0.008
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q90,fpr,0,1,0.09116255904891077,1,500,6,0.012,5,0.01,0,1,0,0.002,0.002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q90,fpr,0,2,0.10344567415229733,1,500,6,0.012,5,0.01,0,1,0,0.002,0.002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q90,tpr,1,0,0.12403534095272684,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q90,tpr,1,1,0.09116255904891077,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg_q90,tpr,1,2,0.10344567415229733,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,blurring,fpr,0,0,0.12403534095272684,1,500,1,0.002,1,0.002,0,0,0,0.0,-0.008
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,blurring,fpr,0,1,0.09116255904891077,1,500,5,0.01,5,0.01,0,0,0,0.0,0.0
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,blurring,fpr,0,2,0.10344567415229733,1,500,4,0.008,5,0.01,0,1,2,-0.002,-0.002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,blurring,tpr,1,0,0.12403534095272684,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,blurring,tpr,1,1,0.09116255904891077,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,blurring,tpr,1,2,0.10344567415229733,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s001,fpr,0,0,0.12403534095272684,1,500,1,0.002,1,0.002,0,0,0,0.0,-0.008
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s001,fpr,0,1,0.09116255904891077,1,500,2,0.004,5,0.01,0,0,3,-0.006,-0.006
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s001,fpr,0,2,0.10344567415229733,1,500,3,0.006,5,0.01,0,0,2,-0.004,-0.004
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s001,tpr,1,0,0.12403534095272684,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s001,tpr,1,1,0.09116255904891077,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s001,tpr,1,2,0.10344567415229733,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s003,fpr,0,0,0.12403534095272684,1,500,0,0.0,1,0.002,0,0,1,-0.002,-0.01
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s003,fpr,0,1,0.09116255904891077,1,500,1,0.002,5,0.01,0,0,4,-0.008,-0.008
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s003,fpr,0,2,0.10344567415229733,1,500,2,0.004,5,0.01,0,0,3,-0.006,-0.006
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s003,tpr,1,0,0.12403534095272684,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s003,tpr,1,1,0.09116255904891077,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s003,tpr,1,2,0.10344567415229733,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s005,fpr,0,0,0.12403534095272684,1,500,2,0.004,1,0.002,0,2,1,0.002,-0.006
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s005,fpr,0,1,0.09116255904891077,1,500,2,0.004,5,0.01,0,1,4,-0.006,-0.006
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s005,fpr,0,2,0.10344567415229733,1,500,0,0.0,5,0.01,0,0,5,-0.01,-0.01
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s005,tpr,1,0,0.12403534095272684,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s005,tpr,1,1,0.09116255904891077,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s005,tpr,1,2,0.10344567415229733,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s008,fpr,0,0,0.12403534095272684,1,500,1,0.002,1,0.002,0,1,1,0.0,-0.008
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s008,fpr,0,1,0.09116255904891077,1,500,3,0.006,5,0.01,0,3,5,-0.004,-0.004
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s008,fpr,0,2,0.10344567415229733,1,500,0,0.0,5,0.01,0,0,5,-0.01,-0.01
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s008,tpr,1,0,0.12403534095272684,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s008,tpr,1,1,0.09116255904891077,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise_s008,tpr,1,2,0.10344567415229733,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,rotation,fpr,0,0,0.12403534095272684,1,500,1,0.002,1,0.002,0,1,1,0.0,-0.008
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,rotation,fpr,0,1,0.09116255904891077,1,500,2,0.004,5,0.01,0,1,4,-0.006,-0.006
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,rotation,fpr,0,2,0.10344567415229733,1,500,2,0.004,5,0.01,0,2,5,-0.006,-0.006
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,rotation,tpr,1,0,0.12403534095272684,1,500,497,0.994,500,1.0,0,0,3,-0.006,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,rotation,tpr,1,1,0.09116255904891077,1,500,496,0.992,500,1.0,0,0,4,-0.008,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,rotation,tpr,1,2,0.10344567415229733,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,cropping,fpr,0,0,0.12403534095272684,1,500,1,0.002,1,0.002,0,0,0,0.0,-0.008
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,cropping,fpr,0,1,0.09116255904891077,1,500,8,0.016,5,0.01,0,5,2,0.006,0.006
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,cropping,fpr,0,2,0.10344567415229733,1,500,3,0.006,5,0.01,0,0,2,-0.004,-0.004
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,cropping,tpr,1,0,0.12403534095272684,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,cropping,tpr,1,1,0.09116255904891077,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,cropping,tpr,1,2,0.10344567415229733,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg+cropping,fpr,0,0,0.12403534095272684,1,500,7,0.014,1,0.002,0,7,1,0.012,0.004
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg+cropping,fpr,0,1,0.09116255904891077,1,500,13,0.026,5,0.01,0,11,3,0.016,0.016
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg+cropping,fpr,0,2,0.10344567415229733,1,500,5,0.01,5,0.01,0,3,3,0.0,0.0
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg+cropping,tpr,1,0,0.12403534095272684,1,500,498,0.996,500,1.0,0,0,2,-0.004,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg+cropping,tpr,1,1,0.09116255904891077,1,500,496,0.992,500,1.0,0,0,4,-0.008,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,jpeg+cropping,tpr,1,2,0.10344567415229733,1,500,495,0.99,500,1.0,0,0,5,-0.01,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,cropping+jpeg,fpr,0,0,0.12403534095272684,1,500,3,0.006,1,0.002,0,2,0,0.004,-0.004
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,cropping+jpeg,fpr,0,1,0.09116255904891077,1,500,14,0.028,5,0.01,0,10,1,0.018,0.018000000000000002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,cropping+jpeg,fpr,0,2,0.10344567415229733,1,500,4,0.008,5,0.01,0,1,2,-0.002,-0.002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,cropping+jpeg,tpr,1,0,0.12403534095272684,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,cropping+jpeg,tpr,1,1,0.09116255904891077,1,500,497,0.994,500,1.0,0,0,3,-0.006,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,cropping+jpeg,tpr,1,2,0.10344567415229733,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,blurring+noise,fpr,0,0,0.12403534095272684,1,500,0,0.0,1,0.002,0,0,1,-0.002,-0.01
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,blurring+noise,fpr,0,1,0.09116255904891077,1,500,1,0.002,5,0.01,0,0,4,-0.008,-0.008
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,blurring+noise,fpr,0,2,0.10344567415229733,1,500,2,0.004,5,0.01,0,0,3,-0.006,-0.006
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,blurring+noise,tpr,1,0,0.12403534095272684,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,blurring+noise,tpr,1,1,0.09116255904891077,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,blurring+noise,tpr,1,2,0.10344567415229733,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,rotation+cropping+jpeg,fpr,0,0,0.12403534095272684,1,500,1,0.002,1,0.002,0,1,1,0.0,-0.008
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,rotation+cropping+jpeg,fpr,0,1,0.09116255904891077,1,500,9,0.018,5,0.01,0,7,3,0.008,0.007999999999999998
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,rotation+cropping+jpeg,fpr,0,2,0.10344567415229733,1,500,6,0.012,5,0.01,0,4,3,0.002,0.002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,rotation+cropping+jpeg,tpr,1,0,0.12403534095272684,1,500,289,0.578,500,1.0,0,0,211,-0.422,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,rotation+cropping+jpeg,tpr,1,1,0.09116255904891077,1,500,372,0.744,500,1.0,0,0,128,-0.256,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,rotation+cropping+jpeg,tpr,1,2,0.10344567415229733,1,500,328,0.656,500,1.0,0,0,172,-0.344,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise+blurring+jpeg,fpr,0,0,0.12403534095272684,1,500,15,0.03,1,0.002,0,14,0,0.028,0.019999999999999997
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise+blurring+jpeg,fpr,0,1,0.09116255904891077,1,500,13,0.026,5,0.01,0,11,3,0.016,0.016
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise+blurring+jpeg,fpr,0,2,0.10344567415229733,1,500,16,0.032,5,0.01,0,12,1,0.022,0.022
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise+blurring+jpeg,tpr,1,0,0.12403534095272684,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise+blurring+jpeg,tpr,1,1,0.09116255904891077,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.01,noise+blurring+jpeg,tpr,1,2,0.10344567415229733,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,none,fpr,0,0,0.03959256028282897,1,500,46,0.092,46,0.092,0,0,0,0.0,-0.008000000000000007
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,none,fpr,0,1,0.040672340200525015,1,500,36,0.072,36,0.072,0,0,0,0.0,-0.02800000000000001
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,none,fpr,0,2,0.03933736227270046,1,500,44,0.088,44,0.088,0,0,0,0.0,-0.01200000000000001
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,none,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,none,tpr,1,1,0.040672340200525015,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,none,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q30,fpr,0,0,0.03959256028282897,1,500,118,0.236,46,0.092,0,79,7,0.144,0.13599999999999998
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q30,fpr,0,1,0.040672340200525015,1,500,115,0.23,36,0.072,0,86,7,0.158,0.13
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q30,fpr,0,2,0.03933736227270046,1,500,136,0.272,44,0.088,0,104,12,0.184,0.17200000000000001
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q30,tpr,1,0,0.03959256028282897,1,500,498,0.996,500,1.0,0,0,2,-0.004,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q30,tpr,1,1,0.040672340200525015,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q30,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q50,fpr,0,0,0.03959256028282897,1,500,86,0.172,46,0.092,0,48,8,0.08,0.07199999999999998
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q50,fpr,0,1,0.040672340200525015,1,500,81,0.162,36,0.072,0,49,4,0.09,0.062
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q50,fpr,0,2,0.03933736227270046,1,500,92,0.184,44,0.088,0,56,8,0.096,0.08399999999999999
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q50,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q50,tpr,1,1,0.040672340200525015,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q50,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q70,fpr,0,0,0.03959256028282897,1,500,58,0.116,46,0.092,0,17,5,0.024,0.016
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q70,fpr,0,1,0.040672340200525015,1,500,40,0.08,36,0.072,0,9,5,0.008,-0.020000000000000004
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q70,fpr,0,2,0.03933736227270046,1,500,54,0.108,44,0.088,0,17,7,0.02,0.007999999999999993
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q70,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q70,tpr,1,1,0.040672340200525015,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q70,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q90,fpr,0,0,0.03959256028282897,1,500,47,0.094,46,0.092,0,4,3,0.002,-0.006000000000000005
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q90,fpr,0,1,0.040672340200525015,1,500,43,0.086,36,0.072,0,8,1,0.014,-0.014000000000000012
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q90,fpr,0,2,0.03933736227270046,1,500,47,0.094,44,0.088,0,3,0,0.006,-0.006000000000000005
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q90,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q90,tpr,1,1,0.040672340200525015,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg_q90,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,blurring,fpr,0,0,0.03959256028282897,1,500,48,0.096,46,0.092,0,4,2,0.004,-0.0040000000000000036
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,blurring,fpr,0,1,0.040672340200525015,1,500,41,0.082,36,0.072,0,7,2,0.01,-0.018000000000000002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,blurring,fpr,0,2,0.03933736227270046,1,500,49,0.098,44,0.088,0,5,0,0.01,-0.0020000000000000018
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,blurring,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,blurring,tpr,1,1,0.040672340200525015,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,blurring,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s001,fpr,0,0,0.03959256028282897,1,500,21,0.042,46,0.092,0,2,27,-0.05,-0.058
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s001,fpr,0,1,0.040672340200525015,1,500,16,0.032,36,0.072,0,1,21,-0.04,-0.068
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s001,fpr,0,2,0.03933736227270046,1,500,13,0.026,44,0.088,0,2,33,-0.062,-0.07400000000000001
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s001,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s001,tpr,1,1,0.040672340200525015,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s001,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s003,fpr,0,0,0.03959256028282897,1,500,16,0.032,46,0.092,0,4,34,-0.06,-0.068
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s003,fpr,0,1,0.040672340200525015,1,500,17,0.034,36,0.072,0,6,25,-0.038,-0.066
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s003,fpr,0,2,0.03933736227270046,1,500,9,0.018,44,0.088,0,6,41,-0.07,-0.082
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s003,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s003,tpr,1,1,0.040672340200525015,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s003,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s005,fpr,0,0,0.03959256028282897,1,500,20,0.04,46,0.092,0,10,36,-0.052,-0.060000000000000005
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s005,fpr,0,1,0.040672340200525015,1,500,15,0.03,36,0.072,0,4,25,-0.042,-0.07
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s005,fpr,0,2,0.03933736227270046,1,500,16,0.032,44,0.088,0,12,40,-0.056,-0.068
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s005,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s005,tpr,1,1,0.040672340200525015,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s005,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s008,fpr,0,0,0.03959256028282897,1,500,34,0.068,46,0.092,0,24,36,-0.024,-0.032
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s008,fpr,0,1,0.040672340200525015,1,500,35,0.07,36,0.072,0,25,26,-0.002,-0.03
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s008,fpr,0,2,0.03933736227270046,1,500,39,0.078,44,0.088,0,35,40,-0.01,-0.022000000000000006
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s008,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s008,tpr,1,1,0.040672340200525015,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise_s008,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,rotation,fpr,0,0,0.03959256028282897,1,500,42,0.084,46,0.092,0,9,13,-0.008,-0.016
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,rotation,fpr,0,1,0.040672340200525015,1,500,36,0.072,36,0.072,0,10,10,0.0,-0.02800000000000001
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,rotation,fpr,0,2,0.03933736227270046,1,500,38,0.076,44,0.088,0,14,20,-0.012,-0.024000000000000007
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,rotation,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,rotation,tpr,1,1,0.040672340200525015,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,rotation,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,cropping,fpr,0,0,0.03959256028282897,1,500,41,0.082,46,0.092,0,8,13,-0.01,-0.018000000000000002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,cropping,fpr,0,1,0.040672340200525015,1,500,41,0.082,36,0.072,0,14,9,0.01,-0.018000000000000002
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,cropping,fpr,0,2,0.03933736227270046,1,500,38,0.076,44,0.088,0,9,15,-0.012,-0.024000000000000007
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,cropping,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,cropping,tpr,1,1,0.040672340200525015,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,cropping,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg+cropping,fpr,0,0,0.03959256028282897,1,500,91,0.182,46,0.092,0,52,7,0.09,0.08199999999999999
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg+cropping,fpr,0,1,0.040672340200525015,1,500,83,0.166,36,0.072,0,54,7,0.094,0.066
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg+cropping,fpr,0,2,0.03933736227270046,1,500,80,0.16,44,0.088,0,52,16,0.072,0.06
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg+cropping,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg+cropping,tpr,1,1,0.040672340200525015,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,jpeg+cropping,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,cropping+jpeg,fpr,0,0,0.03959256028282897,1,500,78,0.156,46,0.092,0,40,8,0.064,0.055999999999999994
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,cropping+jpeg,fpr,0,1,0.040672340200525015,1,500,68,0.136,36,0.072,0,38,6,0.064,0.036000000000000004
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,cropping+jpeg,fpr,0,2,0.03933736227270046,1,500,63,0.126,44,0.088,0,33,14,0.038,0.025999999999999995
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,cropping+jpeg,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,cropping+jpeg,tpr,1,1,0.040672340200525015,1,500,499,0.998,500,1.0,0,0,1,-0.002,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,cropping+jpeg,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,blurring+noise,fpr,0,0,0.03959256028282897,1,500,18,0.036,46,0.092,0,5,33,-0.056,-0.064
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,blurring+noise,fpr,0,1,0.040672340200525015,1,500,17,0.034,36,0.072,0,7,26,-0.038,-0.066
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,blurring+noise,fpr,0,2,0.03933736227270046,1,500,11,0.022,44,0.088,0,7,40,-0.066,-0.07800000000000001
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,blurring+noise,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,blurring+noise,tpr,1,1,0.040672340200525015,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,blurring+noise,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,rotation+cropping+jpeg,fpr,0,0,0.03959256028282897,1,500,81,0.162,46,0.092,0,44,9,0.07,0.062
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,rotation+cropping+jpeg,fpr,0,1,0.040672340200525015,1,500,76,0.152,36,0.072,0,45,5,0.08,0.05199999999999999
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,rotation+cropping+jpeg,fpr,0,2,0.03933736227270046,1,500,83,0.166,44,0.088,0,52,13,0.078,0.066
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,rotation+cropping+jpeg,tpr,1,0,0.03959256028282897,1,500,476,0.952,500,1.0,0,0,24,-0.048,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,rotation+cropping+jpeg,tpr,1,1,0.040672340200525015,1,500,474,0.948,500,1.0,0,0,26,-0.052,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,rotation+cropping+jpeg,tpr,1,2,0.03933736227270046,1,500,466,0.932,500,1.0,0,0,34,-0.068,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise+blurring+jpeg,fpr,0,0,0.03959256028282897,1,500,107,0.214,46,0.092,0,74,13,0.122,0.11399999999999999
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise+blurring+jpeg,fpr,0,1,0.040672340200525015,1,500,89,0.178,36,0.072,0,61,8,0.106,0.07799999999999999
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise+blurring+jpeg,fpr,0,2,0.03933736227270046,1,500,113,0.226,44,0.088,0,82,13,0.138,0.126
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise+blurring+jpeg,tpr,1,0,0.03959256028282897,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise+blurring+jpeg,tpr,1,1,0.040672340200525015,1,500,500,1.0,500,1.0,0,0,0,0.0,
+WAM-MIT,matched/wam.csv,embedding in decoded control,mean presence probability,0.1,noise+blurring+jpeg,tpr,1,2,0.03933736227270046,1,500,500,1.0,500,1.0,0,0,0,0.0,

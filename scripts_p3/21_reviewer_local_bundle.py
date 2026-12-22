@@ -2,8 +2,8 @@
 
 We examined shifts in non-watermarked scores and FPR, multiple testing,
 binomial sensitivity and alternative calibration rules. The pooled binomial
-calculation assumes independent observations. For the manuscript analysis
-of shared prompts across seeds, we used 26_pooled_cluster_test.py.
+calculation assumes independent observations. We used 26_pooled_cluster_test.py
+to account for shared prompts across seeds in the archived analysis.
 The additional calibration rules here are exploratory.
 """
 from __future__ import annotations

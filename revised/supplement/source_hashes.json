@@ -1,0 +1,35 @@
+{
+  "inputs_and_records_sha256": {
+    "inputs/attacks.json": "855b0a5bb874bf1d4f931f46b0081c042ea65497659acee70906b637cee2bdea",
+    "inputs/calibration_ids.json": "5b4dd2bf728fb631506704b2fe1cbfea61e2aea4be361036afd066574de124bf",
+    "inputs/coco_ids.json": "581375fedf5151c1408b3f9cf99c3400832e3bb7f8cba2c088f159f4d5e60e46",
+    "run/bridge.csv": "597c7674be8c48cd2221f777e9f586d48729c66c3d9aa38406003b532c882127",
+    "run/coco.csv": "f4268ab8e120e290be927c34147fcefd199dd85d2298ae4d799556257a680b52",
+    "run/coco_plan.csv": "ba19489a5097a2b9fd9c4a11ba47360623e581adcde23c381135b463039c9163",
+    "run/e9.csv": "a10396f95d0bc91c27fc2bf7e4bc8f1014425a2a23408407fe2029ad1fc38b82",
+    "run/e9_meta.json": "97772d4161599fc0f00e9026a2a4898d769cfa3d4977630def25c9f08bec11b3",
+    "run/latent_hashes.csv": "2a058f4a788a4c1eb44f5d003b2ca62013a5bbf52fb9f937a16782ba4bab1f0b",
+    "run/learned.csv": "a123c981ed2b8e3278fe81ce5af405a5ef744f7be90f3789c4c7d4ee78aea968",
+    "run/learned_meta.json": "65431efe5fdde8dbcd9f2a7af28552f672fab0abb59ad6c15380ba733effd60a",
+    "run/main.csv": "329d85fa3410ac2e6cdd7e7ac5e11333fd9a63c2a64cb9cd919e2c642a055af7",
+    "run/matched/dwt.csv": "1fc36fd8c07f42ea4f1c756f649cde14b4a76a9d09d36ef8114cf29db0bab25e",
+    "run/matched/wam.csv": "261d04ce012e7f81efe3217ecad8fb4825101ebdbb65122e418eb1fc8efbe924",
+    "run/plan.csv": "753b35fb6e43be69b2ea357f701837ca99f2527d28fd1acd7de2f0628f313e3a",
+    "run/probe.csv": "1f3adc4a277557c2bdae4403c7f22f80c79c7b21cfc79323b2e3edaae3a4ee65",
+    "run/regen.csv": "1a5ae43eea07c132c64a8882d17d24d274eb8b1a5646a0eb0305b69831e14906",
+    "run/regen_plan.csv": "6f803087c99755773a3bbbdafac137cb26e4beba76ce5785aea3d778d340fea1",
+    "run/regenerated_hashes.csv": "e71abb4ac9fcdd5b5550592b4a95db509226efc15191b04673664cb4fab34c0b",
+    "run/results/early/e7.csv": "b7dc699548dbcf94e04314dbcdbade30f25d1ffe3f260e07f2ae8a77197ff68a",
+    "run/results/early/e9.csv": "c2a9945b3ccaa674f8b0b4a66539f98c10e615e227c912f4eeaf2dacbd8b6dfc",
+    "run/s0_clean.csv": "38dfe1bcf6eabf11361dbbbcd573938883af9a0dc02329166c26ebe25f37d94a",
+    "run/trajectory_check.json": "42509b739ed71e734b079363db757a0036df6b52e92aafc96ed3e0747be4ccf7",
+    "run/tree.csv": "30827257f8fb4b50f7aed011511df598dfde4159233c061497432b405d740688",
+    "src/engine.py": "8b55fac0325c4c0a6bf1a6c58579240eec64a6c68e33ecbd2c5040c36eb04def",
+    "src/external.py": "5945aa4ed5d8ee5ab48fc9dba4429e8a321c9fcc0de6ba9ad3111e78ece35a3f"
+  },
+  "model_files_sha256": {
+    "robin": {
+      "optim_utils.py": "9a6d81848fbb5fa3b45e03afea4723bf88ba8d98d12cf41da920e5542da508aa"
+    }
+  }
+}

@@ -3,8 +3,8 @@
 We applied the seed-0 thresholds to the regenerated images and their matched
 non-watermarked controls at each strength. This summary includes all 200
 source pairs in the full score file, including 106 calibration sources.
-For the manuscript estimates, we restricted the analysis to the 94 test
-sources in 28_e8_test_sources.py.
+For the held-out estimates in this archived run, we analyzed only the
+94 test sources in 28_e8_test_sources.py.
 """
 from __future__ import annotations
 

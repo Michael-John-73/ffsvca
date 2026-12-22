@@ -1,4 +1,4 @@
-"""Evaluate the stored SD 2.1 scores at fixed per-seed thresholds.
+"""We evaluate the archived SD 2.1-base scores at fixed per-seed thresholds.
 
 The primary pooled test clusters the five decisions for each test prompt. We
 also report a prompt bootstrap and an exploratory two-way analysis by prompt

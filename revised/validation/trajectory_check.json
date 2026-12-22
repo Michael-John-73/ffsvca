@@ -1,0 +1,6 @@
+{
+  "batch": 20,
+  "max_difference": 0,
+  "seal": "b9ee70e98923ccc2096fc679a4e8b8f51accb41f82012d998ce78cc7903f49ce",
+  "test": "seed 0 first clean block, ROBIN shortcut and both native keys vs full reference"
+}

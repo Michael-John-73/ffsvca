@@ -1,4 +1,4 @@
-"""DWT-DCT-SVD embedding and bit-accuracy scores (E9, Appendix C).
+"""DWT-DCT-SVD embedding and bit-accuracy scores (archived E9).
 
 We embedded a fixed 64-bit key in a copy of each source image using
 the invisible-watermark library. We decoded both labels under three
@@ -124,7 +124,7 @@ def main():
     ap.add_argument("--key_len", type=int, default=64,
                     help="Watermark message length in bits.")
     ap.add_argument("--gen_seed", type=int, default=0,
-                    help="Seed for the bit key (single seed for Appendix C).")
+                    help="Random seed for the fixed watermark key in the archived E9 comparison.")
     ap.add_argument("--cal_ratio", type=float, default=0.5)
     ap.add_argument("--split_seed", type=int, default=42)
     ap.add_argument("--attacks", nargs="+", default=list(ATTACKS.keys()))

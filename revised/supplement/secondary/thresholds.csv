@@ -1,0 +1,16 @@
+source_run,seed,alpha,m3,max_cutoff,maximizing_conditions
+fresh_unique_latents,0,0.01,-47.71086502075195,-46.83908462524414,noise_s005
+fresh_unique_latents,1,0.01,-48.04815673828125,-47.253170013427734,blurring+noise
+fresh_unique_latents,2,0.01,-48.138328552246094,-46.98261642456055,jpeg_q30
+fresh_unique_latents,3,0.01,-47.35777282714844,-46.83638000488281,noise_s001
+fresh_unique_latents,4,0.01,-48.002044677734375,-47.52275848388672,jpeg_q30
+fresh_unique_latents,0,0.05,-49.474491119384766,-48.555355072021484,blurring+noise
+fresh_unique_latents,1,0.05,-49.43510055541992,-49.03148651123047,blurring+noise
+fresh_unique_latents,2,0.05,-49.63026428222656,-48.70674133300781,blurring+noise
+fresh_unique_latents,3,0.05,-49.05885696411133,-48.64093780517578,noise_s005
+fresh_unique_latents,4,0.05,-49.69305419921875,-48.92662811279297,blurring+noise
+fresh_unique_latents,0,0.1,-50.568782806396484,-49.841487884521484,blurring+noise
+fresh_unique_latents,1,0.1,-50.479061126708984,-49.72792053222656,blurring+noise
+fresh_unique_latents,2,0.1,-50.639923095703125,-49.808990478515625,noise_s005
+fresh_unique_latents,3,0.1,-50.27356719970703,-49.7052001953125,noise_s005
+fresh_unique_latents,4,0.1,-50.56190490722656,-49.898563385009766,blurring+noise

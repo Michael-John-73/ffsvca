@@ -1,21 +1,20 @@
 """
 scripts_p3/16_make_paper_figures.py
 
-We generate supporting figures from stored metrics. The legacy figure numbers
-can differ from the current manuscript. For E8 we plot only held-out sources
-and use a separate filename to preserve the plot from 28_e8_test_sources.py.
+We plot the archived metrics and retain the original figure numbers for this
+run. For E8, we plot only held-out sources. We use a separate filename to
+preserve the plot from 28_e8_test_sources.py.
 
 Figure 1: FPR-per-attack bar chart (M1/M2/M3) at primary alpha=0.05.
-Figure 2: ROC-like (FPR, TPR) scatter colored by method, faceted by family.
+Figure 2: FPR and TPR at fixed thresholds by method and condition group.
 Figure 3: Calibration-size sensitivity (E4) lineplot.
 Figure 4: Severity-sweep curves (JPEG quality, additive noise sigma) for M3.
 Figure 5: COCO real-image FPR bar chart with Wilson CI (E7, M3).
 Figure 6: Diffusion-regeneration TPR and FPR with Wilson intervals (E8, M3, test_half).
 Figure 7: Score-distribution histogram (cal_clean vs test_clean@none vs
-          test_watermarked@none). Absorbs the descriptive role of the
-          deprecated E3 script.
+          test_watermarked@none).
 
-Uses matplotlib only. All figures written to outputs_p3/figures/.
+We save the Matplotlib figures in outputs_p3/figures/.
 """
 from __future__ import annotations
 

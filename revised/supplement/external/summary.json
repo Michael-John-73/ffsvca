@@ -1,0 +1,38 @@
+{
+  "E10": "Matched seeds 0,1,2. The seed SD is descriptive. No independent-seed inference.",
+  "E7": "ROBIN seed 0. Pointwise 95% Wilson intervals for the same 1000 photographs.",
+  "E8": {
+    "bootstrap_seed": 73081,
+    "draws": 2000,
+    "interval": "Pointwise 95% percentile bootstrap conditional on the fitted thresholds. We averaged two draws per source and resampled each prompt with all its seeds.",
+    "prompt_clusters": 200
+  },
+  "E9": "Seed 0. cropping matches ROBIN. cropping_center75 uses the central 75% of each side.",
+  "alpha": [
+    0.05,
+    0.01,
+    0.1
+  ],
+  "calibration": "Detector-specific M3, 500 unmodified negatives per seed. Positive iff z > tau.",
+  "changes": "Rates and deltas are fractions. Within each seed, delta_none compares paired test IDs.",
+  "input_sha256": {
+    "coco.csv": "f4268ab8e120e290be927c34147fcefd199dd85d2298ae4d799556257a680b52",
+    "e9.csv": "a10396f95d0bc91c27fc2bf7e4bc8f1014425a2a23408407fe2029ad1fc38b82",
+    "e9_meta.json": "97772d4161599fc0f00e9026a2a4898d769cfa3d4977630def25c9f08bec11b3",
+    "main.csv": "329d85fa3410ac2e6cdd7e7ac5e11333fd9a63c2a64cb9cd919e2c642a055af7",
+    "plan.csv": "753b35fb6e43be69b2ea357f701837ca99f2527d28fd1acd7de2f0628f313e3a",
+    "regen.csv": "1a5ae43eea07c132c64a8882d17d24d274eb8b1a5646a0eb0305b69831e14906",
+    "tree.csv": "30827257f8fb4b50f7aed011511df598dfde4159233c061497432b405d740688"
+  },
+  "output_sha256": {
+    "e10.csv": "6de62fbd186a2ee08ce173d616b3f74cf4f2974ee0374fad1ff4cb9c84305fb2",
+    "e10_means.csv": "bd18839390adc7ebc4f750a51a194edc9d4e9b73b89e859b594aa0b145ca8965",
+    "e10_paired.csv": "fdf17102d35b6248c5251452eae20b63baf98f78e041fa75a0daca63ed53129e",
+    "e7.csv": "921bbcb5b6ed95600f6389b60ae704667cfe8f6e79b81ef90049eefc8c397eb1",
+    "e8.csv": "73ce85e3fc8d0735ce5e39ca3bd943348568f567a2c0267cbf8c3dedc6785dab",
+    "e9.csv": "4249fcc34c199ea20487f49e305d619b17a269ba172f2ce5c81bc0a8175d5ddf",
+    "test_score_shifts.csv": "ca26e2378f21d654d3bcee0841ae7889706cbd3b05b7782b9939deb00b89a1ae"
+  },
+  "primary_alpha": 0.05,
+  "score_shifts": "Test only. Sample variance uses ddof=1. KS compares paired samples descriptively. The AUC value is common to both label rows. Score shifts do not identify causes."
+}
